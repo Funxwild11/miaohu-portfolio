@@ -28,7 +28,10 @@
   /* 用户旅程图 */
   .jm-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:10px;}
   .jmap{display:block;width:100%;height:auto;font-family:var(--cn);}
-  @media (max-width:900px){ .jmap{min-width:1060px;} }
+  @media (max-width:900px){ .jmap{min-width:1060px;} .smap{min-width:1000px;} }
+  /* 顶部背景图：宽屏下移取景保留字标；窄屏改取标识，避免字母被左右切断 */
+  .hero-shot img{object-position:50% 58%;}
+  @media (max-width:640px){ .hero-shot img{object-position:50% 30%;} }
   /* 服务蓝图 */
   .bp{--bpw:2240px;}
   .bp-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:12px;}
@@ -73,7 +76,7 @@
 
 <div class="sheet">
 
-  <div class="hero-shot"><img src="assets/cwg-hero.jpg" alt="2026 年英联邦运动会格拉斯哥站宣传图：四名获奖运动员手持奖牌跃起，背景为苏格兰旗，左下角为赛事标识"></div>
+  <div class="hero-shot"><img src="assets/cwg-hero.jpg" alt="2026 年英联邦运动会格拉斯哥站的场馆形象墙：洋红底上是白色的赛事标识与 commonwealth games GLASGOW 2026 字样，一名路人走过留下动态模糊"></div>
 
   <div class="masthead">
     <div class="kicker"><b>服务设计</b> · 大型赛事／公共部门　｜　5 人团队　｜　格拉斯哥大学 Studio 2　｜　2026　｜　<span class="star">★</span> 入选 GSA 创新与技术学院夏季展</div>
@@ -216,6 +219,7 @@
       </div>
     </div>
     <figure class="wide">
+      <div class="jm-scroll">
   <svg class="smap" viewBox="0 0 1529 1080" role="img" xmlns="http://www.w3.org/2000/svg"
      aria-label="利益相关者地图：以家庭账户模块为中心，左侧为学校、家庭与 Scottish Sport Future 组成的定向外联群组，右侧为体育俱乐部、2026 组委会与 Volunteer Glasgow 组成的全市落地群组，下方为苏格兰政府、Saltire Awards 与 SCVO 组成的认证与技术支持群组">
     <ellipse cx="430" cy="545" rx="305" ry="455" fill="#F6D7B4" opacity=".52"/>
@@ -270,6 +274,7 @@
     </g>
     <text x="1430" y="1042" text-anchor="end" font-size="26" font-weight="700" fill="#1D2B7A" letter-spacing="2">利益相关者地图</text>
   </svg>
+      </div>
         <figcaption><span>围绕家庭账户模块建立的利益相关者关系。一侧是学校与体育俱乐部负责转介家庭，另一侧是 SCVO、Saltire Awards 与政府方面的认证体系。</span><a href="assets/cwg-stakeholder-map.png">英文原图 ↗</a></figcaption>
       </figure>
     <figure class="wide">
