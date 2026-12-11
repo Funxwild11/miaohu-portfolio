@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>云村有票：让买演出票成为听歌的自然延伸</title>
+<meta name="claude:search" content="数字产品案例：网易云音乐「云村有票」票务模块的体验重构，自选题、独立完成。把藏在二级入口的购票模块扩展为七个场景触点，重做首页推荐、演出详情页、购票后链路与演出社区。页面含前期调研（产品自查、链路拆解、用户访谈与原话、竞品对照）、信息架构、九条设计机会点，以及二十张高保真界面终稿，点击可放大。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="case.css">
+<style>
+  :root{ --claim:#C2272D; }   /* 项目色取自网易云自身品牌红 */
+  /* 灵动点②：三色语义——本站色彩规则的出处 */
+  .sem{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0 8px;}
+  .sem div{padding:16px 16px 18px;background:#fff;border:1px solid var(--rule);}
+  .sem .sw{height:5px;margin-bottom:12px;}
+  .sem .k{font-size:var(--t-body);font-weight:700;color:var(--ink);margin-bottom:4px;}
+  .sem .d{font-size:var(--t-caption);line-height:1.75;color:var(--ink-3);}
+  @media (max-width:620px){ .sem{grid-template-columns:1fr;} }
+  /* 灵动点③：目标指标 */
+  .kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;background:var(--rule);border:1px solid var(--rule);margin:26px 0 10px;}
+  .kpi div{background:#fff;padding:20px 18px;}
+  .kpi .n{font-family:var(--label);font-variant-numeric:tabular-nums;font-size:32px;line-height:1;color:var(--ink);letter-spacing:-.02em;}
+  .kpi .n small{font-size:var(--t-body);color:var(--ink-3);}
+  .kpi .l{font-size:var(--t-caption);line-height:1.7;color:var(--ink-3);margin-top:9px;}
+  .kpi-note{font-family:var(--label);font-size:var(--t-micro);color:var(--unresolved);line-height:1.8;}
+  /* 触点清单 */
+  .tp{display:grid;grid-template-columns:26px 1fr;gap:14px;padding:14px 0;border-top:1px solid var(--rule);}
+  .tp:first-of-type{border-top:none;}
+  .tp .n{font-family:var(--label);font-size:var(--t-micro);color:var(--ink-4);padding-top:.3em;}
+  .tp b{display:block;color:var(--ink);font-size:var(--t-body);margin-bottom:3px;}
+  .tp p{margin:0;font-size:var(--t-caption);line-height:1.8;}
+  .tp .trig{display:block;margin-top:5px;font-family:var(--label);font-size:var(--t-micro);color:var(--ink-4);}
+  /* 三层架构 */
+  .tier{padding:16px 0 16px 16px;border-left:2px solid var(--rule-2);margin-bottom:14px;}
+  .tier b{display:block;color:var(--ink);font-size:var(--t-body);margin-bottom:4px;}
+  .tier p{margin:0;font-size:var(--t-caption);line-height:1.8;}
+  .tier .items{font-family:var(--label);font-size:var(--t-micro);color:var(--ink-3);margin-top:6px;letter-spacing:.02em;}
+</style>
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="mark" href="index.html">胡淼　MIAO HU</a>
+  <span class="here">案例 04 ／ 共 04</span>
+  <button class="burger" type="button" aria-label="目录" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</nav>
+<div class="menu" id="menu" hidden>
+  <div class="in">
+      <a href="case-01-bus.html"><b>案例 01</b>看不见的障碍：谁上不了格拉斯哥的公交</a>
+      <a href="case-02-games.html"><b>案例 02</b>适用于 12–16 岁年龄段的志愿者培养方案</a>
+      <a href="case-03-willow.html"><b>案例 03</b>一把蛋糕叉，能教的那段社会史</a>
+      <a href="case-04-yuncun.html" aria-current="page"><b>案例 04</b>云村有票：让买演出票成为听歌的自然延伸</a>
+      <a href="index.html#about"><b>关于</b>背景 · 履历 · 工具</a>
+      <a href="mailto:funxwild11@163.com"><b>联系</b>funxwild11@163.com →</a>
+  </div>
+</div>
+
+<div class="sheet">
+
+  <div class="masthead">
+    <div class="kicker"><b>数字产品</b> · 商业互联网 · 自选题　｜　独立完成　｜　网易云音乐「云村有票」体验重构　｜　2025</div>
+    <h1>云村有票：让买演出票成为听歌的自然延伸</h1>
+    <p class="standfirst">云村有票是嵌在网易云音乐内部的一个票务模块，版式与主题颜色与网易云音乐保持一致。它要做的是在用户听歌的时候顺手买一张演唱会的票。</p>
+    <dl class="facts">
+      <div><dt>角色</dt><dd>独立完成<br>调研 · 策略 · 交互 · 视觉</dd></div>
+      <div><dt>性质</dt><dd>自选题<br>非委托项目</dd></div>
+      <div><dt>范围</dt><dd>入口 · 推荐 · 详情页<br>购票之后 · 社区</dd></div>
+      <div><dt>约束</dt><dd>寄生于成熟产品<br>不改既有栅格与品牌色</dd></div>
+    </dl>
+  </div>
+
+  <div class="brief">
+    <div class="brief-label">一页纸结论　EXECUTIVE SUMMARY</div>
+
+    <div class="brief-row">
+      <div class="brief-k">问题</div>
+      <div class="brief-v"><p>云村有票的入口藏在主页二级，评论区的演出话题帖被信息流淹没；用户购票动机弱，也缺少同行的人。在不做独立 App、不动网易云既有框架的前提下，票务模块如何获得自己的流量与动机？</p></div>
+    </div>
+
+    <div class="brief-row">
+      <div class="brief-k">洞察</div>
+      <div class="brief-v">
+        <ol class="insights">
+          <li>一个人近期在听谁，直接关系到他会不会买票。把高频收听的歌手与当前有票在售的演出作一次匹配即可得到名单。这份数据是网易内部数据，在票务功能上可以加以利用。</li>
+          <li>用户在详情页只关心三件事：去看谁、在哪看、值不值得去。原页面并未按这三件事组织信息，判断成本因而全部转嫁给用户。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="brief-row claim">
+      <div class="brief-k">建议</div>
+      <div class="brief-v">
+        <p>把购票铺进用户已经在走的听歌路径。入口从主页二级挪到七个听歌与浏览场景里，推荐改由收听记录驱动，详情页按那三个问题重排，购票完成之后接入社区。社区的信息架构也拆了一遍，帖子自带演出话题标签，随内容分发到首页与搜索结果。</p>
+      </div>
+    </div>
+
+    <div class="brief-row">
+      <div class="brief-k">目标</div>
+      <div class="brief-v">
+        <p>提高用户的购票转化率，以及购票用户的留存率。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="process-open">以下为完整过程　FULL PROCESS</div>
+
+  <!-- 01 -->
+  <section class="step row">
+    <aside class="rail">
+      <div class="ev open">
+        <q>云村有票主页二级入口难以发现，评论区演出话题帖被淹没。</q>
+        <span class="src">前期调研 · 产品自查与链路拆解</span>
+      </div>
+      <div class="ev">
+        调研构成：产品自查 · 链路拆解 · 用户调研与需求脑图 · 竞品分析（触点／意愿／粘性）· 设计策略收敛
+        <span class="src">研究方法</span>
+      </div>
+    </aside>
+    <div class="main">
+      <h2>一个藏在二级入口里的模块</h2>
+      <p>云村有票的入口原本是在网易云音乐的侧边栏，与商城、云推歌等模块放在一起，对于用户来说难以发现。</p>
+      <div class="deck ph">
+      <figure><img src="assets/yc-ui/ui-sidebar-entry.jpg" alt="网易云音乐侧边栏截图，云村有票与一起唱、商城、Beat 专区、云推歌、彩铃专区并列在同一组功能入口里" loading="lazy"><figcaption><span>改版前的入口｜云村有票排在侧边栏的功能列表中，与商城、云推歌等并列</span></figcaption></figure>
+      </div>
+      <h3 class="sub">开始时它已经有的东西</h3>
+      <p>云村有票当时并不缺功能，五类都在，缺的是把功能高效地呈现到用户面前。下面的清单是改版要梳理清楚的功能合集。</p>
+      <div class="inv">
+        <div><b>演出发现</b><span>首页推荐<br>歌手主页巡演入口<br>歌曲播放页角标<br>乐评区演出话题</span></div>
+        <div><b>购票选座</b><span>场次选择<br>区域选座<br>支付<br>候补登记</span></div>
+        <div><b>票务管理</b><span>电子票夹<br>订单信息</span></div>
+        <div><b>社区互动</b><span>演出乐迷讨论<br>购票用户专属乐评</span></div>
+        <div><b>会员权益</b><span>黑胶 VIP 优先购</span></div>
+      </div>
+
+      <h3 class="sub">三段链路，六处卡点</h3>
+      <p>把从看见演出到拿到票的全程走了一遍，拆成三段，每一段单独记问题。</p>
+      <div class="chain">
+        <div class="seg">
+          <div class="hd">01　演出触达</div>
+          <p class="flow">听歌场景：<b>评论区</b> › 购票话题贴　｜　<b>歌手主页</b> › 头像下方巡演日历<br>
+             非听歌场景：<b>侧边栏</b>「云村有票」　｜　<b>搜索</b> › 选择演出<br>
+             两条路径最后都汇入演出详情页。</p>
+          <ul>
+            <li><b>曝光率低</b>角标只有文字，如「北京站」，没有任何视觉强化，容易被略过</li>
+            <li><b>入口隐蔽</b>云村有票在主页二级，评论区的演出话题帖被其他评论淹没</li>
+            <li><b>无场景推荐</b>首页没有「常听歌手的演出」这类模块，完全依赖用户自己想起来找</li>
+          </ul>
+        </div>
+        <div class="seg">
+          <div class="hd">02　购票流程</div>
+          <p class="flow"><b>详情页</b> › 选择场次 › 填写观演人信息 › 支付选择 ›（网易支付 › 跳转外部 App／微信、支付宝 › 授权签约）› <b>支付成功</b></p>
+          <ul>
+            <li><b>选座盲盒</b>演唱会只能选区不能选座，付完钱仍然不知道自己的座位号</li>
+            <li><b>强制跳转</b>选网易支付的用户若没装对应 App，要先去下载</li>
+          </ul>
+        </div>
+        <div class="seg">
+          <div class="hd">03　票务查看</div>
+          <p class="flow"><b>订单页</b> › 电子票夹 › 查看票务 › 显示二维码 › 查看演出日期地点</p>
+          <ul>
+            <li><b>演出日历</b>没有一键同步到手机日历的功能，用户得自己记住日子</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="sub">访谈</h3>
+      <p>访谈 8 名一二线城市的网易云音乐用户，22–26 岁，按听歌时长与观演频率分成轻度、中度、重度三档。提纲六段：基本信息、演出信息的获取与关注习惯、购票决策的核心因素、购票流程与体验、云村特色与差异化、其他建议。其中一部分人没用过云村有票，他们在别的平台买票的经历只作参照，不计入对本模块的评价。</p>
+      <ul class="says">
+        <li>「希望在听歌的时候就能看到演出信息。」</li>
+        <li>「云村有票入口藏得太深，我都没注意到这个功能。」</li>
+        <li>「我想先了解一下现场观看的视野如何，还有过往演出的氛围。」</li>
+        <li>「对我来说演出的距离是最重要的，太远的不想去。」</li>
+        <li>「我想提前了解演出的曲目，有喜欢的歌就会更想去。」</li>
+        <li>「最好听歌的时候点击就能一键跳转购票和支付。」</li>
+      </ul>
+      <p>问到「决定要不要买一张票时，你最看重什么」，排序稳定落在：是否是喜欢的歌手 &gt; 距离 &gt; 价格 &gt; 时间。后面首页推荐的排序权重就是照这个定的。</p>
+
+      <h3 class="sub">别人是怎么做的</h3>
+      <p>抖音与 QQ 音乐是直接竞品，大麦与猫眼是间接竞品。对于这两款竞品参考的地方在于：他们把购票信息放在哪里。</p>
+      <div class="cmp">
+        <div>
+          <b>大麦网</b><span class="how">主动搜索 ＋ 首页推荐</span>
+          <span class="pro">开屏广告与首页强曝光，演出覆盖面广</span>
+          <span class="con">推荐精准度不足，功能冗杂，容易引起反感</span>
+        </div>
+        <div>
+          <b>猫眼</b><span class="how">主动搜索 ＋ 首页推荐</span>
+          <span class="pro">演出分类、首页强曝光与地理位置推送，演出类型多样</span>
+          <span class="con">主推电影购票，多种演出混在一起推，精准度不足</span>
+        </div>
+        <div>
+          <b>抖音</b><span class="how">直播推荐 ＋ 弹窗提醒</span>
+          <span class="pro">直播购票弹窗与短视频信息流推荐，基于兴趣算法精准推送</span>
+          <span class="con">音乐属性弱</span>
+        </div>
+      </div>
+      <p>与这几款竞品的对比可以得到三条结论：精准捕捉听歌习惯、在各级页面加入演出推荐、听歌时增加演出提醒。前两条后来直接变成了七个触点和「最近在听」。</p>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="step row">
+    <aside class="rail">
+      <div class="ev">
+        体验目标三条：高效发现 · 顺畅决策 · 灵动归属。
+        <span class="src">设计目标拆解</span>
+      </div>
+    </aside>
+    <div class="main">
+      <h2>将问题转化为可考核的目标</h2>
+      <div class="kpi">
+        <div><div class="n">≥3.5<small>%</small></div><div class="l">购票转化率<br>行业基准约 2%</div></div>
+        <div><div class="n">≥60<small>%</small></div><div class="l">推荐命中率<br>「最近在听」Tab 命中</div></div>
+        <div><div class="n">≥45<small>%</small></div><div class="l">社区回流率<br>购票后 7 天内回访</div></div>
+        <div><div class="n">+15<small>pp</small></div><div class="l">留存提升<br>购票用户 vs 非购票用户</div></div>
+      </div>
+      <p class="kpi-note">设定值，非实测结果。</p>
+      <p>业务目标与体验目标成对设定，再向下拆解为九条设计机会点，包括从收听记录中识别用户对何种演出感兴趣、重排信息层级以前置决策信息、升级视觉语言，以及赋予电子纪念票以身份感。</p>
+      <h3 class="sub">三条体验目标，向下拆成九条机会点</h3>
+      <div class="tier"><b>高效发现</b><p>根据收听行为推荐对应的演出</p><div class="items">从收听记录推断感兴趣的演出　·　重构「最近在听」Tab，按收听记录排列演出　·　调整推荐排序，优先展示常听的歌手</div></div>
+      <div class="tier"><b>顺畅决策</b><p>详情页快速回答「去看谁／在哪看／值不值」</p><div class="items">把影响购买决策的信息放到更靠前的位置　·　用现场影像与歌单说明演出的内容　·　精简购票流程的步骤</div></div>
+      <div class="tier"><b>灵动归属</b><p>在规范之外建立云村自己的视觉调性</p><div class="items">在视觉上建立云村的辨识度　·　把电子票做成值得收藏的形态　·　让同场观众在购票后能够交流</div></div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="step row">
+    <aside class="rail">
+      <div class="ev">
+        七个入口均设有触发条件，条件不满足即不展示，以免沦为遍布各处的广告。
+        <span class="src">触点设计原则</span>
+      </div>
+    </aside>
+    <div class="main">
+      <h2>由单一入口扩展为七个场景</h2>
+      <p>主入口位置过深，短期内也挪不动。我在用户本就会经过的七处各设了一个轻量购票入口。其中四个出现在听歌过程之中，另外三个出现在用户主动检索或浏览之时。</p>
+      <h3 class="sub">重构之后的结构</h3>
+      <div class="ia">
+        <div><b>演出发现</b><span>首页推荐　·　播放页触点　·　歌手主页　·　评论区　·　搜索</span></div>
+        <div><b>演出详情</b><span>演出相关 Tab　·　演出详情 Tab　·　购票须知 Tab</span></div>
+        <div><b>购后服务</b><span>支付成功页　·　电子纪念票　·　演出社区</span></div>
+      </div>
+      <p class="flowline"><b>首页</b>推荐命中喜爱歌手的演出 › <b>演出详情页</b>回答去看谁、在哪看、值不值 › <b>支付成功页</b>给出电子票与购后引导 › <b>票夹</b>收下一张情感化的票根。中间的票档、实名、支付三屏是标准化流程页，我没有重做。</p>
+      <div class="tp"><span class="n">01</span><div><b>歌曲播放页 · 漂浮气泡</b><p>「[歌手]今日在[城市]开唱」<span class="trig">触发：当前播放歌手有近期演出</span></p></div></div>
+      <div class="tp"><span class="n">02</span><div><b>播放页更多菜单 · 固定条目</b><p>「歌手演出」常驻入口<span class="trig">触发：无演出时显示「暂无近期演出」</span></p></div></div>
+      <div class="tp"><span class="n">03</span><div><b>歌手主页 · 演出卡片</b><p>内嵌最近一场演出卡片与抢票按钮<span class="trig">触发：歌手有在售票</span></p></div></div>
+      <div class="tp"><span class="n">04</span><div><b>歌曲评论区 · 票价挂件</b><p>已购票用户的评论下方挂「¥XXX 去抢票」<span class="trig">触发：评论者已购该歌手演出票</span></p></div></div>
+      <div class="tp"><span class="n">05</span><div><b>搜索联想词 · 高亮行</b><p>「看 · [歌手名]｜热门演出推荐」<span class="trig">触发：搜索歌手名</span></p></div></div>
+      <div class="tp"><span class="n">06</span><div><b>网易云首页 · 个性化推荐卡</b><p>「你常听的[歌手]即将来到[城市]」<span class="trig">触发：收听行为匹配到同城演出</span></p></div></div>
+      <div class="tp"><span class="n">07</span><div><b>演出社区 · 话题聚合流</b><p>乐迷笔记带演出话题标签，随内容分发到首页与搜索<span class="trig">触发：帖子关联到在售演出</span></p></div></div>
+      <div class="deck ph">
+      <figure><img src="assets/yc-ui/ui-play-bubble.jpg" alt="歌曲播放页高保真界面，歌词区下方浮出一条演出气泡" loading="lazy"><figcaption><span>触点 01｜歌曲播放页：歌词区下方浮出「本地今日开唱」气泡</span></figcaption></figure>
+      <figure><img src="assets/yc-ui/ui-play-list.jpg" alt="歌曲播放页高保真界面，底部升起本场歌手的演出列表" loading="lazy"><figcaption><span>触点 01 展开｜点开气泡，底部升起该歌手的在售场次，直接带抢票按钮</span></figcaption></figure>
+      <figure><img src="assets/yc-ui/ui-play-menu.jpg" alt="播放页更多菜单高保真界面，菜单中有一条歌手演出" loading="lazy"><figcaption><span>触点 02｜播放页更多菜单：在「查看歌曲百科」下方固定一条「歌手演出」</span></figcaption></figure>
+      </div>
+      <div class="deck ph">
+      <figure><img src="assets/yc-ui/ui-artist.jpg" alt="歌手主页高保真界面，简介下方是一张带抢票按钮的演出卡片" loading="lazy"><figcaption><span>触点 03｜歌手主页「主页」Tab：关注按钮下方第一屏即是最近一场演出与抢票入口</span></figcaption></figure>
+      <figure><img src="assets/yc-ui/ui-artist-shows.jpg" alt="歌手主页「演出」Tab 高保真界面，列出音乐节演出卡片" loading="lazy"><figcaption><span>触点 03 展开｜歌手主页「演出」Tab：全部在售场次，标出黑胶会员优惠</span></figcaption></figure>
+      <figure><img src="assets/yc-ui/ui-comment.jpg" alt="歌曲评论区高保真界面，评论列表中插入一条票务挂件" loading="lazy"><figcaption><span>触点 04｜歌曲评论区：评论流里插入票务挂件，带票价与抢票按钮</span></figcaption></figure>
+      </div>
+      <div class="deck ph">
+      <figure><img src="assets/yc-ui/ui-search.jpg" alt="搜索结果页高保真界面，联想词分「听」与「看」两支" loading="lazy"><figcaption><span>触点 05｜搜索联想：同一个歌手名分出「听·全部歌曲精选」与「看·热门演出推荐」两支</span></figcaption></figure>
+      <figure><img src="assets/yc-ui/ui-ncm-home.jpg" alt="网易云音乐首页高保真界面，推荐流中有演出推荐与歌单推荐两张卡" loading="lazy"><figcaption><span>触点 06｜网易云首页：按「蝴蝶效应」推荐演出，与歌单推荐并列在同一条流里</span></figcaption></figure>
+      </div>
+      <p style="margin-top:24px;">社区帖子并不止步于社区页。每条帖均带有一个演出话题标签，会出现在首页笔记流与搜索的笔记结果之中。如此一来，用户自行产生的内容流向何处，购票入口便跟随至何处，无需逐页手动布设。</p>
+      <div class="deck ph">
+      <figure><img src="assets/yc-ui/ui-notes.jpg" alt="演出社区「推荐」流高保真界面，瀑布流排列演出笔记" loading="lazy"><figcaption><span>触点 07｜演出社区「推荐」：乐迷笔记按演出话题聚合，每条都能点回对应的在售场次</span></figcaption></figure>
+      <figure><img src="assets/yc-ui/ui-notes-follow.jpg" alt="演出社区「关注」流高保真界面，顶部是乐迷圈头像栏" loading="lazy"><figcaption><span>触点 07 另一态｜「关注」流：顶部乐迷圈，下方是所关注乐队与乐迷的动态</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="step row">
+    <aside class="rail">
+      <div class="ev">
+        排序权重：喜爱歌手 &gt; 距离 &gt; 价格 &gt; 时间。
+        <span class="src">「最近在听」推荐逻辑</span>
+      </div>
+      <div class="ev">
+        <q>地图的核心价值是空间定位。用地图直观展示演出距离用户有多远，帮助用户完成购票决策。</q>
+        <span class="src">「离我最近」迭代结论</span>
+      </div>
+    </aside>
+    <div class="main">
+      <h2>首页推荐的两个维度</h2>
+      <h3>最近在听</h3>
+      <p>取用户近 30 天收听次数最高的若干歌手，匹配其当前有票在售的演出。歌手头像排成一行供横滑筛选，默认选中收听最多的一位；演出卡片上附「最近听 TA X 次」的角标与抢票倒计时。</p>
+      <p>中途迭代过一版，将巡演地点由头像下方的小字移至演出卡片，使头像那一行只承担筛选歌手的职能。</p>
+      <h3>离我最近</h3>
+      <p>依据定位显示周边场馆的演出。最初版本将完整的演出卡片直接叠加于地图标记之上，导致地图本身难以辨读。调整之后，标记气泡仅保留演出类型与价格，详情收入底部抽屉；抽屉内的卡片与「最近在听」采用同一样式，使两个入口的使用体验保持一致。</p>
+      <div class="deck ph">
+      <figure><img src="assets/yc-ui/ui-home-listening.jpg" alt="有票首页「最近在听」Tab 高保真界面，顶部是听歌记录头像栏，下方是该歌手的巡演卡片" loading="lazy"><figcaption><span>终稿界面｜最近在听：顶部横排近期在听的歌手，默认选中听得最多的一位，演出卡片标「最近听 TA 45 次」与抢票倒计时</span></figcaption></figure>
+      <figure><img src="assets/yc-ui/ui-home-listening-2.jpg" alt="有票首页「最近在听」Tab 高保真界面，头像行改选声音玩具后演出列表随之更新" loading="lazy"><figcaption><span>终稿界面｜横滑切换歌手：改选声音玩具后整屏内容随之更新，头像行只管筛选，巡演地点已移到卡片里</span></figcaption></figure>
+      </div>
+      <div class="deck ph">
+      <figure><img src="assets/yc-ui/ui-home-map.jpg" alt="有票首页「离我最近」Tab 高保真界面，地图上的标记只显示价格" loading="lazy"><figcaption><span>终稿界面｜离我最近：地图标记只留演出类型与价格，地图本身保持可读</span></figcaption></figure>
+      <figure><img src="assets/yc-ui/ui-home-map-drawer.jpg" alt="有票首页「离我最近」高保真界面，点开标记后底部升起场馆抽屉" loading="lazy"><figcaption><span>终稿界面｜点开标记：底部抽屉列出该场馆的全部场次，卡片样式与「最近在听」一致</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="step row">
+    <aside class="rail">
+      <div class="ev">
+        三问对应三块内容：歌手与歌单回答「去看谁」，海报与场地回答「在哪看」，现场曲目与影像回答「值不值」。
+        <span class="src">详情页信息层级</span>
+      </div>
+    </aside>
+    <div class="main">
+      <h2>详情页只回答三个问题</h2>
+      <div class="find"><b>去看谁</b><p>歌手简介配一份热门歌曲列表，支持在列表内直接试听，用户无需跳出页面检索。旁侧附一句「你常听的 X 首歌可能出现在这场演出中」，措辞偏情感，以避免推销感。其下接入演出讨论的帖子流，让用户看到的是其他乐迷的发言，而非平台自行给出的数据。</p></div>
+      <div class="find"><b>在哪看</b><p>艺人介绍配以风格标签，用户数秒之内即可判断演出类型。海报按 3:4 全宽呈现官方主视觉。再往下为场馆名称、地址、评分与真实评价，地址支持直接跳转导航。</p></div>
+      <div class="find"><b>值不值得去</b><p>本场现场曲目由歌手方提供，无法取得者则参照同类演出推算，使用户在购票前即可判断是否会唱到自己偏爱的那首。其下为现场影像，首格放置 16:9 视频，其余为 1:1 照片。</p></div>
+      <div class="deck ph">
+      <figure><img src="assets/yc-ui/ui-detail.jpg" alt="演出详情页高保真界面，顶部海报下方是票价、时间场地与热门歌曲" loading="lazy"><figcaption><span>终稿界面｜「演出相关」Tab：票价、时间场地、热门歌曲、演出讨论帖，底部常驻「心动抢票」</span></figcaption></figure>
+      <figure><img src="assets/yc-ui/ui-detail-info.jpg" alt="演出详情页「演出详情」Tab 高保真界面，含艺人介绍、演出海报、场地信息与现场照片" loading="lazy"><figcaption><span>终稿界面｜「演出详情」Tab：艺人介绍、演出海报、场地评分与现场照片，回答「在哪看」</span></figcaption></figure>
+      <figure><img src="assets/yc-ui/ui-setlist.jpg" alt="现场演出曲目页高保真界面，列出本场 12 首曲目" loading="lazy"><figcaption><span>终稿界面｜同一 Tab 向下：本场共 12 首，标出「你常听」，回答「值不值」</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="step row">
+    <aside class="rail">
+      <div class="ev">
+        <q>TA 陪你听了 187 首歌</q>　票面采用的是真实收听数据。
+        <span class="src">电子纪念票迭代 · 情感化数据</span>
+      </div>
+      <div class="ev">
+        票头采用抽象主视觉，深紫藏青底配暖红光晕与粒子纹理，这样不必使用歌手肖像，调性也保持住了。
+        <span class="src">合规与调性的取舍</span>
+      </div>
+    </aside>
+    <div class="main">
+      <h2>购票完成之后的延续设计</h2>
+      <p>支付成功页我做成了三个后续动作的入口。页面设有吉祥物与彩带，电子票居中展示票号与二维码，其下三张行动卡分别指向三件事。</p>
+      <div class="tp"><span class="n">A</span><div><b>加入演出社群</b><p>卡面标注「已有 X 位乐迷在讨论」，以实时人数建立结伴同行的预期</p></div></div>
+      <div class="tp"><span class="n">B</span><div><b>日程提醒</b><p>演出前 7 天与 1 天自动提醒，将这段等待转化为持续的期待</p></div></div>
+      <div class="tp"><span class="n">C</span><div><b>生成纪念海报</b><p>一键发布至云村动态，使购票本身转化为可供分享的内容</p></div></div>
+      <p style="margin-top:22px;">电子纪念票原本仅是一纸凭证，改造之后更接近一件值得留存的物品。票头加入收听数据、按购票先后生成的「珍藏·现场 #003」编号缎带，以及那张抽象主视觉。同一张票既可收藏，也用于进场核验。</p>
+      <div class="deck ph">
+      <figure><img src="assets/yc-ui/ui-paid.jpg" alt="支付成功页高保真界面，电子票二维码下方是三张行动卡" loading="lazy"><figcaption><span>终稿界面｜支付成功页：票面之下是加入演出社群、日程提醒、生成纪念海报三张行动卡</span></figcaption></figure>
+      <figure><img src="assets/yc-ui/ui-ticket.jpg" alt="电子纪念票高保真界面，票头为演出主视觉" loading="lazy"><figcaption><span>终稿界面｜电子纪念票：票头换成演出主视觉，订单信息与二维码保持原位</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07 -->
+  <section class="step row">
+    <aside class="rail">
+      <div class="ev open">
+        <q>五个 Tab 混维度是最容易被忽略的结构问题。拆成三层之后，用户进入巡演页不再需要先判断该点哪一个。</q>
+        <span class="src">巡演页信息架构重构结论</span>
+      </div>
+    </aside>
+    <div class="main">
+      <h2>巡演页：把五个平级 Tab 拆成三层</h2>
+      <p>巡演页原方案将精选、最新、视频、现场、找搭子五个 Tab 平级排列，排序、内容格式与功能入口三种维度混于同一层。拆分之后，每一层只承担一项职能。</p>
+      <div class="tier"><b>① 社交行动区</b><p>均属「需要参与」的功能，自内容流中独立出来</p><div class="items">演出群聊　找搭子</div></div>
+      <div class="tier"><b>② 排序 Tab</b><p>同一内容池的两种排序方式，作为社区广场的主 Tab</p><div class="items">精选　最新</div></div>
+      <div class="tier"><b>③ 格式筛选</b><p>以胶囊标签决定内容格式，与排序彻底解耦</p><div class="items">全部　视频　图文　现场</div></div>
+      <div class="deck ph">
+      <figure><img src="assets/yc-ui/ui-tour.jpg" alt="巡演页高保真界面，列出同一巡演的多个城市场次" loading="lazy"><figcaption><span>终稿界面｜巡演页：同一巡演各城市场次并列，带倒计时、演出群聊与「找搭子」</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 09 -->
+  <section class="step row">
+    <aside class="rail">
+      <div class="ev">
+        五条决策，按它们在项目中出现的先后排列。
+        <span class="src">项目复盘</span>
+      </div>
+    </aside>
+    <div class="main">
+      <h2>项目复盘</h2>
+      <p>下面五个判断决定了方案最后的样子。每条记下决定本身、当时的理由，以及它把后面的事情带到了哪里。</p>
+
+      <div class="dec">
+        <h4><i>01</i>把收听记录当作购票意愿的判断依据</h4>
+        <dl>
+          <dt>为什么</dt><dd>这个模块能用到大麦和猫眼没有的一样东西：用户在网易云的完整收听记录。访谈里问到决定买不买票时最看重什么，「是否是喜欢的歌手」稳定排在距离、价格、时间之前，收听记录正好对着这个因素。</dd>
+          <dt>影响</dt><dd>它成了整个方案的地基。首页「最近在听」Tab、七个触点的触发条件、推荐的排序权重，都是从这条数据往下推出来的。</dd>
+        </dl>
+      </div>
+
+      <div class="dec">
+        <h4><i>02</i>新增七个云村有票的触点，每个触点有不同的触发条件</h4>
+        <dl>
+          <dt>为什么</dt><dd>主入口在侧边栏，短期内挪不动。竞品的做法是在各级页面加推荐，但大麦和猫眼因此被用户评价为「功能冗杂、容易反感」。所以这七处入口每一处都绑定了触发条件。</dd>
+          <dt>影响</dt><dd>购票入口铺进了听歌路径，条件不满足就不展示。代价是七处都要单独定义触发条件和降级态，比如歌手没有近期演出时该显示什么。这也是整个项目里最费分寸的地方，票务铺得过重会干扰听歌，这条线挪过很多次。</dd>
+        </dl>
+      </div>
+
+      <div class="dec">
+        <h4><i>03</i>详情页按照用户关心的三个问题去排序</h4>
+        <dl>
+          <dt>为什么</dt><dd>原页面按内容类型组织信息，用户要自己把这些信息拼成一个判断。访谈里他们关心的只有三件事：去看谁、在哪看、值不值。需要的信息页面上都有，缺的是顺序。</dd>
+          <dt>影响</dt><dd>三个 Tab 各自回答一个问题。现场曲目从附加信息挪到了决策依据的位置，有受访者说过「提前知道有喜欢的歌就更想去」，这条原本排得很靠后。</dd>
+        </dl>
+      </div>
+
+      <div class="dec">
+        <h4><i>04</i>一个控件只保留一个功能</h4>
+        <dl>
+          <dt>为什么</dt><dd>这条是从一次失败的迭代里长出来的。「最近在听」中途有一版把巡演地点塞进了头像下方，那一行要同时承担筛选歌手和展示地点，怎么调都读着乱。</dd>
+          <dt>影响</dt><dd>它后来成了通用判据，用在好几个地方：巡演页五个平级 Tab 拆成三层，地图标记只留演出类型和价格、详情收进底部抽屉。</dd>
+        </dl>
+      </div>
+
+      <div class="dec">
+        <h4><i>05</i>购票结束之后，社区的留存和纪念增加用户归属感</h4>
+        <dl>
+          <dt>为什么</dt><dd>目标里有社区回流和留存，单靠卖出一张票达不到。网易云手里有 8 亿人的乐评社区，演出结束之后该往哪儿去，这个产品比票务平台更有条件回答。</dd>
+          <dt>影响</dt><dd>支付成功页变成三个后续动作的入口，电子票从凭证改成可收藏的票根，社区帖自带演出话题标签，随内容流回首页和搜索。难点在节奏，购票这段要快，社区这段需要用户停下来，所以把它们分到不同的页面，没有挤在一屏里。</dd>
+        </dl>
+      </div>
+
+      <div class="boundary">
+        <div class="hd">未完成</div>
+        <p>七个触点的触发条件和详情页的三段分法都只过了设计评审，没有找用户实走一遍，所以它们是否真的降低了判断成本，目前只是推断。票档、实名、支付这中间三屏沿用原流程未做改动。购后社区的部分停在结构层，内容规则和运营机制没有往下写。</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="end">
+  <div class="inner">
+    <div class="nx">回到索引</div>
+    <a href="index.html">返回作品索引 →</a>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

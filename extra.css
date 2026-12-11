@@ -1,0 +1,166 @@
+/* ============================================================
+   extra.css —— 编辑风（第 31 版）的补充组件
+   case.css 是底，这里只放 case.css 里没有、而新内容需要的部分。
+   取 case.css 的 token：暖白纸面、暖黑墨色、Instrument Serif、Inter。
+   替代原先的 square.css，那一层整体撤掉了。
+   ============================================================ */
+
+/* ---------- 图组 ---------- */
+.deck{ display:grid; gap:12px; margin:28px 0 0; }
+.deck.c1{ grid-template-columns:minmax(0,1fr); }
+.deck.c2{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+.deck.c3{ grid-template-columns:repeat(3,minmax(0,1fr)); }
+.deck figure{ margin:0; }
+.deck img{
+  width:100%; display:block; cursor:zoom-in;
+  border:1px solid var(--rule); background:#fff;
+  transition:border-color .18s ease;
+}
+.deck figure:hover img{ border-color:var(--ink-4); }
+.deck figcaption{
+  margin-top:9px; font-size:var(--t-micro); line-height:1.7; color:var(--ink-4);
+  font-family:var(--label);
+}
+.deck figcaption span{ color:var(--ink-3); }
+.deck figcaption::after{
+  content:"点击放大"; display:inline-block; margin-left:8px;
+  color:var(--ink-4); white-space:nowrap;
+}
+/* 手机真机截图：固定三栏，不随容器伸缩 */
+.deck.ph{ grid-template-columns:repeat(3,288px); justify-content:start; align-items:start; }
+.deck.ph img{ background:#F6F4F1; }
+@media (max-width:980px){ .deck.ph{ grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); } }
+@media (max-width:720px){
+  .deck.ph,.deck.c2,.deck.c3{ grid-template-columns:minmax(0,1fr); }
+}
+
+/* ---------- 小节标题 ---------- */
+.sub{
+  font-family:var(--serif); font-weight:400; font-size:26px; letter-spacing:0;
+  color:var(--ink); margin:56px 0 18px; padding-bottom:10px;
+  border-bottom:1px solid var(--rule);
+}
+
+/* ---------- 现有功能清单 ---------- */
+.inv{ display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:18px; margin:18px 0 0; }
+.inv > div{ border-top:1px solid var(--rule-2); padding-top:13px; }
+.inv b{ display:block; font-size:var(--t-caption); font-weight:600; color:var(--ink); margin-bottom:9px; }
+.inv span{ display:block; font-size:var(--t-micro); line-height:1.95; color:var(--ink-3); }
+@media (max-width:760px){ .inv{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+
+/* ---------- 三段链路 ---------- */
+.chain{ margin:18px 0 0; }
+.chain .seg{ padding:26px 0; border-top:1px solid var(--rule); }
+.chain .seg:first-child{ border-top:0; padding-top:8px; }
+.chain .hd{
+  font-family:var(--serif); font-size:22px; letter-spacing:0;
+  color:var(--ink); margin-bottom:10px;
+}
+.chain .flow{ margin:0 0 14px; font-size:var(--t-caption); line-height:2.05; color:var(--ink-3); }
+.chain .flow b{ font-weight:500; color:var(--ink-2); }
+.chain ul{ margin:0; padding:0; list-style:none; }
+.chain ul li{
+  position:relative; padding-left:16px; margin-bottom:9px;
+  font-size:var(--t-caption); line-height:1.85; color:var(--ink-2);
+}
+.chain ul li::before{ content:"·"; position:absolute; left:4px; color:var(--unresolved); }
+.chain ul li b{ font-weight:600; color:var(--ink); margin-right:9px; }
+
+/* ---------- 用户原话：靠留白与引号，不加竖线 ---------- */
+.says{
+  margin:20px 0 0; padding:0; list-style:none;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px 32px;
+}
+.says li{
+  font-size:var(--t-caption); line-height:1.95; color:var(--ink-2);
+  font-style:italic;
+  text-indent:-1em; padding-left:1em;
+}
+@media (max-width:760px){ .says{ grid-template-columns:minmax(0,1fr); } }
+
+/* ---------- 竞品对照 ---------- */
+.cmp{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px; margin:18px 0 0; }
+.cmp > div{ border-top:1px solid var(--rule-2); padding-top:13px; }
+.cmp b{ display:block; font-family:var(--serif); font-size:24px; letter-spacing:0; color:var(--ink); }
+.cmp .how{
+  display:block; font-family:var(--label); font-size:var(--t-micro);
+  color:var(--ink-4); margin:5px 0 14px;
+}
+.cmp .pro,.cmp .con{ display:block; font-size:var(--t-caption); line-height:1.85; margin-bottom:10px; }
+.cmp .pro{ color:var(--ink-2); }
+.cmp .con{ color:var(--ink-3); }
+.cmp .pro::before,.cmp .con::before{
+  display:block; margin-bottom:2px; font-family:var(--label);
+  font-size:var(--t-micro); letter-spacing:.04em;
+}
+.cmp .pro::before{ content:"优点"; color:var(--ink-4); }
+.cmp .con::before{ content:"缺点"; color:var(--unresolved); }
+@media (max-width:760px){ .cmp{ grid-template-columns:minmax(0,1fr); } }
+
+/* ---------- 信息架构 ---------- */
+.ia{ margin:18px 0 26px; }
+.ia > div{
+  display:grid; grid-template-columns:120px minmax(0,1fr); gap:18px;
+  padding:13px 0; border-top:1px solid var(--rule); align-items:baseline;
+}
+.ia > div:first-child{ border-top:0; }
+.ia b{ font-family:var(--label); font-size:var(--t-micro); font-weight:500;
+       letter-spacing:.04em; color:var(--ink-4); }
+.ia span{ font-size:var(--t-caption); line-height:1.95; color:var(--ink-2); }
+@media (max-width:600px){ .ia > div{ grid-template-columns:minmax(0,1fr); gap:4px; } }
+
+/* ---------- 核心链路一行 ---------- */
+.flowline{
+  margin:18px 0 26px; font-size:var(--t-caption); line-height:2.05; color:var(--ink-2);
+}
+.flowline b{ font-weight:600; color:var(--ink); }
+
+/* ---------- 六条设计决策 ---------- */
+.dec{ padding:34px 0; border-top:1px solid var(--rule); }
+.dec:first-of-type{ border-top:0; padding-top:10px; }
+.dec h4{
+  margin:0 0 18px; font-family:var(--serif); font-weight:400; font-size:28px;
+  letter-spacing:0; line-height:1.3; color:var(--ink);
+}
+.dec h4 i{
+  font-style:normal; font-family:var(--label); font-size:var(--t-micro);
+  font-weight:500; letter-spacing:.06em; color:var(--ink-4);
+  margin-right:14px; vertical-align:.22em;
+}
+.dec dl{ margin:0; display:grid; grid-template-columns:64px minmax(0,1fr); gap:14px 26px; }
+.dec dt{ font-family:var(--label); font-size:var(--t-micro); letter-spacing:.04em;
+         color:var(--ink-4); padding-top:4px; }
+.dec dd{ margin:0; font-size:var(--t-caption); line-height:1.95; color:var(--ink-2); }
+@media (max-width:600px){
+  .dec dl{ grid-template-columns:minmax(0,1fr); gap:4px; }
+  .dec dt{ padding-top:10px; }
+}
+
+/* ---------- 边注：去竖线，改留白 ---------- */
+.ev{ border-left:0; padding-left:0; padding-top:13px; }
+.ev .src{ color:var(--ink-4); }
+.ev.open .src{ color:var(--unresolved); }
+
+/* ---------- 四个项目：各自一块淡底，左右交错出血 ---------- */
+.mq-i{ position:relative; z-index:0; padding:72px 0; margin-bottom:0; }
+.mq-i::before{ content:""; position:absolute; z-index:-1; top:0; bottom:0; }
+.mq-i:nth-of-type(odd)::before{  left:calc(-50vw + 50%); right:-32px; }
+.mq-i:nth-of-type(even)::before{ right:calc(-50vw + 50%); left:-32px; }
+.mq-i:nth-of-type(1)::before{ background:#F4EFE7; }
+.mq-i:nth-of-type(2)::before{ background:#EFF1EC; }
+.mq-i:nth-of-type(3)::before{ background:#F6EDE6; }
+.mq-i:nth-of-type(4)::before{ background:#EEEFF3; }
+@media (max-width:860px){
+  .mq-i{ padding:48px 0; margin-bottom:0; }
+  .mq-i::before{ left:calc(-50vw + 50%)!important; right:calc(-50vw + 50%)!important; }
+}
+
+/* ---------- 可读性修正 ----------
+   case.css 原本的 --ink-4 是 #928C84，对暖白纸面只有 3.22:1。
+   它用在所有 12px 的小标签上（kicker、来源、年份、图注、卡片元信息），
+   低于 WCAG AA 对正文的 4.5:1 要求，全站 97 处。
+   这里压深到 #6F6961：对纸面 5.28:1，对索引页四块淡底最低 4.72:1，都过线。
+   色相不变，仍是同一族暖灰，层级关系照旧。
+   首屏主张句是 56px 的大字，走 3:1 标准，保留原本更浅的灰以维持两段式对比。 */
+:root{ --ink-4:#6F6961; }
+.thesis{ color:#928C84; }

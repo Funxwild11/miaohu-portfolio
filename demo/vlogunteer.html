@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Spark Vlogunteer – Glasgow 2026</title>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width:100%; height:100%;
+  font-family: -apple-system,'Segoe UI',sans-serif;
+  background:#1a1a1a;
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden;
+}
+#phone {
+  width:390px; height:844px;
+  background:#fff; border-radius:48px;
+  box-shadow:0 30px 80px rgba(0,0,0,.6);
+  overflow:hidden; position:relative;
+  display:flex; flex-direction:column;
+}
+.status-bar {
+  flex-shrink:0; height:44px;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:0 24px; font-size:15px; font-weight:600;
+  position:relative; z-index:100;
+}
+#screens { flex:1; position:relative; overflow:hidden; }
+.screen {
+  position:absolute; inset:0;
+  overflow-y:auto; overflow-x:hidden;
+  opacity:0; pointer-events:none;
+  transform:translateX(100%);
+  scrollbar-width:none;
+}
+.screen::-webkit-scrollbar { display:none; }
+/* Active state — no transition here, all transitions handled via JS inline styles */
+.screen.active { opacity:1; pointer-events:all; transform:translateX(0); }
+
+:root {
+  --yellow:#FFB800; --orange:#FF8C00;
+  --lime:#C6E400; --sky:#87CEEB;
+}
+
+/* Gradients */
+.bg-orange { background:linear-gradient(160deg,#FFD700 0%,#FFB800 45%,#FF8C00 100%); min-height:100%; }
+.bg-sky { background:linear-gradient(160deg,#B8E8FF 0%,#C8F0C8 100%); min-height:100%; }
+
+/* Typography */
+.title-xl { font-size:32px; font-weight:800; line-height:1.15; color:#fff; }
+.title-lg { font-size:26px; font-weight:800; line-height:1.2; color:#1a1a1a; }
+.sub-dark { font-size:14px; color:#555; line-height:1.55; }
+.sub-white { font-size:14px; color:rgba(255,255,255,.85); line-height:1.55; }
+
+/* Buttons */
+.btn {
+  width:100%; padding:16px; border:none; border-radius:14px;
+  font-size:15px; font-weight:800; letter-spacing:1.5px;
+  text-transform:uppercase; cursor:pointer;
+  transition:transform .1s;
+}
+.btn:active { transform:scale(.97); }
+.btn-yellow { background:var(--yellow); color:#1a1a1a; }
+.btn-white { background:#fff; color:var(--orange); }
+.btn-outline { background:transparent; border:2px solid var(--yellow); color:var(--yellow); }
+.btn-lime { background:linear-gradient(135deg,#8BC34A,#C6E400); color:#1a1a1a; }
+.btn-orange { background:linear-gradient(135deg,var(--orange),var(--yellow)); color:#fff; }
+
+/* Input */
+.input-wrap { position:relative; margin-bottom:12px; }
+.input-field {
+  width:100%; padding:14px 14px 14px 44px;
+  background:#fff; border:none; border-radius:12px;
+  font-size:15px; color:#333; outline:none;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+.input-icon { position:absolute; left:14px; top:50%; transform:translateY(-50%); color:#aaa; font-size:18px; }
+
+/* Cards */
+.card { background:#fff; border-radius:16px; padding:16px; box-shadow:0 4px 16px rgba(0,0,0,.08); margin-bottom:12px; }
+
+/* Bottom Nav */
+.bottom-nav {
+  flex-shrink:0; height:72px; background:#fff;
+  border-top:1px solid #eee;
+  display:flex; align-items:center; justify-content:space-around;
+}
+.nav-btn {
+  width:56px; height:56px;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  border:none; background:transparent; cursor:pointer;
+  border-radius:14px; font-size:22px; transition:background .15s;
+  position:relative;
+}
+.nav-btn.active { background:var(--yellow); }
+.nav-btn span { font-size:10px; color:#888; margin-top:1px; }
+.nav-btn.active span { color:#1a1a1a; }
+/* Badge */
+.nav-badge {
+  position:absolute; top:4px; right:4px;
+  min-width:18px; height:18px; border-radius:9px;
+  background:#FF3B30; color:#fff; font-size:11px; font-weight:800;
+  display:flex; align-items:center; justify-content:center;
+  padding:0 4px; display:none;
+}
+
+/* Stepper */
+.stepper { display:flex; align-items:center; margin-bottom:4px; }
+.step-dot {
+  width:18px; height:18px; border-radius:50%;
+  background:#ddd; border:3px solid #ddd; flex-shrink:0;
+}
+.step-dot.done,.step-dot.active { background:var(--sky); border-color:var(--sky); }
+.step-dot.active { box-shadow:0 0 0 3px rgba(135,206,235,.4); }
+.step-line { flex:1; height:3px; background:#ddd; }
+.step-line.done { background:var(--sky); }
+.step-label { font-size:12px; font-weight:700; color:var(--sky); margin-bottom:12px; }
+.step-label.pos1 { text-align:left; }
+.step-label.pos2 { text-align:center; }
+.step-label.pos3 { text-align:right; }
+
+/* Role grid */
+.role-grid { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+.role-card {
+  background:#f5f5f5; border-radius:20px; padding:16px 10px 12px;
+  display:flex; flex-direction:column; align-items:center;
+  cursor:pointer; transition:all .2s; border:3px solid transparent;
+}
+.role-card.selected { border-color:var(--sky); background:#E8F7FF; }
+.role-avatar { width:90px; height:90px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:42px; margin-bottom:8px; position:relative; }
+.role-check { position:absolute; bottom:2px; right:2px; width:26px; height:26px; border-radius:50%; background:#4CAF50; color:#fff; display:none; align-items:center; justify-content:center; font-size:14px; }
+.role-card.selected .role-check { display:flex; }
+
+/* Mission card */
+.mission-card {
+  background:#fff; border-radius:16px; display:flex; align-items:center;
+  gap:14px; padding:14px; margin-bottom:12px; cursor:pointer;
+  box-shadow:0 2px 10px rgba(0,0,0,.07); border:3px solid transparent;
+}
+.mission-card.selected { border-color:#2196F3; }
+.mission-badge { width:60px; height:60px; border-radius:12px; display:flex; align-items:center; justify-content:center; font-size:30px; flex-shrink:0; }
+
+/* Level card */
+.level-card {
+  border-radius:18px; padding:16px; margin-bottom:12px; cursor:pointer;
+  border:3px solid transparent; transition:all .2s;
+}
+.level-card.selected { border-color:var(--sky); }
+
+/* Challenge / Q cards horizontal scroll */
+.h-scroll {
+  display:flex; gap:14px; overflow-x:auto; padding:4px 0 16px;
+  scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch;
+  scrollbar-width:none;
+}
+.h-scroll::-webkit-scrollbar { display:none; }
+.h-card {
+  min-width:230px; border-radius:16px; padding:18px 16px;
+  scroll-snap-align:start; flex-shrink:0; cursor:pointer;
+}
+.h-card.lime { background:var(--lime); }
+.h-card.orange-card { background:var(--orange); color:#fff; }
+.h-card.blue { background:#E3F2FD; }
+.h-card.purple { background:#F3E5F5; }
+.card-tag { font-size:14px; font-weight:800; margin-bottom:10px; }
+.card-body { font-size:13px; line-height:1.6; }
+
+/* Record button */
+.rec-ring {
+  width:64px; height:64px; border-radius:50%;
+  border:5px solid var(--orange);
+  display:flex; align-items:center; justify-content:center;
+  margin:0 auto; animation:pulse 1.6s ease-in-out infinite;
+  cursor:pointer;
+}
+.rec-dot { width:30px; height:30px; border-radius:50%; background:var(--orange); }
+@keyframes pulse {
+  0%,100% { box-shadow:0 0 0 0 rgba(255,140,0,.35); }
+  50% { box-shadow:0 0 0 14px rgba(255,140,0,0); }
+}
+
+/* Upload card */
+.upload-card { border-radius:20px; overflow:hidden; background:linear-gradient(135deg,#FFB800,#76C442); padding:14px; }
+.upload-thumb { width:100%; aspect-ratio:16/9; background:#555; border-radius:12px; overflow:hidden; position:relative; }
+.upload-check { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,.3); font-size:58px; }
+
+/* Scene map */
+.scene-map {
+  background:linear-gradient(180deg,#B8E8FF 0%,#87CEEB 100%);
+  min-height:100%; position:relative; overflow:hidden;
+  display:flex; flex-direction:column; align-items:center;
+  padding:20px 0 40px;
+}
+.map-path { width:80%; position:relative; margin-top:20px; }
+.map-step-dot {
+  width:48px; height:48px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px; font-weight:800; border:3px solid #fff;
+  background:#ddd; color:#aaa;
+}
+.map-step-dot.done { background:var(--sky); color:#fff; }
+.map-step-dot.active { background:var(--sky); color:#fff; border:3px solid #fff; box-shadow:0 0 0 5px rgba(135,206,235,.5); }
+
+/* Celebration screen */
+.celeb-screen { min-height:100%; display:flex; flex-direction:column; align-items:center; text-align:center; padding:30px 24px 40px; }
+.mascot { font-size:100px; animation:bounce 0.9s ease-in-out infinite alternate; display:block; }
+@keyframes bounce { from { transform:translateY(0); } to { transform:translateY(-16px); } }
+
+/* Edit Part card */
+.part-card {
+  border-radius:14px; overflow:hidden; position:relative;
+  margin-bottom:18px; cursor:pointer;
+}
+.part-thumb { width:100%; height:160px; display:flex; align-items:center; justify-content:center; position:relative; }
+.part-label { position:absolute; bottom:0; left:0; right:0; background:linear-gradient(transparent,rgba(0,0,0,.55)); padding:10px 14px; }
+.part-locked { background:#f0f0f0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:8px; height:120px; border-radius:14px; border:2px dashed #ddd; }
+.change-btn { position:absolute; top:10px; right:10px; background:var(--sky); color:#fff; font-size:12px; font-weight:700; padding:5px 14px; border-radius:20px; border:none; cursor:pointer; }
+
+/* Processing bar */
+.proc-bar { height:5px; background:#eee; border-radius:3px; overflow:hidden; margin-top:20px; }
+.proc-fill { height:100%; background:linear-gradient(90deg,var(--orange),var(--lime)); border-radius:3px; animation:fill 3s ease-in-out infinite; width:0; }
+@keyframes fill { 0%{width:0} 70%{width:85%} 100%{width:95%} }
+
+/* Countdown */
+.countdown-big { font-size:64px; font-weight:900; color:#fff; letter-spacing:-2px; }
+
+/* Diary */
+.tag-chip { display:inline-block; background:rgba(255,255,255,.25); border-radius:20px; padding:4px 12px; color:#fff; font-size:13px; font-weight:700; margin:4px 4px 0 0; }
+
+/* Signup illustration */
+.signup-illus { height:180px; position:relative; overflow:hidden; }
+.sky-bg { background:linear-gradient(180deg,#87CEEB,#B8E8FF); height:100%; position:relative; }
+.cloud { position:absolute; background:#fff; border-radius:20px; opacity:.9; }
+.cloud::before,.cloud::after { content:''; position:absolute; background:#fff; border-radius:50%; }
+.cloud-1 { width:70px; height:22px; top:25%; left:15%; }
+.cloud-1::before { width:30px; height:30px; top:-14px; left:10px; }
+.cloud-1::after { width:22px; height:22px; top:-10px; left:30px; }
+.cloud-2 { width:50px; height:16px; top:40%; left:55%; }
+.cloud-2::before { width:22px; height:22px; top:-10px; left:8px; }
+.hill { position:absolute; bottom:-1px; left:-10%; right:-10%; height:100px; background:linear-gradient(160deg,#FFD700,#FF8C00); border-radius:60% 60% 0 0; }
+
+/* Session pill */
+.session-pill {
+  display:flex; align-items:center; justify-content:space-between;
+  padding:14px 20px; border-radius:28px;
+  background:#e0e0e0; color:#888;
+  font-size:15px; cursor:pointer; transition:all .15s;
+}
+.session-pill.selected { background:var(--yellow); color:#1a1a1a; }
+
+/* Misc */
+.pad { padding:20px; }
+.mb-8{margin-bottom:8px} .mb-12{margin-bottom:12px} .mb-16{margin-bottom:16px} .mb-20{margin-bottom:20px} .mt-8{margin-top:8px}
+.text-center{text-align:center}
+.fade-in{animation:fadeIn .45s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<div id="phone">
+  <div class="status-bar" id="statusBar">
+    <span id="clock">9:41</span>
+    <div style="display:flex;gap:6px;align-items:center;font-size:13px;">📶🔋</div>
+  </div>
+
+  <div id="screens">
+
+  <!-- ══ SIGN UP ══ -->
+  <div class="screen active" id="s-signup" style="background:linear-gradient(160deg,#FFD700,#FFB800 45%,#FF8C00);">
+    <div class="signup-illus">
+      <div class="sky-bg">
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div style="position:absolute;right:-10px;top:0;font-size:90px;">🌳</div>
+        <div class="hill"></div>
+      </div>
+    </div>
+    <div class="pad fade-in" style="display:flex;flex-direction:column;min-height:calc(100% - 180px);">
+      <h1 class="title-xl mb-20" style="margin-top:12px;">Sign Up</h1>
+      <div class="input-wrap">
+        <span class="input-icon">👤</span>
+        <input class="input-field" placeholder="Username" type="text">
+      </div>
+      <div class="input-wrap mb-20">
+        <span class="input-icon">🔒</span>
+        <input class="input-field" placeholder="Password" type="password">
+      </div>
+      <button class="btn btn-white" onclick="go('s-pick-field')">Sign Up</button>
+      <div style="flex:1"></div>
+      <div class="text-center" style="padding:20px 0;">
+        <p style="font-size:22px;font-weight:900;color:#fff;letter-spacing:1px;">Spark Vlogunteer</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ PICK FIELD ══ -->
+  <div class="screen" id="s-pick-field" style="background:linear-gradient(160deg,#FFD700,#FFB800 45%,#FF8C00);">
+    <div class="pad fade-in">
+      <h1 class="title-xl mb-20" style="margin-top:8px;">Pick Your Field,<br>Reporter #001!</h1>
+      <div class="mission-card selected" onclick="selectMission(this)">
+        <div class="mission-badge" style="background:linear-gradient(135deg,#6A1B9A,#1565C0,#0097A7);">🏟️</div>
+        <div style="flex:1">
+          <div style="font-size:15px;font-weight:700;color:#1a1a1a;">2026 Commonwealth Game</div>
+          <div class="mission-sel-badge" style="background:#2196F3;color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;display:inline-block;margin-top:5px;">✓ Selected</div>
+        </div>
+      </div>
+      <div class="mission-card" onclick="selectMission(this)">
+        <div class="mission-badge" style="background:#1a5c1a;">⚽</div>
+        <div style="flex:1">
+          <div style="font-size:15px;font-weight:700;color:#1a1a1a;">The Celtic FC</div>
+          <div style="font-size:12px;color:#888;">Coming soon</div>
+        </div>
+      </div>
+      <div class="mission-card" style="opacity:.4;pointer-events:none;">
+        <div class="mission-badge" style="background:#e0e0e0;">🔒</div>
+        <div style="flex:1"><div style="font-size:14px;color:#aaa;">More Missions Coming Soon...</div></div>
+      </div>
+      <div style="height:16px"></div>
+      <button class="btn btn-white" onclick="go('s-squad')">CONTINUE</button>
+    </div>
+  </div>
+
+  <!-- ══ CHOOSE SQUAD ══ -->
+  <div class="screen" id="s-squad" style="background:#fff;">
+    <div class="pad fade-in">
+      <h1 class="title-lg mb-8" style="margin-top:8px;">Choose Your Squad!</h1>
+      <p class="sub-dark mb-20">The 2026 Games are full of untold stories.<br>What's your reporting style today?<br>Pick a path and start the adventure!</p>
+      <div class="role-grid mb-20">
+        <div class="role-card selected" onclick="selectRole(this)">
+          <div class="role-avatar" style="background:#FFF3E0;">🦺<div class="role-check">✓</div></div>
+          <div style="font-size:13px;font-weight:700;text-align:center;">Security Volunteer</div>
+        </div>
+        <div class="role-card" onclick="selectRole(this)">
+          <div class="role-avatar" style="background:#E3F2FD;">🗺️<div class="role-check">✓</div></div>
+          <div style="font-size:13px;font-weight:700;text-align:center;">Venue Guide</div>
+        </div>
+        <div class="role-card" onclick="selectRole(this)">
+          <div class="role-avatar" style="background:#F3E5F5;">🏆<div class="role-check">✓</div></div>
+          <div style="font-size:13px;font-weight:700;text-align:center;">Award Assistant</div>
+        </div>
+        <div class="role-card" onclick="selectRole(this)">
+          <div class="role-avatar" style="background:#E8F5E9;">🚑<div class="role-check">✓</div></div>
+          <div style="font-size:13px;font-weight:700;text-align:center;">First Aid Responder</div>
+        </div>
+      </div>
+      <button class="btn btn-yellow" onclick="go('s-level')">CONTINUE</button>
+    </div>
+  </div>
+
+  <!-- ══ PICK YOUR LEVEL ══ -->
+  <div class="screen" id="s-level" style="background:#fff;">
+    <div class="pad fade-in">
+      <h1 class="title-lg mb-8" style="margin-top:8px;">Pick Your level !</h1>
+      <p class="sub-dark mb-20">How are you feeling today?<br>Choose your interview style!</p>
+      <div class="level-card selected" style="background:#B8E8FF;" onclick="selectLevel(this)">
+        <div style="font-size:16px;font-weight:800;color:#1565C0;margin-bottom:8px;">Quick &amp; Friendly ✓</div>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="width:64px;height:64px;background:rgba(255,255,255,.6);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;flex-shrink:0;">🧒</div>
+          <div>
+            <div style="font-size:14px;font-weight:800;color:#1565C0;margin-bottom:4px;">Chill Mode</div>
+            <div style="font-size:12px;color:#1a1a1a;line-height:1.5;">Light, fun questions. Perfect for a warm first interview!</div>
+          </div>
+        </div>
+      </div>
+      <div class="level-card" style="background:#F3E5F5;" onclick="selectLevel(this)">
+        <div style="font-size:14px;font-weight:700;color:#7B1FA2;margin-bottom:8px;">Deep &amp; Bold</div>
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="width:64px;height:64px;background:rgba(255,255,255,.6);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:36px;flex-shrink:0;">🎙️</div>
+          <div>
+            <div style="font-size:14px;font-weight:800;color:#7B1FA2;margin-bottom:4px;">Pro Mode</div>
+            <div style="font-size:12px;color:#1a1a1a;line-height:1.5;">Hard-hitting questions! Uncover deep stories like a real TV journalist.</div>
+          </div>
+        </div>
+      </div>
+      <div style="height:16px"></div>
+      <button class="btn btn-yellow" onclick="go('s-countdown')">LET'S GO</button>
+    </div>
+  </div>
+
+  <!-- ══ COUNTDOWN ══ -->
+  <div class="screen" id="s-countdown" style="background:linear-gradient(160deg,#FFD700,#FFB800 40%,#FF8C00);">
+    <div class="pad fade-in" style="min-height:100%;display:flex;flex-direction:column;">
+      <div style="height:16px"></div>
+      <h1 class="title-xl" style="font-size:40px;margin-bottom:4px;">The<br>Countdown<br>Is On</h1>
+      <p class="sub-white mb-24">23/7/2026 10:00</p>
+      <div class="text-center mb-24">
+        <div style="font-size:13px;color:rgba(255,255,255,.8);letter-spacing:1px;margin-bottom:4px;">Only left</div>
+        <div style="font-size:13px;color:rgba(255,255,255,.8);letter-spacing:3px;margin-bottom:8px;">DAYS / HRS / MINS</div>
+        <div class="countdown-big" id="cdDisplay">51/14/22</div>
+      </div>
+      <div style="flex:1"></div>
+      <div style="background:rgba(255,255,255,.18);border-radius:16px;padding:20px;margin-bottom:20px;">
+        <p style="color:#fff;font-size:14px;line-height:1.7;text-align:center;">
+          Everything is set. you and your co-host are officially on the roster. Now we wait for the action to begin.<br><br>
+          (Pro tip: Arrive <strong>1 hour</strong> before your slot to grab your official press badges and get your quick crew briefing.)
+        </p>
+      </div>
+      <button class="btn btn-white" onclick="go('s-scene-map')">START MY MISSION →</button>
+    </div>
+  </div>
+
+  <!-- ══ SCENE MAP ══ -->
+  <div class="screen" id="s-scene-map">
+    <div class="scene-map fade-in">
+      <h1 style="font-size:28px;font-weight:800;color:#1a1a1a;text-align:center;">Action!<br>Your Scene Map</h1>
+      <!-- SVG snake path -->
+      <div style="width:300px;height:460px;position:relative;margin-top:10px;">
+        <!-- START flag -->
+        <div style="position:absolute;top:0;right:60px;text-align:center;">
+          <div style="font-size:44px;">🚩</div>
+          <div style="font-size:11px;font-weight:800;color:#888;letter-spacing:1px;">START</div>
+        </div>
+        <!-- Snake path SVG -->
+        <svg width="300" height="460" style="position:absolute;top:0;left:0;">
+          <path d="M220,60 Q220,120 150,120 Q80,120 80,180 Q80,240 150,240 Q220,240 220,300 Q220,360 150,360"
+                fill="none" stroke="white" stroke-width="24" stroke-linecap="round"/>
+          <path d="M220,60 Q220,120 150,120 Q80,120 80,180 Q80,240 150,240 Q220,240 220,300 Q220,360 150,360"
+                fill="none" stroke="#ddd" stroke-width="4" stroke-linecap="round" stroke-dasharray="8 8"/>
+        </svg>
+        <!-- Step dots positioned on path -->
+        <div id="mapDot1" class="map-step-dot" style="position:absolute;top:144px;right:46px;">1</div>
+        <div id="mapDot2" class="map-step-dot" style="position:absolute;top:256px;left:56px;">2</div>
+        <div id="mapDot3" class="map-step-dot" style="position:absolute;top:374px;left:112px;">3</div>
+        <!-- Trophy -->
+        <div style="position:absolute;bottom:0;left:90px;text-align:center;">
+          <div style="font-size:44px;">🏆</div>
+          <div style="font-size:11px;font-weight:800;color:#888;letter-spacing:1px;">WINNER</div>
+        </div>
+      </div>
+      <div style="height:16px"></div>
+      <button class="btn btn-yellow" style="width:80%;border-radius:28px;" id="mapContinueBtn" onclick="goToCurrentStep()">CONTINUE →</button>
+    </div>
+  </div>
+
+  <!-- ══ STEP 1: Zero to Hero: Reporter Path ══ -->
+  <div class="screen" id="s-step1" style="background:#fff;">
+    <div class="pad fade-in" style="padding-bottom:24px;">
+      <!-- stepper -->
+      <div class="stepper mt-8"><div class="step-dot active"></div><div class="step-line"></div><div class="step-dot"></div><div class="step-line"></div><div class="step-dot"></div></div>
+      <div class="step-label pos1">Step1</div>
+      <h1 class="title-lg mb-8">Zero to Hero:<br>Reporter Path</h1>
+      <p class="sub-dark mb-20">Ready, set, action!<br>Pick a challenge card to kick off your video.</p>
+      <div class="h-scroll">
+        <div class="h-card lime" onclick="launchCamera(1)">
+          <div class="card-tag">🎤 One Word Only!</div>
+          <div class="card-body">"Look at the camera together. On the count of 3, shout ONE word that describes your feeling right now!<br><br><strong>3… 2… 1…"</strong></div>
+        </div>
+        <div class="h-card orange-card" onclick="launchCamera(1)">
+          <div class="card-tag">🎬 The Mission Proof</div>
+          <div class="card-body">Flip the camera! Film ONE object that screams "The mission has officially started!" (A ticket? A lanyard? The stadium?)</div>
+        </div>
+      </div>
+      <p style="font-size:12px;color:#bbb;text-align:center;margin-top:4px;">← Swipe to see more</p>
+      <div style="height:20px"></div>
+      <div class="rec-ring" onclick="launchCamera(1)"><div class="rec-dot"></div></div>
+      <p style="text-align:center;font-size:12px;color:#aaa;margin-top:8px;">Tap to record</p>
+    </div>
+  </div>
+
+  <!-- ══ CAMERA ══ -->
+  <div class="screen" id="s-camera" style="background:#000;display:flex;flex-direction:column;">
+    <div style="padding:12px 16px;background:#000;flex-shrink:0;">
+      <button style="background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:20px;padding:8px 16px;font-size:14px;font-weight:700;cursor:pointer;" onclick="goBack()">← Back</button>
+    </div>
+    <div style="flex:1;position:relative;overflow:hidden;">
+      <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a2a1a,#2a3a2a);display:flex;align-items:center;justify-content:center;position:relative;">
+        <div style="position:absolute;inset:0;background:rgba(0,0,0,.15);"></div>
+        <div style="position:absolute;top:0;left:0;right:0;bottom:30%;background:linear-gradient(135deg,#1a3a5c,#224422,#2a2a5a);opacity:.7;"></div>
+        <!-- Instruction overlay -->
+        <div id="camOverlay" style="position:absolute;top:0;left:0;right:0;background:rgba(255,255,255,.92);padding:18px 16px;margin:14px;border-radius:16px;z-index:10;">
+          <div style="font-size:16px;font-weight:800;margin-bottom:6px;" id="camTitle">🎤 One Word Only!</div>
+          <div style="font-size:13px;color:#444;line-height:1.5;" id="camText">Look at the camera together. On the count of 3, shout ONE word that describes your feeling right now!<br><strong>3… 2… 1…</strong></div>
+        </div>
+        <div style="position:absolute;top:14px;right:14px;background:#FF1744;color:#fff;font-size:11px;font-weight:900;padding:4px 10px;border-radius:20px;z-index:11;">● LIVE</div>
+      </div>
+    </div>
+    <div style="background:#111;padding:7px;display:flex;justify-content:center;gap:10px;flex-shrink:0;">
+      <button class="zoom-b">0.5×</button>
+      <button class="zoom-b active">1×</button>
+      <button class="zoom-b">2×</button>
+    </div>
+    <div style="background:#111;display:flex;align-items:center;justify-content:space-around;padding:14px 0;flex-shrink:0;">
+      <div style="width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;">⚡</div>
+      <div>
+        <div style="display:flex;gap:0;background:rgba(255,255,255,.15);border-radius:20px;overflow:hidden;margin-bottom:10px;">
+          <button style="padding:7px 16px;font-size:13px;font-weight:600;color:rgba(255,255,255,.6);border:none;background:transparent;cursor:pointer;">Video</button>
+          <button style="padding:7px 16px;font-size:13px;font-weight:600;color:#111;background:#fff;border-radius:20px;border:none;cursor:pointer;">Photo</button>
+        </div>
+        <div style="display:flex;justify-content:center;">
+          <div onclick="captureAndUpload()" style="width:72px;height:72px;border-radius:50%;background:#fff;border:4px solid #555;cursor:pointer;transition:transform .1s;" onmousedown="this.style.transform='scale(.9)'" onmouseup="this.style.transform=''"></div>
+        </div>
+      </div>
+      <div style="width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.15);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;">🔄</div>
+    </div>
+  </div>
+
+  <!-- ══ STEP 1 UPLOAD ══ -->
+  <div class="screen" id="s-upload1" style="background:#fff;">
+    <div class="pad fade-in" style="padding-bottom:24px;">
+      <div class="stepper mt-8"><div class="step-dot active"></div><div class="step-line"></div><div class="step-dot"></div><div class="step-line"></div><div class="step-dot"></div></div>
+      <div class="step-label pos1">Step1</div>
+      <h1 class="title-lg mb-8">Zero to Hero:<br>Reporter Path</h1>
+      <p class="sub-dark mb-20">Video has been uploaded.<br>Do you want to continue editing the video or go to the next step?</p>
+      <div class="upload-card mb-8">
+        <div style="color:#fff;font-size:18px;font-weight:900;text-align:center;letter-spacing:1px;margin-bottom:10px;">✅ WELL DONE !</div>
+        <div class="upload-thumb">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a3a5c,#2a6a4a);display:flex;align-items:center;justify-content:center;font-size:40px;">🤳</div>
+          <div class="upload-check">✅</div>
+        </div>
+      </div>
+      <p style="text-align:right;font-size:14px;color:#2196F3;font-weight:700;margin-bottom:20px;cursor:pointer;">Change</p>
+      <button class="btn btn-yellow" onclick="completeStep(1)">UPLOAD</button>
+    </div>
+  </div>
+
+  <!-- ══ CELEBRATION 1: Nailed the Intro! ══ -->
+  <div class="screen" id="s-celeb1" style="background:linear-gradient(160deg,#B8E8FF,#C8F0C8);">
+    <div class="celeb-screen fade-in" onclick="go('s-scene-map')">
+      <div style="height:20px"></div>
+      <h1 style="font-size:30px;font-weight:800;color:#1a1a1a;margin-bottom:12px;">Nailed the Intro!</h1>
+      <p style="font-size:15px;color:#444;line-height:1.6;margin-bottom:30px;">Great energy!<br>The ice is broken and your reporter journey has officially begun.</p>
+      <span class="mascot">🧒</span>
+      <div style="font-size:40px;margin-top:-10px;">👍</div>
+      <div style="flex:1;min-height:20px;"></div>
+      <p style="font-size:13px;color:#888;margin-top:20px;">Click the screen to continue.</p>
+    </div>
+  </div>
+
+  <!-- ══ STEP 2: The Big Interview! ══ -->
+  <div class="screen" id="s-step2" style="background:#fff;">
+    <div class="pad fade-in" style="padding-bottom:24px;">
+      <div class="stepper mt-8"><div class="step-dot done"></div><div class="step-line done"></div><div class="step-dot active"></div><div class="step-line"></div><div class="step-dot"></div></div>
+      <div class="step-label pos2">Step2</div>
+      <h1 class="title-lg mb-8">The Big Interview!</h1>
+      <p class="sub-dark mb-20">Don't be nervous! We have prepared three cards for you. Each card has a question on it. You can choose the question on the card to ask the volunteers or ask questions that interest you.</p>
+      <div class="h-scroll">
+        <div class="h-card lime" onclick="launchCamera(2)">
+          <div class="card-tag">Question 1</div>
+          <div class="card-body"><em>"Hi, I'm [Your Name]! What is your favorite part about being a volunteer today?"</em></div>
+        </div>
+        <div class="h-card orange-card" onclick="launchCamera(2)">
+          <div class="card-tag">Question 2</div>
+          <div class="card-body"><em>"That's awesome! What was the happiest thing that happened to you today?"</em></div>
+        </div>
+        <div class="h-card blue" onclick="launchCamera(2)">
+          <div class="card-tag">Question 3</div>
+          <div class="card-body"><em>"If you could tell the whole world ONE thing about what you did here today, what would it be?"</em></div>
+        </div>
+      </div>
+      <p style="font-size:12px;color:#bbb;text-align:center;margin-top:4px;">← Swipe to see more</p>
+      <div style="height:20px"></div>
+      <div class="rec-ring" onclick="launchCamera(2)"><div class="rec-dot"></div></div>
+      <p style="text-align:center;font-size:12px;color:#aaa;margin-top:8px;">Tap to record</p>
+    </div>
+  </div>
+
+  <!-- ══ STEP 2 UPLOAD ══ -->
+  <div class="screen" id="s-upload2" style="background:#fff;">
+    <div class="pad fade-in" style="padding-bottom:24px;">
+      <div class="stepper mt-8"><div class="step-dot done"></div><div class="step-line done"></div><div class="step-dot active"></div><div class="step-line"></div><div class="step-dot"></div></div>
+      <div class="step-label pos2">Step2</div>
+      <h1 class="title-lg mb-8">The Big Interview!</h1>
+      <p class="sub-dark mb-20">Video has been uploaded.<br>Do you want to continue editing the video or go to the next step?</p>
+      <div class="upload-card mb-8">
+        <div style="color:#fff;font-size:18px;font-weight:900;text-align:center;letter-spacing:1px;margin-bottom:10px;">✅ WELL DONE !</div>
+        <div class="upload-thumb">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#1a4a2a,#2a8a4a);display:flex;align-items:center;justify-content:center;font-size:40px;">🎙️</div>
+          <div class="upload-check">✅</div>
+        </div>
+      </div>
+      <p style="text-align:right;font-size:14px;color:#2196F3;font-weight:700;margin-bottom:20px;cursor:pointer;">Change</p>
+      <button class="btn btn-yellow" onclick="completeStep(2)">UPLOAD</button>
+    </div>
+  </div>
+
+  <!-- ══ CELEBRATION 2: Nailed the Interview! ══ -->
+  <div class="screen" id="s-celeb2" style="background:linear-gradient(160deg,#B8E8FF,#C8F0C8);">
+    <div class="celeb-screen fade-in" onclick="go('s-scene-map')">
+      <div style="height:20px"></div>
+      <h1 style="font-size:30px;font-weight:800;color:#1a1a1a;margin-bottom:12px;">Nailed the Interview!</h1>
+      <p style="font-size:15px;color:#444;line-height:1.6;margin-bottom:30px;">You asked the right questions and got the real stories.<br>One more step to go!</p>
+      <span class="mascot">🧒</span>
+      <div style="font-size:40px;margin-top:-10px;">🎙️</div>
+      <div style="flex:1;min-height:20px;"></div>
+      <p style="font-size:13px;color:#888;margin-top:20px;">Click the screen to continue.</p>
+    </div>
+  </div>
+
+  <!-- ══ STEP 3: The Grand Finale ══ -->
+  <div class="screen" id="s-step3" style="background:#fff;">
+    <div class="pad fade-in" style="padding-bottom:24px;">
+      <div class="stepper mt-8"><div class="step-dot done"></div><div class="step-line done"></div><div class="step-dot done"></div><div class="step-line done"></div><div class="step-dot active"></div></div>
+      <div class="step-label pos3">Step3</div>
+      <h1 class="title-lg mb-8">The Grand Finale</h1>
+      <p class="sub-dark mb-20">Tackle these 3 questions in order. Share your honest thoughts with your co-host and dig into the "why".</p>
+      <div class="h-scroll">
+        <div class="h-card lime" onclick="launchCamera(3)">
+          <div class="card-tag">Q1 : Behind the scenes</div>
+          <div class="card-body"><em>"Which volunteer did you notice today doing a really tough job that most people probably missed?"</em></div>
+        </div>
+        <div class="h-card orange-card" onclick="launchCamera(3)">
+          <div class="card-tag">Q2 : Behind the scenes</div>
+          <div class="card-body"><em>"Which volunteer did you notice today doing a really tough job that most people probably missed?"</em></div>
+        </div>
+        <div class="h-card purple" onclick="launchCamera(3)">
+          <div class="card-tag">Q3 : The real reward</div>
+          <div class="card-body"><em>"all these people are working for free today. what do you think makes it so worth it for them? and honestly… would you want to try it next time?"</em></div>
+        </div>
+      </div>
+      <p style="font-size:12px;color:#bbb;text-align:center;margin-top:4px;">← Swipe to see all 3 questions</p>
+      <div style="height:20px"></div>
+      <div class="rec-ring" onclick="launchCamera(3)"><div class="rec-dot"></div></div>
+      <p style="text-align:center;font-size:12px;color:#aaa;margin-top:8px;">Tap to record</p>
+    </div>
+  </div>
+
+  <!-- ══ STEP 3 UPLOAD ══ -->
+  <div class="screen" id="s-upload3" style="background:#fff;">
+    <div class="pad fade-in" style="padding-bottom:24px;">
+      <div class="stepper mt-8"><div class="step-dot done"></div><div class="step-line done"></div><div class="step-dot done"></div><div class="step-line done"></div><div class="step-dot active"></div></div>
+      <div class="step-label pos3">Step3</div>
+      <h1 class="title-lg mb-8">The Grand Finale</h1>
+      <p class="sub-dark mb-20">Video has been uploaded.<br>Do you want to continue editing the video or go to the next step?</p>
+      <div class="upload-card mb-8">
+        <div style="color:#fff;font-size:18px;font-weight:900;text-align:center;letter-spacing:1px;margin-bottom:10px;">✅ WELL DONE !</div>
+        <div class="upload-thumb">
+          <div style="width:100%;height:100%;background:linear-gradient(135deg,#3a1a5c,#6a2a9a);display:flex;align-items:center;justify-content:center;font-size:40px;">🏆</div>
+          <div class="upload-check">✅</div>
+        </div>
+      </div>
+      <p style="text-align:right;font-size:14px;color:#2196F3;font-weight:700;margin-bottom:20px;cursor:pointer;">Change</p>
+      <button class="btn btn-yellow" onclick="completeStep(3)">UPLOAD</button>
+    </div>
+  </div>
+
+  <!-- ══ CELEBRATION 3: Story Unlocked! ══ -->
+  <div class="screen" id="s-celeb3" style="background:linear-gradient(160deg,#B8E8FF,#C8F0C8);">
+    <div class="celeb-screen fade-in" onclick="go('s-processing')">
+      <div style="height:20px"></div>
+      <h1 style="font-size:30px;font-weight:800;color:#1a1a1a;margin-bottom:12px;">Story Unlocked! 🎉</h1>
+      <p style="font-size:15px;color:#444;line-height:1.6;margin-bottom:30px;">What an amazing conversation! You just captured the true spirit of the volunteers.<br><strong>Pro level unlocked!</strong></p>
+      <span class="mascot">🧒</span>
+      <div style="font-size:40px;margin-top:-10px;">🎙️📷</div>
+      <div style="flex:1;min-height:20px;"></div>
+      <p style="font-size:13px;color:#888;margin-top:20px;">Click the screen to continue.</p>
+    </div>
+  </div>
+
+  <!-- ══ EDIT ══ -->
+  <div class="screen" id="s-edit" style="background:#fff;">
+    <div class="pad fade-in" style="padding-bottom:24px;">
+      <!-- Back button to the step the user came from -->
+      <button id="editBackBtn"
+        onclick="go(lastRecordingScreen,'back')"
+        style="background:#f0f0f0;border:none;border-radius:20px;padding:8px 16px;font-size:13px;font-weight:700;color:#333;cursor:pointer;margin-bottom:14px;margin-top:4px;">
+        ← Back to Recording
+      </button>
+      <h1 class="title-lg mb-8">Enjoy Your Edit</h1>
+      <p class="sub-dark mb-16">Whether you want to re-record your video or edit it, here you can create to your heart</p>
+      <!-- Tabs -->
+      <div style="display:flex;gap:4px;background:#f0f0f0;border-radius:24px;padding:4px;width:fit-content;margin-bottom:20px;">
+        <button id="tabList" onclick="switchTab('list')" style="padding:8px 28px;border-radius:20px;border:none;font-size:14px;font-weight:700;background:var(--yellow);color:#1a1a1a;cursor:pointer;">List</button>
+        <button id="tabGallery" onclick="switchTab('gallery')" style="padding:8px 28px;border-radius:20px;border:none;font-size:14px;font-weight:700;background:transparent;color:#888;cursor:pointer;">Gallery</button>
+      </div>
+
+      <!-- List view -->
+      <div id="editList">
+        <!-- PART 1 -->
+        <div style="margin-bottom:18px;">
+          <p style="font-size:13px;font-weight:800;letter-spacing:.5px;margin-bottom:8px;">PART 1</p>
+          <div id="part1-unlocked" class="part-card" onclick="go('s-step1','back')">
+            <div class="part-thumb" style="background:linear-gradient(135deg,#1a3a5c,#2a6a9a);">
+              <span style="font-size:52px;">🤳</span>
+              <div class="part-label"><span style="color:#fff;font-size:12px;font-weight:600;">One Word Only! · 0:12</span></div>
+            </div>
+            <button class="change-btn">Change</button>
+          </div>
+          <div id="part1-locked" class="part-locked" style="display:none;">
+            <span style="font-size:36px;">🔒</span>
+            <span style="font-size:13px;color:#aaa;font-weight:600;">Complete Step 1 to unlock</span>
+          </div>
+        </div>
+        <!-- PART 2 -->
+        <div style="margin-bottom:18px;">
+          <p style="font-size:13px;font-weight:800;letter-spacing:.5px;margin-bottom:8px;">PART 2</p>
+          <div id="part2-unlocked" class="part-card" style="display:none;" onclick="go('s-step2','back')">
+            <div class="part-thumb" style="background:linear-gradient(135deg,#1a4a2a,#2a8a4a);">
+              <span style="font-size:52px;">🎙️</span>
+              <div class="part-label"><span style="color:#fff;font-size:12px;font-weight:600;">The Big Interview · 0:38</span></div>
+            </div>
+            <button class="change-btn">Change</button>
+          </div>
+          <div id="part2-locked" class="part-locked">
+            <span style="font-size:36px;">🔒</span>
+            <span style="font-size:13px;color:#aaa;font-weight:600;">Complete Step 2 to unlock</span>
+          </div>
+        </div>
+        <!-- PART 3 -->
+        <div style="margin-bottom:24px;">
+          <p style="font-size:13px;font-weight:800;letter-spacing:.5px;margin-bottom:8px;">PART 3</p>
+          <div id="part3-unlocked" class="part-card" style="display:none;" onclick="go('s-step3','back')">
+            <div class="part-thumb" style="background:linear-gradient(135deg,#3a1a5c,#6a2a9a);">
+              <span style="font-size:52px;">🏆</span>
+              <div class="part-label"><span style="color:#fff;font-size:12px;font-weight:600;">The Grand Finale · 1:02</span></div>
+            </div>
+            <button class="change-btn">Change</button>
+          </div>
+          <div id="part3-locked" class="part-locked">
+            <span style="font-size:36px;">🔒</span>
+            <span style="font-size:13px;color:#aaa;font-weight:600;">Complete Step 3 to unlock</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Gallery view -->
+      <div id="editGallery" style="display:none;">
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;" id="galleryGrid"></div>
+      </div>
+
+      <button class="btn btn-lime" id="startEditingBtn" style="opacity:.4;cursor:not-allowed;" onclick="tryStartEditing()">START EDITING</button>
+    </div>
+  </div>
+
+  <!-- ══ PROCESSING ══ -->
+  <div class="screen" id="s-processing" style="background:#fff;">
+    <div class="pad fade-in" style="min-height:100%;display:flex;flex-direction:column;align-items:center;padding-top:40px;">
+      <h1 class="title-lg mb-8 text-center">Cooking Up your<br>Vlog... 🎬</h1>
+      <p style="color:#888;font-size:14px;text-align:center;margin-bottom:28px;">Syncing the clips and adding some magic. hang tight.</p>
+      <div style="width:75%;border:5px solid transparent;background:linear-gradient(#fff,#fff) padding-box, linear-gradient(135deg,var(--orange),var(--lime)) border-box;border-radius:4px;overflow:hidden;margin-bottom:20px;box-shadow:0 8px 24px rgba(0,0,0,.1);">
+        <div style="width:100%;aspect-ratio:3/4;background:linear-gradient(160deg,#1a3a5c,#2a6a4a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
+          <div style="font-size:16px;font-weight:900;color:#fff;text-align:center;">GLASGOW 2026</div>
+          <div style="font-size:60px;">🎬</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.7);">#Spark_Vlogunteer</div>
+        </div>
+      </div>
+      <div class="proc-bar" style="width:75%;"><div class="proc-fill"></div></div>
+      <p style="font-size:13px;color:#aaa;margin-top:10px;">Generating your vlog…</p>
+      <div style="flex:1;min-height:30px;"></div>
+      <button class="btn btn-orange" style="width:80%;margin-bottom:24px;" onclick="go('s-success')">Preview Vlog ✨</button>
+    </div>
+  </div>
+
+  <!-- ══ SUCCESSFULLY! ══ -->
+  <div class="screen" id="s-success" style="background:#fff;">
+    <div class="pad fade-in" style="min-height:100%;display:flex;flex-direction:column;align-items:center;padding-top:36px;">
+      <h1 class="title-lg mb-8 text-center" style="font-size:32px;">Successfully! 🎉</h1>
+      <p style="color:#888;font-size:14px;text-align:center;margin-bottom:24px;">Your vlog is ready to share with the world!</p>
+      <div style="width:62%;border:5px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--orange),var(--lime)) border-box;border-radius:4px;overflow:hidden;margin-bottom:24px;box-shadow:0 8px 24px rgba(0,0,0,.12);">
+        <div style="width:100%;aspect-ratio:9/16;background:linear-gradient(160deg,#1a3a5c,#2a6a4a);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:16px;">
+          <div style="font-size:14px;font-weight:900;color:#fff;text-align:center;">COMMONWEALTH<br>GAMES 2026</div>
+          <div style="font-size:48px;">🎬</div>
+          <div style="background:var(--yellow);border-radius:20px;padding:5px 16px;font-size:12px;font-weight:800;color:#1a1a1a;">▶ PLAY</div>
+        </div>
+      </div>
+      <button class="btn mb-12" style="width:85%;background:#000;color:#fff;border-radius:14px;" onclick="go('s-diary')">SHARE TO TIKTOK 🎵</button>
+      <button class="btn btn-yellow mb-12" style="width:85%;border-radius:14px;" onclick="go('s-diary')">SAVE IN DAIRY 📓</button>
+    </div>
+  </div>
+
+  <!-- ══ MEMORY DIARY ══ -->
+  <div class="screen" id="s-diary" style="background:linear-gradient(160deg,#FFD700,#FFB800 45%,#FF8C00);">
+    <div class="pad fade-in">
+      <button style="background:rgba(255,255,255,.25);border:none;border-radius:20px;padding:8px 16px;font-size:14px;font-weight:700;color:#1a1a1a;cursor:pointer;margin-bottom:16px;" onclick="go('s-profile','back')">← Back</button>
+      <h1 class="title-xl mb-8">Memory Diary</h1>
+      <p class="sub-white mb-20">Let's look back at the stories you captured and the unsung heroes you met.</p>
+      <div style="display:flex;gap:14px;align-items:flex-start;margin-bottom:20px;">
+        <div style="flex-shrink:0;display:flex;flex-direction:column;align-items:center;">
+          <div style="width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #fff;"></div>
+          <div style="width:3px;min-height:280px;border-left:3px dashed rgba(255,255,255,.5);margin-top:4px;"></div>
+        </div>
+        <div style="flex:1;">
+          <div style="background:rgba(255,255,255,.15);border-radius:16px;overflow:hidden;margin-bottom:12px;">
+            <div style="width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,#2a4a2a,#1565C0);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:16px;">
+              <div style="font-size:28px;">🏟️</div>
+              <div style="font-size:11px;font-weight:700;color:#fff;text-align:center;letter-spacing:1px;">COMMONWEALTH GAMES<br>GLASGOW 2026</div>
+            </div>
+          </div>
+          <p style="color:#fff;font-size:16px;font-weight:800;margin-bottom:4px;">Dear ALEX</p>
+          <p style="color:rgba(255,255,255,.8);font-size:14px;margin-bottom:10px;">2026.7</p>
+          <div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
+            <span style="font-size:18px;">📍</span>
+            <span style="color:#fff;font-size:14px;font-weight:600;">Join in the <strong>2026 Commonwealth Games</strong></span>
+          </div>
+          <div><span class="tag-chip">#First_interview_nailed</span><span class="tag-chip">#Vibe_catcher</span><span class="tag-chip">#Pro_Level_Unlocked</span></div>
+        </div>
+      </div>
+      <div style="text-align:center;color:var(--orange);font-size:24px;margin:8px 0;animation:bounce 1s ease-in-out infinite alternate;">↓</div>
+      <div style="background:rgba(255,255,255,.15);border-radius:16px;padding:16px;margin-bottom:20px;text-align:center;">
+        <p style="color:rgba(255,255,255,.7);font-size:14px;font-style:italic;">More memories coming soon…</p>
+      </div>
+      <button class="btn btn-white" onclick="go('s-profile','back')">Go to My Profile →</button>
+    </div>
+  </div>
+
+  <!-- ══ SEMINAR REGISTRATION ══ -->
+  <div class="screen" id="s-seminar" style="background:#fff;">
+    <div class="pad fade-in" style="padding-bottom:24px;">
+      <div style="height:8px"></div>
+      <h1 style="font-size:30px;font-weight:800;color:#1a1a1a;line-height:1.2;margin-bottom:24px;">Seminar<br>Registration</h1>
+
+      <p style="font-size:15px;font-weight:800;color:#1a1a1a;margin-bottom:12px;">Prefered Time Slot</p>
+
+      <!-- Session pills -->
+      <div id="seminarSessions" style="display:flex;flex-direction:column;gap:10px;margin-bottom:24px;">
+        <div class="session-pill selected" onclick="selectSession(this)">
+          <span style="font-weight:700;">Session 1</span>
+          <span style="color:inherit;opacity:.85;">01/07/2026&nbsp;&nbsp;10:00</span>
+        </div>
+        <div class="session-pill" onclick="selectSession(this)">
+          <span style="font-weight:700;">Session 2</span>
+          <span style="opacity:.75;">03/07/2026&nbsp;&nbsp;10:00</span>
+        </div>
+        <div class="session-pill" onclick="selectSession(this)">
+          <span style="font-weight:700;">Session 3</span>
+          <span style="opacity:.85;">06/07/2026&nbsp;&nbsp;10:00</span>
+        </div>
+      </div>
+
+      <p style="font-size:15px;font-weight:800;color:#1a1a1a;margin-bottom:10px;">Location</p>
+      <div style="display:flex;align-items:center;gap:10px;padding:4px 0 24px;">
+        <span style="font-size:22px;color:#FF5722;flex-shrink:0;">📍</span>
+        <span style="font-size:14px;color:#444;flex:1;letter-spacing:.5px;">xxxxxxxxxxxxxxxxxx</span>
+        <span style="font-size:20px;cursor:pointer;color:#888;">🔗</span>
+        <span style="font-size:20px;cursor:pointer;color:#888;">📋</span>
+      </div>
+
+      <div style="flex:1;min-height:60px;"></div>
+    </div>
+
+    <!-- CONFIRM fixed at bottom -->
+    <div style="position:absolute;bottom:80px;left:0;right:0;padding:0 20px;">
+      <button class="btn btn-yellow" onclick="go('s-profile','back')" style="border-radius:28px;">CONFIRM</button>
+    </div>
+  </div>
+
+  <!-- ══ PROFILE ══ -->
+  <div class="screen" id="s-profile" style="background:#f5f5f5;">
+    <div class="fade-in">
+      <div style="background:linear-gradient(160deg,#FFD700,#FF8C00);padding:20px 20px 0;position:relative;">
+        <div style="position:absolute;top:20px;right:20px;font-size:24px;cursor:pointer;">⚙️</div>
+        <div style="padding-bottom:20px;">
+          <div style="width:90px;height:90px;border-radius:50%;background:rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff;margin:0 auto 8px;border:3px dashed rgba(255,255,255,.6);cursor:pointer;">➕</div>
+          <div style="font-size:15px;font-weight:700;color:#fff;text-align:center;">@001ALEX</div>
+          <div style="font-size:12px;color:rgba(255,255,255,.75);text-align:center;">Join in 2026</div>
+        </div>
+      </div>
+      <div class="pad">
+        <div class="card mb-16">
+          <p style="font-size:14px;font-weight:700;margin-bottom:10px;">🏆 Trophy Room</p>
+          <div style="display:flex;gap:12px;">
+            <span style="font-size:30px;">🥇</span><span style="font-size:30px;">🥈</span><span style="font-size:30px;">🥉</span><span style="font-size:30px;filter:grayscale(1) opacity(.4);">🏅</span>
+          </div>
+        </div>
+        <!-- 3-column quick sections: Seminar / Family_Reacts / Account Management -->
+        <div style="display:flex;gap:10px;margin-bottom:14px;overflow-x:auto;padding-bottom:4px;">
+          <div class="card" style="cursor:pointer;text-align:center;flex:0 0 100px;min-width:100px;" onclick="go('s-seminar')">
+            🎓<br><b style="font-size:12px;">Seminar</b>
+          </div>
+          <div class="card" style="cursor:pointer;text-align:center;flex:0 0 110px;min-width:110px;" onclick="go('s-diary')">
+            📸<br><b style="font-size:12px;">Family_Reacts</b>
+          </div>
+          <div class="card" style="cursor:pointer;text-align:center;flex:0 0 120px;min-width:120px;">
+            ⚙️<br><b style="font-size:12px;">Account Management</b>
+          </div>
+        </div>
+        <div class="card">
+          <p style="font-size:14px;font-weight:700;margin-bottom:10px;">📓 Dairy</p>
+          <div style="display:flex;gap:10px;">
+            <div style="flex:1;background:var(--yellow);border-radius:12px;padding:10px;cursor:pointer;display:flex;align-items:center;gap:8px;" onclick="go('s-diary')">
+              <div style="width:54px;height:42px;border-radius:8px;background:linear-gradient(135deg,var(--orange),var(--yellow));display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;">🏟️</div>
+              <div><div style="font-size:12px;font-weight:800;">2026 CWG</div><div style="font-size:11px;color:#666;">Memory #1</div></div>
+            </div>
+            <div style="flex:1;background:#f0f0f0;border-radius:12px;padding:10px;display:flex;align-items:center;justify-content:center;">
+              <span style="font-size:13px;color:#888;font-style:italic;">To be<br>continued…</span>
+            </div>
+          </div>
+          <div style="text-align:center;color:var(--orange);font-size:20px;margin-top:8px;animation:bounce 1s infinite alternate;">↓</div>
+        </div>
+      </div>
+    </div>
+    <div style="height:72px;"></div>
+  </div>
+
+  </div><!-- /screens -->
+
+  <!-- ══ GLOBAL BOTTOM NAV (fixed, never animates) ══ -->
+  <div id="globalNav" style="flex-shrink:0;height:72px;background:#fff;border-top:1px solid #eee;display:none;align-items:center;justify-content:space-around;">
+    <button class="nav-btn" id="navEdit"   onclick="go('s-edit','back')">✂️<span>Edit</span></button>
+    <button class="nav-btn" id="navRecord" onclick="go('s-scene-map')">🎥<span>Record</span></button>
+    <button class="nav-btn" id="navHome"   onclick="go('s-profile','back')">🏠<span>Home</span></button>
+  </div>
+</div><!-- /phone -->
+
+<style>
+.zoom-b{background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:20px;padding:6px 12px;font-size:13px;font-weight:700;cursor:pointer;}
+.zoom-b.active{background:rgba(255,255,255,.9);color:#111;}
+</style>
+
+<script>
+// ── State ──
+let current = 's-signup';
+let completedSteps = 0;   // 0, 1, 2, 3
+let cameraStep = 1;       // which step is currently being filmed
+let prevScreen = 's-signup';
+
+const STEP_EMOJIS = { 1:'🤳', 2:'🎙️', 3:'🏆' };
+const STEP_COLORS = { 1:'linear-gradient(135deg,#1a3a5c,#2a6a9a)', 2:'linear-gradient(135deg,#1a4a2a,#2a8a4a)', 3:'linear-gradient(135deg,#3a1a5c,#6a2a9a)' };
+const STEP_TITLES = { 1:'🎤 One Word Only!', 2:'🎙️ Interview Question', 3:'🏆 The Grand Finale' };
+const STEP_TEXTS  = {
+  1: 'Look at the camera together. On the count of 3, shout ONE word that describes your feeling right now!<br><strong>3… 2… 1…</strong>',
+  2: '"Hi, I\'m [Your Name]! What is your favorite part about being a volunteer today?"',
+  3: '"all these people are working for free today. what do you think makes it so worth it for them?"'
+};
+
+// ── Navigation ──
+const RECORDING_SCREENS = ['s-step1','s-step2','s-step3','s-upload1','s-upload2','s-upload3'];
+let lastRecordingScreen = 's-step1';
+const DUR = 320; // animation duration ms
+const T   = `transform ${DUR}ms ease, opacity ${DUR}ms ease`;
+
+/**
+ * go(id, dir)
+ * dir = 'forward' (default) : current exits LEFT,  new enters from RIGHT
+ * dir = 'back'              : current exits RIGHT, new enters from LEFT
+ */
+function go(id, dir) {
+  const direction = dir || 'forward';
+  const fromEl = document.getElementById(current);
+  const toEl   = document.getElementById(id);
+  if (!toEl || id === current) return;
+
+  prevScreen = current;
+  if (RECORDING_SCREENS.includes(current)) lastRecordingScreen = current;
+
+  // ── EXIT current screen ──
+  const exitX = direction === 'back' ? '100%' : '-55%';
+  fromEl.classList.remove('active');
+  fromEl.style.transition    = T;
+  fromEl.style.transform     = `translateX(${exitX})`;
+  fromEl.style.opacity       = '0';
+  fromEl.style.pointerEvents = 'none';
+
+  // After exit animation: reset to parked position (opposite side from where it exited)
+  const parkX = direction === 'back' ? '-100%' : '100%';
+  setTimeout(() => {
+    fromEl.style.transition = 'none';
+    fromEl.style.transform  = `translateX(${parkX})`;
+  }, DUR + 20);
+
+  // ── ENTER new screen ──
+  // Starting position: enter from opposite side of direction
+  const enterFromX = direction === 'back' ? '-100%' : '100%';
+
+  toEl.classList.add('active');
+  toEl.style.transition    = 'none';
+  toEl.style.transform     = `translateX(${enterFromX})`;
+  toEl.style.opacity       = '0';
+  toEl.style.pointerEvents = 'none';
+
+  // Force reflow so browser registers the starting position
+  toEl.getBoundingClientRect();
+
+  // Animate to center
+  toEl.style.transition    = T;
+  toEl.style.transform     = 'translateX(0)';
+  toEl.style.opacity       = '1';
+  toEl.style.pointerEvents = 'all';
+
+  // After animation: clear inline styles, let CSS class take over
+  setTimeout(() => {
+    toEl.style.transition    = '';
+    toEl.style.transform     = '';
+    toEl.style.opacity       = '';
+    toEl.style.pointerEvents = '';
+  }, DUR + 20);
+
+  current = id;
+  toEl.scrollTop = 0;
+  updateStatusBar(id);
+  updateNav(id);
+
+  if (id === 's-edit')      { refreshEdit(); updateEditBackBtn(); }
+  if (id === 's-scene-map') { refreshSceneMap(); }
+}
+
+// Convenience: always back direction
+function goBack() { go(prevScreen, 'back'); }
+
+// ── Global Nav: fixed at bottom, never animates ──
+const NAV_MAP = {
+  's-step1':'record','s-step2':'record','s-step3':'record',
+  's-upload1':'record','s-upload2':'record','s-upload3':'record',
+  's-edit':'edit', 's-seminar':'record', 's-profile':'home',
+};
+function updateNav(id) {
+  const nav = document.getElementById('globalNav');
+  const active = NAV_MAP[id];
+  if (!active) { nav.style.display = 'none'; return; }
+  nav.style.display = 'flex';
+  ['navEdit','navRecord','navHome'].forEach(b => document.getElementById(b).classList.remove('active'));
+  const key = {edit:'navEdit', record:'navRecord', home:'navHome'}[active];
+  document.getElementById(key).classList.add('active');
+}
+
+function updateEditBackBtn() {
+  const labels = {
+    's-step1':'← Back to Step 1', 's-upload1':'← Back to Step 1',
+    's-step2':'← Back to Step 2', 's-upload2':'← Back to Step 2',
+    's-step3':'← Back to Step 3', 's-upload3':'← Back to Step 3'
+  };
+  const btn = document.getElementById('editBackBtn');
+  if (btn) btn.textContent = labels[lastRecordingScreen] || '← Back to Recording';
+}
+
+function updateStatusBar(id) {
+  const bar = document.getElementById('statusBar');
+  const white = ['s-squad','s-level','s-step1','s-step2','s-step3','s-upload1','s-upload2','s-upload3','s-edit','s-processing','s-success','s-profile'];
+  if (id === 's-camera') { bar.style.background='#000'; bar.style.color='#fff'; }
+  else if (white.includes(id)) { bar.style.background='#fff'; bar.style.color='#111'; }
+  else { bar.style.background='transparent'; bar.style.color='#fff'; }
+}
+
+// ── Selection helpers ──
+function selectSession(pill) {
+  document.querySelectorAll('.session-pill').forEach(p => p.classList.remove('selected'));
+  pill.classList.add('selected');
+}
+
+function selectRole(card) {
+  document.querySelectorAll('.role-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+}
+function selectMission(card) {
+  // Reset all selectable mission cards to normal appearance
+  document.querySelectorAll('.mission-card:not([style*="pointer-events:none"])').forEach(c => {
+    c.classList.remove('selected');
+    c.style.opacity = '1';
+    // Remove any existing ✓ badge
+    const b = c.querySelector('.mission-sel-badge');
+    if (b) b.remove();
+  });
+
+  // Highlight selected card
+  card.classList.add('selected');
+  const badge = document.createElement('div');
+  badge.className = 'mission-sel-badge';
+  badge.style.cssText = 'background:#2196F3;color:#fff;font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;display:inline-block;margin-top:5px;';
+  badge.textContent = '✓ Selected';
+  card.querySelector('div[style*="flex:1"]').appendChild(badge);
+}
+function selectLevel(card) {
+  document.querySelectorAll('.level-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+}
+
+// ── Camera ──
+function launchCamera(step) {
+  cameraStep = step;
+  document.getElementById('camTitle').innerHTML = STEP_TITLES[step];
+  document.getElementById('camText').innerHTML  = STEP_TEXTS[step];
+  go('s-camera');
+}
+function captureAndUpload() {
+  // ⚠️ DO NOT use overlay.innerHTML = '...' — that destroys camTitle/camText elements
+  // which causes a null-reference crash on the next launchCamera() call.
+  // Instead, update the existing elements in place.
+  const overlay  = document.getElementById('camOverlay');
+  const titleEl  = document.getElementById('camTitle');
+  const textEl   = document.getElementById('camText');
+  overlay.style.background = 'rgba(200,255,200,.92)';
+  titleEl.innerHTML = '📸 Captured!';
+  titleEl.style.color = '#4CAF50';
+  textEl.innerHTML  = 'Great shot! Preparing upload…';
+  setTimeout(() => {
+    // Reset overlay for next use before navigating away
+    overlay.style.background = 'rgba(255,255,255,.92)';
+    titleEl.style.color = '';
+    go('s-upload' + cameraStep);
+  }, 900);
+}
+
+// ── Step completion ──
+function completeStep(step) {
+  completedSteps = Math.max(completedSteps, step);
+  if (step === 1) go('s-celeb1');
+  else if (step === 2) go('s-celeb2');
+  else if (step === 3) go('s-celeb3');
+}
+
+// ── Scene Map ──
+function refreshSceneMap() {
+  const dot = (id, state) => {
+    const el = document.getElementById(id);
+    el.className = 'map-step-dot' + (state === 'done' ? ' done' : state === 'active' ? ' active' : '');
+  };
+  dot('mapDot1', completedSteps >= 1 ? 'done' : completedSteps === 0 ? 'active' : '');
+  dot('mapDot2', completedSteps >= 2 ? 'done' : completedSteps === 1 ? 'active' : '');
+  dot('mapDot3', completedSteps >= 3 ? 'done' : completedSteps === 2 ? 'active' : '');
+  const btn = document.getElementById('mapContinueBtn');
+  if (completedSteps >= 3) { btn.textContent = 'GO TO EDITING →'; }
+  else { btn.textContent = 'CONTINUE →'; }
+}
+function goToCurrentStep() {
+  if (completedSteps === 0) go('s-step1');
+  else if (completedSteps === 1) go('s-step2');
+  else if (completedSteps === 2) go('s-step3');
+  else go('s-edit');
+}
+
+// ── Edit screen ──
+function refreshEdit() {
+  const show = (id) => { const el = document.getElementById(id); if(el) el.style.display=''; };
+  const hide = (id) => { const el = document.getElementById(id); if(el) el.style.display='none'; };
+
+  if (completedSteps >= 1) { show('part1-unlocked'); hide('part1-locked'); }
+  else { hide('part1-unlocked'); show('part1-locked'); }
+
+  if (completedSteps >= 2) { show('part2-unlocked'); hide('part2-locked'); }
+  else { hide('part2-unlocked'); show('part2-locked'); }
+
+  if (completedSteps >= 3) { show('part3-unlocked'); hide('part3-locked'); }
+  else { hide('part3-unlocked'); show('part3-locked'); }
+
+  const btn = document.getElementById('startEditingBtn');
+  if (completedSteps >= 3) {
+    btn.style.opacity = '1'; btn.style.cursor = 'pointer';
+  } else {
+    btn.style.opacity = '.4'; btn.style.cursor = 'not-allowed';
+  }
+
+  // Rebuild gallery
+  const grid = document.getElementById('galleryGrid');
+  grid.innerHTML = '';
+  const parts = [
+    {emoji:'🤳', color:STEP_COLORS[1], locked: completedSteps < 1},
+    {emoji:'🎙️', color:STEP_COLORS[2], locked: completedSteps < 2},
+    {emoji:'🏆', color:STEP_COLORS[3], locked: completedSteps < 3},
+  ];
+  parts.forEach(p => {
+    const div = document.createElement('div');
+    div.style.cssText = `aspect-ratio:9/16;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:26px;cursor:pointer;`;
+    if (p.locked) {
+      div.style.background = '#f0f0f0';
+      div.style.border = '2px dashed #ddd';
+      div.innerHTML = '🔒';
+    } else {
+      div.style.background = p.color;
+      div.innerHTML = p.emoji;
+    }
+    grid.appendChild(div);
+  });
+}
+
+function switchTab(tab) {
+  const listBtn    = document.getElementById('tabList');
+  const galleryBtn = document.getElementById('tabGallery');
+  const listView   = document.getElementById('editList');
+  const galleryView= document.getElementById('editGallery');
+  if (tab === 'list') {
+    listView.style.display=''; galleryView.style.display='none';
+    listBtn.style.background='var(--yellow)'; listBtn.style.color='#1a1a1a';
+    galleryBtn.style.background='transparent'; galleryBtn.style.color='#888';
+  } else {
+    listView.style.display='none'; galleryView.style.display='';
+    galleryBtn.style.background='var(--yellow)'; galleryBtn.style.color='#1a1a1a';
+    listBtn.style.background='transparent'; listBtn.style.color='#888';
+  }
+}
+function tryStartEditing() {
+  if (completedSteps >= 3) go('s-processing');
+}
+
+// ── Clock ──
+function tick() {
+  const n = new Date();
+  document.getElementById('clock').textContent =
+    String(n.getHours()).padStart(2,'0') + ':' + String(n.getMinutes()).padStart(2,'0');
+}
+tick(); setInterval(tick, 10000);
+
+// ── Countdown ──
+function updateCountdown() {
+  const diff = new Date('2026-07-23T10:00:00') - new Date();
+  if (diff <= 0) { document.getElementById('cdDisplay').textContent='0/00/00'; return; }
+  const d = Math.floor(diff/86400000);
+  const h = Math.floor((diff%86400000)/3600000);
+  const m = Math.floor((diff%3600000)/60000);
+  document.getElementById('cdDisplay').textContent =
+    d + '/' + String(h).padStart(2,'0') + '/' + String(m).padStart(2,'0');
+}
+updateCountdown(); setInterval(updateCountdown, 30000);
+
+// Init
+refreshEdit();
+refreshSceneMap();
+</script>
+</body>
+</html>

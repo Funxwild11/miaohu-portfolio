@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>适用于 12–16 岁年龄段的志愿者培养方案</title>
+<meta name="claude:search" content="服务设计案例：为大型赛事设计 12 至 16 岁青少年志愿者培养方案，六人团队作品，入选 GSA 创新与技术学院夏季展。包含街头拦访、利益相关者地图、共创工作坊与小记者角色方案。案例页按研究、洞察、方案、验证推进，配现场照片与展览海报。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="case.css">
+<style>
+  :root{ --claim:#A85A09; }        /* 项目色取自 Spark Vlogunteer 原型自身的琥珀橙，加深至可读（原 #C2690A 为 3.82:1）*/
+  /* 灵动点②：可交互原型实机嵌入 */
+  .proto{display:flex;justify-content:center;margin:34px 0 10px;}
+  .proto .frame{background:#1a1a1a;border-radius:42px;padding:9px;box-shadow:0 20px 50px rgba(24,24,27,.22);}
+  .proto iframe{width:330px;height:714px;border:none;border-radius:34px;display:block;background:#fff;}
+  .proto-note{text-align:center;font-family:var(--label);font-size:var(--t-micro);color:var(--ink-4);line-height:1.9;}
+  .proto-note b{color:var(--claim);font-weight:500;}
+  @media (max-width:420px){ .proto iframe{width:272px;height:588px;} }
+  /* 灵动点③：招募不对称的数字对照 */
+  .smap{display:block;width:100%;height:auto;font-family:var(--cn);}
+  .asym{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;margin:30px 0;padding:24px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
+  .asym .side{font-size:var(--t-caption);line-height:1.7;color:var(--ink-2);}
+  .asym .side .n{font-family:var(--label);font-size:32px;line-height:1;color:var(--ink);display:block;margin-bottom:8px;letter-spacing:-.02em;}
+  .asym .side.no .n{color:var(--unresolved);}
+  .asym .vs{font-family:var(--label);font-size:var(--t-micro);color:var(--ink-4);letter-spacing:.1em;}
+  @media (max-width:560px){ .asym{grid-template-columns:1fr;} .asym .vs{display:none;} }
+</style>
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="mark" href="index.html">胡淼　MIAO HU</a>
+  <span class="here">案例 02 ／ 共 04</span>
+  <button class="burger" type="button" aria-label="目录" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</nav>
+<div class="menu" id="menu" hidden>
+  <div class="in">
+      <a href="case-01-bus.html"><b>案例 01</b>看不见的障碍：谁上不了格拉斯哥的公交</a>
+      <a href="case-02-games.html" aria-current="page"><b>案例 02</b>适用于 12–16 岁年龄段的志愿者培养方案</a>
+      <a href="case-03-willow.html"><b>案例 03</b>一把蛋糕叉，能教的那段社会史</a>
+      <a href="case-04-yuncun.html"><b>案例 04</b>云村有票：让买演出票成为听歌的自然延伸</a>
+      <a href="index.html#about"><b>关于</b>背景 · 履历 · 工具</a>
+      <a href="mailto:funxwild11@163.com"><b>联系</b>funxwild11@163.com →</a>
+  </div>
+</div>
+
+<div class="sheet">
+
+  <div class="hero-shot"><img src="assets/street-interview.jpg" alt="街头拦访现场，两名研究者持提纲访谈一位本地居民"></div>
+
+  <div class="masthead">
+    <div class="kicker"><b>服务设计</b> · 大型赛事／公共部门　｜　6 人团队　｜　格拉斯哥大学 Studio 2　｜　2026　｜　<span class="star">★</span> 入选 GSA 创新与技术学院夏季展</div>
+    <h1>适用于 12–16 岁年龄段的志愿者培养方案</h1>
+    <p class="standfirst">2014 年那届运动会给格拉斯哥留下了一万多名志愿者。2026 年这届预算只有当年的一部分，志愿者团队四个人。此外还有一条法律：16 岁以下不能做志愿者。</p>
+    <dl class="facts">
+      <div><dt>角色</dt><dd>田野研究 · 洞察综合<br>原型交互设计</dd></div>
+      <div><dt>团队</dt><dd>6 人<br>Studio 2 小组课题</dd></div>
+      <div><dt>对接方</dt><dd>2026 英联邦运动会<br>志愿者项目组</dd></div>
+      <div><dt>硬约束</dt><dd>法定志愿年龄 16 岁<br>志愿者团队仅约 4 人</dd></div>
+    </dl>
+  </div>
+
+  <div class="brief">
+    <div class="brief-label">一页纸结论　EXECUTIVE SUMMARY</div>
+
+    <div class="brief-row">
+      <div class="brief-k">问题</div>
+      <div class="brief-v"><p>大型赛事需要下一代志愿者，但法律将 16 岁以下人群完全挡在门外，而这批孩子对 2014 年那届赛事并无任何情感记忆。在不触碰年龄红线、且几乎没有额外人力的前提下，如何建立一个通往志愿服务的早期入口？</p></div>
+    </div>
+
+    <div class="brief-row">
+      <div class="brief-k">洞察</div>
+      <div class="brief-v">
+        <ol class="insights">
+          <li>赛事一旦结束，志愿者便无人跟进。他们普遍提到，两周高强度服务之后被「丢下」，没有任何渠道把这段经历接续到下一次。</li>
+          <li>愿意交谈的是家长，而非孩子。我连续约访五位年轻人均遭拒绝，中年受访者则大多愿意开口。研究单元因此由一名青少年改为一位监护人加一位青少年。</li>
+          <li>2026 年的志愿者团队仅有四人左右，无力完成一对一的人岗匹配。方案若需额外人力，便没有落地的可能。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="brief-row claim">
+      <div class="brief-k">建议</div>
+      <div class="brief-v">
+        <p>16 岁这条门槛不可更改。我们改的是孩子进入现场的身份：定为「小记者」，到场承担观察与采访，不负担正式职责，因此无需启动监护与安全审查。一场两到三小时，10 至 15 个家庭，手机端应用引导全程，不占用组委会的人力。这套流程换个标识就能用在别的赛事或社区活动上。</p>
+      </div>
+    </div>
+
+    <div class="brief-row">
+      <div class="brief-k">验证</div>
+      <div class="brief-v">
+        <p>项目入选 GSA 创新与技术学院夏季展。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="process-open">以下为完整过程　FULL PROCESS</div>
+
+  <!-- 01 -->
+  <section class="step row">
+    <aside class="rail">
+      <div class="ev">
+        <span class="dat">10,000+</span>
+        2014 年格拉斯哥英联邦运动会 Clydesiders 计划的志愿者规模
+        <span class="src">GCPH 后续评估报告</span>
+      </div>
+      <div class="ev">
+        <q>2014 年的申请者大多是受过良好教育、有经验的中产阶级。</q>
+        <span class="src">2026 志愿者项目协调人访谈</span>
+      </div>
+    </aside>
+    <div class="main">
+      <h2>2014 年与 2026 年两届之间的落差</h2>
+      <p>2014 年的运动会为格拉斯哥留下了一套资源充足的志愿者体系。但据我与 2026 年志愿者项目协调人的访谈，情况已然改变：预算明显下降，协调人形容热情自 2014 年之后持续消退；而当年那套招募主要触达的是受过良好教育、具备经验的中产群体，对贫困社区的渗透有限。</p>
+      <p>落差还有一处来自时间。今天 16 岁以下的孩子在 2014 年尚且年幼，对上一届赛事既无记忆，也无个人联系。上一届的影响不会自行传递，中间需要一次具体的接触机会。</p>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="step">
+    <div class="row">
+      <aside class="rail">
+      <div class="ev open">
+        约访受阻本身构成一项发现，访谈对象因此由青少年调整为监护人。
+        <span class="src">研究转向</span>
+      </div>
+    </aside>
+      <div class="main">
+      <h2>招募受阻，研究对象由青少年转为监护人</h2>
+      <ol class="methods">
+        <li><span class="n">01</span><div><b>桌面研究</b><p>GCPH 的 Clydesiders 后续报告、Volunteer Scotland《苏格兰志愿服务现状》与季度简报，以及 2018 年《格拉斯哥志愿服务战略技术报告》。</p></div></li>
+        <li><span class="n">02</span><div><b>组委会侧访谈</b><p>与 2026 年赛事志愿者项目协调人的录音访谈，内容涵盖预算、年龄政策与留存问题。</p></div></li>
+        <li><span class="n">03</span><div><b>家长与教师访谈</b><p>议题为孩子对体育与志愿服务是否具备兴趣。约访难易的差别也在这一环节显现。</p></div></li>
+        <li><span class="n">04</span><div><b>导师指导下调整田野方法</b><p>一次工作坊，将命题由「纠正年轻人的态度」重构为「理解其经验，进而改造系统」，并落实到具体操作，包括同意书的措辞、开放式提问的使用时机，以及街头访谈的时间与地点选择——Buchanan Street 周一上午八点与周六下午两点的人群构成完全不同。</p></div></li>
+      </ol>
+      </div>
+    </div>
+    <figure class="wide">
+        <img src="assets/cwg-debrief.jpg" alt="与 2026 年赛事志愿者项目组的对接会现场">
+        <figcaption><span>与 2026 年赛事志愿者项目组的对接会。预算、年龄政策与赛后留存三项约束都是在这类会上确认的。</span><a href="assets/cwg-debrief.jpg">放大 ↗</a></figcaption>
+      </figure>
+    <div class="row">
+      <aside class="rail"></aside>
+      <div class="main">
+      <div class="asym">
+        <div class="side no"><span class="n">5 / 5</span>连续五位年轻人拒绝参与访谈</div>
+        <div class="vs">VS</div>
+        <div class="side"><span class="n">普遍愿意</span>中年成人受访者接受度明显更高</div>
+      </div>
+      <p>约访受阻改变了整个研究单元。既然青少年本人不愿单独进入对话，入口就不应设在他一人身上，而应设在他与监护人组成的那一对上。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="step row">
+    <aside class="rail">
+      <div class="ev">
+        <q>我们不做过度承诺，给的是 T 恤和制服这样的记忆物，而不是赛后的具体许诺。</q>
+        <span class="src">2026 志愿者项目协调人</span>
+      </div>
+      <div class="ev">
+        志愿服务的结构性成本：去培训的公交费、固定收入与福利限制、生活成本压力。
+        <span class="src">Volunteer Scotland</span>
+      </div>
+    </aside>
+    <div class="main">
+      <h2>田野研究的四项发现</h2>
+      <div class="find"><b>赛事结束即告中断</b><p>组委会这边也承认没有后续安排。志愿者计划的周期本就终止于闭幕，留存从来不是它的考核项。</p></div>
+      <div class="find"><b>时间成本被低估</b><p>志愿者最常提及的抱怨并非辛苦，而是未曾预料到投入如此之多：培训之外，还有赛期前后约 11 天的密集排班。</p></div>
+      <div class="find"><b>人力就是四个人</b><p>这条限制比预算更硬。它直接排除了任何需要人工对接、匹配或陪同的方案，剩下的只能是用户自己走得完的流程。</p></div>
+      <div class="find"><b>家长意愿与孩子兴趣并不一致</b><p>监护人普遍希望孩子了解 2014 年、参与 2026 年，并在将来从事志愿服务；孩子本人对这些赛事项目与「志愿服务」这一概念则既不了解，也缺乏兴趣。</p></div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="step">
+    <div class="row">
+      <aside class="rail">
+      <div class="ev">
+        以「一位监护人加一位青少年」为固定单元进行莲花图发散，再逐轮淘汰；被淘汰的方向并非无效投入。
+        <span class="src">我负责的综合与发散环节</span>
+      </div>
+    </aside>
+      <div class="main">
+      <h2>将角色由志愿者重新定义为小记者</h2>
+      <p>单元固定为一位监护人加一位青少年之后，我们借莲花图完成数轮发散，期间出现过家庭志愿启蒙季、家庭接待文化、青少年志愿故事记录等方向，最终收敛至小记者这一角色。</p>
+      <p>角色一经更换，其法律属性随之改变。观察、提问与记录均为孩子主动承担的行为，但不构成正式志愿岗位，因此无需启动 16 岁以下的监护与安全审查流程。年龄这条线我们始终未曾触碰。</p>
+      </div>
+    </div>
+    <figure class="wide">
+  <svg class="smap" viewBox="0 0 1529 1080" role="img" xmlns="http://www.w3.org/2000/svg"
+     aria-label="利益相关者地图：以家庭账户模块为中心，左侧为学校、家庭与 Scottish Sport Future 组成的定向外联群组，右侧为体育俱乐部、2026 组委会与 Volunteer Glasgow 组成的全市落地群组，下方为苏格兰政府、Saltire Awards 与 SCVO 组成的认证与技术支持群组">
+    <ellipse cx="430" cy="545" rx="305" ry="455" fill="#F6D7B4" opacity=".52"/>
+    <ellipse cx="1040" cy="372" rx="278" ry="368" fill="#F7E2A2" opacity=".58"/>
+    <ellipse cx="800" cy="892" rx="400" ry="225" fill="#F7DBD1" opacity=".58"/>
+
+    <path d="M730 578 L345 352" stroke="#C9C3BA" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>
+    <path d="M730 578 L658 272" stroke="#C9C3BA" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>
+    <path d="M730 578 L320 602" stroke="#C9C3BA" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>
+    <path d="M730 578 L850 98" stroke="#C9C3BA" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>
+    <path d="M730 578 L996 396" stroke="#C9C3BA" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>
+    <path d="M730 578 L1238 568" stroke="#C9C3BA" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>
+    <path d="M730 578 L1054 800" stroke="#C9C3BA" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>
+    <path d="M730 578 L812 910" stroke="#C9C3BA" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>
+    <path d="M730 578 L508 880" stroke="#C9C3BA" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>
+    
+    <path d="M560 918 Q660 968 700 940" stroke="#2F5BD0" stroke-width="2.6" stroke-dasharray="7 7" fill="none" marker-end="url(#ah)"/>
+    <text x="628" y="992" text-anchor="middle" font-size="19" fill="#2F5BD0">支持</text>
+    <path d="M990 846 Q940 886 912 892" stroke="#2F5BD0" stroke-width="2.6" stroke-dasharray="7 7" fill="none" marker-end="url(#ah)"/>
+    <text x="978" y="900" text-anchor="middle" font-size="19" fill="#2F5BD0">技术支持</text>
+    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2F5BD0"/></marker></defs>
+
+    <circle cx="345" cy="352" r="74" fill="#F0821E"/>
+    <text x="345" y="352" text-anchor="middle" fill="#fff"><tspan x="345" dy="-0.35em" font-size="27" font-weight="600">学校</tspan><tspan x="345" dy="1.45em" font-size="17" opacity=".92">转介渠道</tspan></text>
+    <circle cx="658" cy="272" r="112" fill="#F0821E"/>
+    <text x="658" y="272" text-anchor="middle" fill="#fff"><tspan x="658" dy="-1.15em" font-size="23" font-weight="600">Scottish</tspan><tspan x="658" dy="1.15em" font-size="23" font-weight="600">Sport Future</tspan><tspan x="658" dy="1.5em" font-size="16" opacity=".92">本地内容交付</tspan><tspan x="658" dy="1.3em" font-size="16" opacity=".92">管理与核验</tspan></text>
+    <circle cx="320" cy="602" r="90" fill="#F0821E"/>
+    <text x="320" y="602" text-anchor="middle" fill="#fff"><tspan x="320" dy="-0.35em" font-size="29" font-weight="600">家庭</tspan><tspan x="320" dy="1.45em" font-size="17" opacity=".92">主要用户</tspan></text>
+    <circle cx="850" cy="98" r="64" fill="#F7A823"/>
+    <text x="850" y="98" text-anchor="middle" fill="#fff"><tspan x="850" dy="-0.8em" font-size="21" font-weight="600">体育俱乐部</tspan><tspan x="850" dy="1.45em" font-size="15" opacity=".92">任务场景</tspan><tspan x="850" dy="1.3em" font-size="15" opacity=".92">与信任背书</tspan></text>
+    <circle cx="996" cy="396" r="78" fill="#F5B52E"/>
+    <text x="996" y="396" text-anchor="middle" fill="#fff"><tspan x="996" dy="-0.35em" font-size="24" font-weight="600">2026 组委会</tspan><tspan x="996" dy="1.45em" font-size="17" opacity=".92">任务提供方</tspan></text>
+    <circle cx="1238" cy="568" r="102" fill="#F7A823"/>
+    <text x="1238" y="568" text-anchor="middle" fill="#fff"><tspan x="1238" dy="-1.15em" font-size="22" font-weight="600">Volunteer</tspan><tspan x="1238" dy="1.15em" font-size="22" font-weight="600">Glasgow</tspan><tspan x="1238" dy="1.5em" font-size="15" opacity=".92">本地内容交付</tspan><tspan x="1238" dy="1.3em" font-size="15" opacity=".92">管理与核验</tspan></text>
+    <circle cx="1054" cy="800" r="80" fill="#E2590C"/>
+    <text x="1054" y="800" text-anchor="middle" fill="#fff"><tspan x="1054" dy="-0.8em" font-size="26" font-weight="600">SCVO</tspan><tspan x="1054" dy="1.45em" font-size="16" opacity=".92">平台所有方</tspan><tspan x="1054" dy="1.3em" font-size="16" opacity=".92">与技术支持</tspan></text>
+    <circle cx="812" cy="910" r="114" fill="#D9480F"/>
+    <text x="812" y="910" text-anchor="middle" fill="#fff"><tspan x="812" dy="-0.35em" font-size="25" font-weight="600">Saltire Awards</tspan><tspan x="812" dy="1.45em" font-size="17" opacity=".92">苏格兰政府认可的</tspan><tspan x="812" dy="1.3em" font-size="17" opacity=".92">认证体系</tspan></text>
+    <circle cx="508" cy="880" r="74" fill="#D9480F"/>
+    <text x="508" y="880" text-anchor="middle" fill="#fff" dominant-baseline="middle" font-size="25" font-weight="600">苏格兰政府</text>
+    
+    <text x="730" y="586" text-anchor="middle" font-size="44" font-weight="700" fill="#1D4ED8">家庭账户模块</text>
+
+    <g>
+      <rect x="150" y="40" width="396" height="112" rx="22" fill="#DCE5F7"/>
+      <text x="178" y="82" font-size="22" fill="#1D4ED8">触达尚未参与的家庭</text>
+      <text x="178" y="120" font-size="22" fill="#1D4ED8">社区主导的定向外联</text>
+      <rect x="962" y="52" width="452" height="112" rx="22" fill="#DCE5F7"/>
+      <text x="990" y="94" font-size="22" fill="#1D4ED8">承接已有意愿的家庭</text>
+      <text x="990" y="132" font-size="22" fill="#1D4ED8">全市范围的系统落地</text>
+    </g>
+    <text x="1430" y="1042" text-anchor="end" font-size="26" font-weight="700" fill="#1D2B7A" letter-spacing="2">利益相关者地图</text>
+  </svg>
+        <figcaption><span>围绕家庭账户模块建立的利益相关者关系。一侧是学校与体育俱乐部负责转介家庭，另一侧是 SCVO、Saltire Awards 与政府方面的认证体系。</span><a href="assets/cwg-stakeholder-map.png">英文原图 ↗</a></figcaption>
+      </figure>
+  </section>
+
+  <!-- 05 -->
+  <section class="step">
+    <div class="row">
+      <aside class="rail">
+      <div class="ev">
+        该原型的交互设计与可用性测试由我负责。下方为可直接操作的原型，并非截图。
+        <span class="src">我的职责范围</span>
+      </div>
+    </aside>
+      <div class="main">
+      <h2>现场两到三小时的流程设计</h2>
+      <p>家庭经由 SSF 或本地俱乐部转介报名，自主选择场次，并提前收到教程与拍摄指引。抵达现场后领取「少年媒体观察员」证件，由手机端应用引导完成四段任务：先以自我介绍热身，继而拍摄现场氛围并观察志愿者的工作，随后依提纲采访一位资深志愿者，最后与监护人共同录制一段家庭回顾。所拍素材自动剪辑为一支短片，该家庭可自行留存、对外发布，也可提交赛事媒体组存档。</p>
+      <div class="proto">
+        <div class="frame"><iframe src="demo/vlogunteer.html" title="Spark Vlogunteer 可交互原型" loading="lazy"></iframe></div>
+      </div>
+      <p class="proto-note"><b>可直接操作</b>　Sign Up → Reporter Path → The Big Interview → Grand Finale → Memory Diary</p>
+      </div>
+    </div>
+    <figure class="wide">
+        <div class="shots c3 doc"><img src="assets/cwg-spark-1.jpg" alt="Spark 课程文档：阶段一 准备与赋能"><img src="assets/cwg-spark-2.jpg" alt="Spark 课程文档：媒介素养训练与提问法则"><img src="assets/cwg-spark-3.jpg" alt="Spark 课程文档：阶段二 现场探索与深度连接"><img src="assets/cwg-spark-4.jpg" alt="Spark 课程文档：收尾对谈与家庭反应"><img src="assets/cwg-spark-5.jpg" alt="Spark 课程文档：阶段三 反思与意义建构"></div>
+        <figcaption><span>《Spark 小记者计划 · 家庭共学教案》。四个阶段、八项任务，每一项都分「小记者」与「监护人」两栏写明各自做什么，并附设计依据。应用只是这套内容的载体。</span></figcaption>
+      </figure>
+  </section>
+
+  <!-- 07 -->
+  <section class="step">
+    <div class="row">
+      <aside class="rail">
+      <div class="ev">
+        田野研究 · 洞察综合 · 莲花图发散主持 · 原型交互设计 · 可用性测试
+        <span class="src">我在 6 人团队中的分工</span>
+      </div>
+    </aside>
+      <div class="main">
+      <h2>我承担的部分</h2>
+      <p>面向家长与赛事组委会的田野研究由我执行。将发现整理为洞察与设计机会点、主持团队的数轮莲花图发散，同样由我负责。原型的交互设计由我完成，并参与了可用性测试。</p>
+      </div>
+    </div>
+    <figure class="wide">
+        <img src="assets/cwg-poster.jpg" alt="GSA 创新与技术学院夏季展海报：Junior Reporter Programme">
+        <figcaption><span>入选格拉斯哥艺术学院创新与技术学院夏季展的项目海报，小组六人署名。</span><a href="assets/cwg-poster.jpg">放大 ↗</a></figcaption>
+      </figure>
+    <div class="row">
+      <aside class="rail"></aside>
+      <div class="main">
+      <div class="boundary">
+        <div class="hd">未完成 ／ 自陈局限</div>
+        <p>可用性测试仅覆盖同龄人，未能触达真实的目标家庭。方案默认每个家庭都拥有可用的智能手机，这一点没有验证过——后续的公交项目遇到的是同一类问题，那边的处理方式是在手机预约之外，补设站点人工终端与社区前台代约两条通道。</p>
+      </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="end">
+  <div class="inner">
+    <div class="nx">下一个案例　03</div>
+    <a href="case-03-willow.html">一把蛋糕叉，能教的那段社会史 →</a>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

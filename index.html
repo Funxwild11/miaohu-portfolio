@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>胡淼 · 服务设计作品索引</title>
+<meta name="claude:search" content="胡淼的个人服务设计作品集首页，收录四个项目的索引。每张卡片给出项目类型、团队规模、年份与一句话标题，点进去是完整案例。页面下半部分是自述、方法与工具清单、教育与实习履历，以及联系邮箱。编辑风的长页面，暖白纸面、衬线巨字、非对称网格，四个项目各有一块淡色底，类似设计师 portfolio 或 personal site。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="case.css">
+<style>
+  :root{ --claim:#18181B; }
+
+  /* 索引页用宽容器，不用案例页的窄版心 */
+  .wide-wrap{width:min(1360px,100% - 64px);margin:0 auto;}
+  @media (max-width:860px){ .wide-wrap{width:calc(100% - 48px);} }
+
+  /* ---------- 首屏 ---------- */
+  .hero{padding:132px 0 0;}
+  .hero .name{font-family:var(--serif);font-weight:400;font-size:clamp(56px,9vw,124px);
+              line-height:1;letter-spacing:0;margin-bottom:14px;}
+  .hero .role{font-size:var(--t-micro);letter-spacing:.06em;color:var(--ink-4);margin-bottom:76px;}
+  .thesis{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.2vw,56px);
+          line-height:1.32;color:var(--ink-4);max-width:66%;letter-spacing:0;}
+  .thesis span{color:var(--ink);display:block;}
+  .intro{margin:56px 0 0 auto;width:min(420px,100%);font-size:var(--t-caption);
+         line-height:1.95;color:var(--ink-3);}
+
+  /* ---------- 巨字 + 小注（参考站 AWS／Expedia／ServiceNow 的版式） ---------- */
+  .mq{padding:168px 0 96px;}
+  .mq-i{margin-bottom:104px;}
+  .mq-i:last-child{margin-bottom:0;}
+  .mq-i h3{font-family:var(--serif);font-weight:400;font-size:clamp(58px,11vw,148px);
+           line-height:.95;letter-spacing:0;margin-left:var(--x,0);color:var(--ink);}
+  .mq-i .note{width:304px;margin:26px 0 0 var(--cx,0);font-size:var(--t-caption);
+              line-height:1.8;color:var(--ink-3);}
+  .mq-i .note b{display:block;font-size:var(--t-micro);font-weight:500;letter-spacing:.05em;
+                color:var(--ink-4);margin:17px 0 3px;}
+  .mq-i .note b:first-child{margin-top:0;}
+  @media (max-width:860px){
+    .mq{padding:96px 0 56px;}
+    .mq-i{margin-bottom:64px;}
+    .mq-i h3,.mq-i .note{margin-left:0;}
+    .mq-i .note{width:100%;}
+  }
+
+  /* ---------- 作品：66 / 32 非对称网格，两栏错开 ---------- */
+  .work{display:grid;grid-template-columns:minmax(0,66fr) minmax(0,32fr);gap:2%;
+        align-items:start;margin-bottom:132px;}
+  .work.flip{grid-template-columns:minmax(0,32fr) minmax(0,66fr);}
+  .work .lower{margin-top:148px;}
+  @media (max-width:860px){
+    .work,.work.flip{grid-template-columns:minmax(0,1fr);gap:56px;margin-bottom:64px;}
+    .work .lower{margin-top:0;}
+  }
+
+  .card{display:block;text-decoration:none;color:inherit;}
+  .card .shot{overflow:hidden;background:var(--rule);margin-bottom:20px;}
+  .card .shot img{display:block;width:100%;height:100%;object-fit:cover;
+                  transition:transform 1.1s cubic-bezier(.22,.61,.36,1);}
+  .card:hover .shot img{transform:scale(1.035);}
+  .card.big .shot img{aspect-ratio:16/10;}
+  .card.small .shot img{aspect-ratio:4/5;}
+  .card .meta{font-size:var(--t-micro);letter-spacing:.03em;color:var(--ink-4);margin-bottom:9px;}
+  .card .meta b{color:var(--ink-3);font-weight:500;}
+  .card h2{font-size:var(--t-title);line-height:1.38;letter-spacing:0;margin-bottom:10px;}
+  .card.small h2{font-size:21px;line-height:1.45;}
+  .card .line{font-size:var(--t-caption);line-height:1.85;color:var(--ink-3);max-width:46ch;}
+  .card .go{display:inline-block;margin-top:16px;font-size:var(--t-micro);letter-spacing:.04em;
+            color:var(--ink-4);border-bottom:1px solid var(--rule-2);padding-bottom:3px;}
+  .card:hover .go{color:var(--ink);border-bottom-color:var(--ink);}
+
+  /* 04 没有照片，用它自己的四色块代替 */
+  .swatch-shot{display:flex;aspect-ratio:4/5;}
+  .swatch-shot i{flex:1;}
+
+  /* ---------- 65% 宽的陈述行 ---------- */
+  .statement{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.6vw,46px);
+             line-height:1.4;color:var(--ink);max-width:65%;margin:0 0 148px;letter-spacing:0;}
+  @media (max-width:860px){ .statement{max-width:100%;margin-bottom:72px;} }
+
+  /* ---------- 关于：66 / 32 两栏 ---------- */
+  .about{display:grid;grid-template-columns:minmax(0,66fr) minmax(0,32fr);gap:2%;
+         align-items:start;padding-bottom:40px;}
+  .about h2{font-size:var(--t-title);letter-spacing:0;margin-bottom:26px;}
+  .about .col-a p{font-size:var(--t-body);line-height:1.95;color:var(--ink-2);max-width:40em;}
+  .about h3{font-size:var(--t-caption);font-weight:600;color:var(--ink-4);letter-spacing:.04em;
+            margin:64px 0 18px;}
+  @media (max-width:860px){ .about{grid-template-columns:minmax(0,1fr);gap:48px;} }
+
+  /* 履历：去掉满幅细线，改成左侧标尺 */
+  .cv{list-style:none;margin:0;padding:0;}
+  .cv li{padding:0 0 38px 0;position:relative;}
+  .cv li:last-child{padding-bottom:0;}
+  .cv .when{font-size:var(--t-micro);letter-spacing:.03em;color:var(--ink-4);}
+  .cv .what{font-size:var(--t-body);font-weight:600;color:var(--ink);margin-top:5px;}
+  .cv .where{font-size:var(--t-caption);color:var(--ink-3);margin-top:3px;line-height:1.8;}
+  .cv .pts{list-style:none;margin:12px 0 0;padding:0;}
+  .cv .pts li{padding:3px 0 3px 14px;position:relative;font-size:var(--t-caption);
+              color:var(--ink-3);line-height:1.8;}
+  .cv .pts li::before{content:"·";position:absolute;left:3px;color:var(--ink-4);}
+
+  /* 工具／语言：参考站的 4 格标志行 */
+  .grid4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px;}
+  .grid4 div{font-size:var(--t-caption);color:var(--ink-2);line-height:1.6;}
+  .grid4 div em{display:block;font-style:normal;font-size:var(--t-micro);color:var(--ink-4);margin-top:3px;}
+
+  footer.end .inner{max-width:none;width:min(1360px,100% - 64px);padding-left:0;padding-right:0;}
+  @media (max-width:860px){ footer.end .inner{width:calc(100% - 48px);} }
+  footer.end a.mail{border-bottom:1px solid var(--rule-2);padding-bottom:8px;}
+  h2[id]{scroll-margin-top:84px;}
+</style>
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="mark" href="index.html">胡淼　MIAO HU</a>
+  <span class="here">作品索引　2025–2026</span>
+  <button class="burger" type="button" aria-label="目录" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</nav>
+<div class="menu" id="menu" hidden>
+  <div class="in">
+      <a href="case-01-bus.html"><b>案例 01</b>看不见的障碍：谁上不了格拉斯哥的公交</a>
+      <a href="case-02-games.html"><b>案例 02</b>适用于 12–16 岁年龄段的志愿者培养方案</a>
+      <a href="case-03-willow.html"><b>案例 03</b>一把蛋糕叉，能教的那段社会史</a>
+      <a href="case-04-yuncun.html"><b>案例 04</b>云村有票：让买演出票成为听歌的自然延伸</a>
+      <a href="index.html#about"><b>关于</b>背景 · 履历 · 工具</a>
+      <a href="mailto:funxwild11@163.com"><b>联系</b>funxwild11@163.com →</a>
+  </div>
+</div>
+
+<div class="wide-wrap">
+
+  <header class="hero">
+    <h1 class="name">胡淼</h1>
+    <div class="role">SERVICE DESIGN ／ 格拉斯哥 · 中国</div>
+    <p class="thesis">一套服务已经在运转的时候，<span>我在关注谁被它排除在外。</span></p>
+    <p class="intro">我本科读建筑学，后来到格拉斯哥学习服务设计，系统学习了设计学的方法论和思维，掌握用户研究、利益相关者访谈、洞察与机会点综合、用户旅程图和服务蓝图等设计方法，执行原型设计和可用性测试。四个项目分别是关于一套公交网络、一届运动会的志愿者计划、一座 1903 年的茶室，和一个嵌在音乐 App 内部的票务模块；前三个有真实甲方，第四个是自选题。</p>
+    <div class="hero-cta"><a class="vb-btn" href="#work">看四个案例 <span aria-hidden="true">↓</span></a></div>
+  </header>
+
+  <section class="mq">
+    <div class="mq-i" style="--x:0%;--cx:7%;">
+      <h3>公交</h3>
+      <p class="note"><b>问题</b>在票价与公有化之外，还有谁上不了车？<b>建议</b>把 SPT 已在运行的需求响应式公交，服务范围从偏远地区的老年乘客扩展到城市中的移民社区。<b>验证</b>区域交通管理局 SPT 确认技术可行，同时指出其中一部分不属于交通部门的职责范围。</p>
+    </div>
+    <div class="mq-i" style="--x:28%;--cx:54%;">
+      <h3>运动会</h3>
+      <p class="note"><b>问题</b>法定志愿年龄为 16 岁，比这更小的孩子如何参与？<b>建议</b>针对 12–16 岁青少年的志愿者培养方案：孩子以「小记者」的身份进入现场，承担观察与采访——这一角色不构成正式岗位，不触发监护与安全审查。<b>产出</b>一套可直接操作的交互原型，嵌在案例页中可直接试用。</p>
+    </div>
+    <div class="mq-i" style="--x:6%;--cx:13%;">
+      <h3>茶室</h3>
+      <p class="note"><b>问题</b>一座 1903 年的茶室，如何装进一节 30 分钟的普通课？<b>建议</b>把茶室里本就存在的器物与历史，做成一套 30 分钟跑得完的课堂工具包，有额外支持需求的学生同样能用。<b>交付</b>实体工具包与配套教案，作为服务建议提交客户。</p>
+    </div>
+    <div class="mq-i" style="--x:50%;--cx:58%;">
+      <h3>云村</h3>
+      <p class="note"><b>问题</b>票务模块藏在二级入口，用户既不容易找到，也缺少购票的理由。<b>建议</b>在用户本就会经过的七个听歌与浏览场景中布设购票入口，推荐逻辑改为依据近期收听记录生成。<b>目标</b>提高用户的购票转化率，以及购票用户的留存率。本项目为自主命题练习，未上线。</p>
+    </div>
+  </section>
+
+  <p class="statement">四个项目都从一套已经在运转的系统出发，处理它漏掉的那部分人。</p>
+
+  <div class="work" id="work">
+    <a class="card big" href="case-01-bus.html">
+      <div class="shot"><img src="assets/rally.jpg" alt="Better Buses 集会现场的访谈与反馈板" loading="lazy"></div>
+      <div class="meta">01　<b>服务设计 · 公共部门</b>　｜　独立完成 · 2026　｜　格拉斯哥大学 硕士毕业设计</div>
+      <h2>看不见的障碍：谁上不了格拉斯哥的公交</h2>
+      <span class="go">读案例 →</span>
+    </a>
+    <a class="card small lower" href="case-02-games.html">
+      <div class="shot"><img src="assets/street-interview.jpg" alt="街头拦访一位本地居民" loading="lazy"></div>
+      <div class="meta">02　<b>服务设计 · 大型赛事</b>　｜　6 人团队 · 2026　｜　★ 入选 GSA 夏季展</div>
+      <h2>适用于 12–16 岁年龄段的志愿者培养方案</h2>
+      <span class="go">读案例 →</span>
+    </a>
+  </div>
+
+  <div class="work flip">
+    <a class="card small" href="case-03-willow.html">
+      <div class="shot"><img src="assets/toolkit-box.jpg" alt="下午茶工具包成品" loading="lazy"></div>
+      <div class="meta">03　<b>服务设计 · 遗产／餐饮</b>　｜　5 人团队 · 2025　｜　真实客户：Willow 茶室</div>
+      <h2>一把蛋糕叉，能教的那段社会史</h2>
+      <span class="go">读案例 →</span>
+    </a>
+    <a class="card big lower" href="case-04-yuncun.html">
+      <div class="shot"><img src="assets/yc-card.jpg" alt="云村有票三张终稿界面：首页最近在听、演出详情页、电子纪念票" loading="lazy"></div>
+      <div class="meta">04　<b>数字产品 · 商业互联网</b>　｜　独立完成 · 2025　｜　自选题</div>
+      <h2>云村有票：让买演出票成为听歌的自然延伸</h2>
+      <span class="go">读案例 →</span>
+    </a>
+  </div>
+
+  <section class="about">
+    <div class="col-a">
+      <h2 id="about">关于</h2>
+      <p>建筑学的训练围绕空间如何建成展开。一座公交站牌的尺度、结构与构造做法都有明确答案；至于谁最终登上那班车、谁被挡在外面，这类问题在五年课程里几乎没有位置。我后来转入服务设计，补充的正是这一方面的洞见。</p>
+      <p>工作方法上，我习惯先以实地走访与访谈取得一手材料，再将零散的观察归纳为可供判断的结论，最终落实为具体的服务流程与可操作的原型。四个项目中有三个的方案已提交给真实甲方，对方的反馈连同我未能解决的部分，一并保留在各案例页的末尾。</p>
+
+      <h3>履历</h3>
+      <ul class="cv">
+        <li>
+          <div class="when">2026.07 — 2026.11</div>
+          <div class="what">区域市场助理</div>
+          <div class="where">Flicknmix Ltd　·　ZYMIX App 苏格兰地区推广项目　·　格拉斯哥，英国</div>
+          <ul class="pts">
+            <li>本地化用户研究与产品功能迭代：针对英国用户「单功能单 App」的使用习惯与总部「全功能社交矩阵」定位之间的落差，开展问卷调研并结合线下地推演示观察用户对各功能模块的接受度，推动 App 下线低接受度的图文板块、整合 UGC 内容至视频板块、新增小程序板块</li>
+            <li>注册流程与数据质量优化：基于一线执行发现邀请码填写路径繁琐、注册奖励驱动重复注册等问题，推动总部上线注册后邀请码填写弹窗与「一设备一注册」绑定机制，优化用户路径的同时提升注册数据有效性</li>
+            <li>数据驱动的获客效率管理：自主核算获客成本（CAC）并跟踪注册等核心数据指标，将单位获客成本控制在 £4 以内，月均完成约 1500 个注册</li>
+            <li>资源盘活与线上激励机制设计：针对推广后期线下物料积压、消耗瓶颈的问题，提出并推动将部分物料预算转为线上激励（按发帖量、社群活跃度发放），盘活闲置资源的同时拉动用户内容产出与社群活跃</li>
+          </ul>
+        </li>
+        <li>
+          <div class="when">2025.09 — 2026.12</div>
+          <div class="what">MDes 设计创新（服务设计）</div>
+          <div class="where">格拉斯哥大学 University of Glasgow</div>
+        </li>
+        <li>
+          <div class="when">2022.08 — 2022.12</div>
+          <div class="what">空间体验与用户行为研究实习生</div>
+          <div class="where">潍坊市建筑设计研究院　·　峡山佳乐家中央商务区用户动线规划与体验优化</div>
+          <ul class="pts">
+            <li>设计并完成 150 余份用户调研问卷，分析用户行为与需求，搭建用户行为动线模型，定位关键拥堵节点</li>
+            <li>针对主入口广场、导视点位与商铺可达性提出优化方案，并提出 3 版建筑草图，结合用户反馈迭代；项目最终使用户通行效率提升 30%</li>
+            <li>用 Rhino 与 Enscape 完成三维动态体验原型，模拟用户视角验证空间设计，同时降低跨部门沟通成本</li>
+            <li>与施工图组协作沟通，确保设计方案与施工图纸一致，将用户需求转化为技术语言，推动方案落地实施</li>
+            <li>参与竞标汇报，完成 80 余页 PPT 内容设计，并制作 2 段方案介绍视频，负责脚本与剪辑；方案中标并纳入施工计划</li>
+          </ul>
+        </li>
+        <li>
+          <div class="when">2018.09 — 2023.06</div>
+          <div class="what">建筑学 学士</div>
+          <div class="where">合肥工业大学</div>
+        </li>
+      </ul>
+    </div>
+
+    <div class="col-b">
+      <h3 style="margin-top:0;">工具</h3>
+      <div class="grid4">
+        <div>Figma<em>原型 · 界面</em></div>
+        <div>Miro<em>综合 · 发散</em></div>
+        <div>Illustrator<em>图示 · 印刷品</em></div>
+        <div>Photoshop<em>图像</em></div>
+        <div>Rhino<em>三维空间</em></div>
+        <div>Enscape<em>动态体验原型</em></div>
+        <div>Claude Code<em>赋能提效</em></div>
+      </div>
+      <h3>语言</h3>
+      <div class="grid4">
+        <div>中文<em>母语</em></div>
+        <div>英语<em>专业工作能力</em></div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="end">
+  <div class="inner">
+    <div class="nx">联系</div>
+    <a class="mail vb-btn" href="mailto:funxwild11@163.com">funxwild11@163.com →</a>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

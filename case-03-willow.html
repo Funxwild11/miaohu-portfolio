@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>一把蛋糕叉，能教的那段社会史</title>
+<meta name="claude:search" content="服务设计案例：为格拉斯哥 Willow 茶室设计的遗产教育工具包，真实客户项目，五人团队。用一把蛋糕叉切入 1903 年的社会史，产出故事卡、活动折页与教师教案，让没有遗产背景的老师也能独立授课。页面含工具包实物照片、教案内页与故事地图。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="case.css">
+<style>
+  :root{ --claim:#B2554A; }   /* 项目色取自故事卡自身的珊瑚粉，加深至可读 */
+  /* 灵动点②：六张故事卡用卡片本身的颜色排成时间线 */
+  .story{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:30px 0 14px;}
+  .story .c{padding:14px 10px 16px;min-height:132px;display:flex;flex-direction:column;justify-content:space-between;}
+  .story .c .n{font-family:var(--label);font-size:var(--t-micro);color:rgba(24,24,27,.45);}
+  .story .c .t{font-size:var(--t-caption);font-weight:700;color:#2A2016;line-height:1.5;}
+  .story .c.b{background:#CFE3E8;} .story .c.g{background:#E9CE8C;} .story .c.r{background:#EFAFA4;}
+  .story-cap{font-family:var(--label);font-size:var(--t-micro);color:var(--ink-4);line-height:1.8;}
+  @media (max-width:700px){ .story{grid-template-columns:repeat(3,1fr);} }
+  /* 灵动点③：核心引文 */
+  .claimline{font-size:var(--t-title);line-height:1.55;color:var(--ink);font-weight:700;letter-spacing:-.01em;margin:34px 0 10px;max-width:580px;}
+  .claimline span{color:var(--claim);}
+  /* 活动表 */
+  .act{display:grid;grid-template-columns:30px 1fr auto;gap:16px;padding:18px 0;border-top:1px solid var(--rule);align-items:baseline;}
+  .act:first-of-type{border-top:none;}
+  .act .n{font-family:var(--label);font-size:var(--t-micro);color:var(--ink-4);}
+  .act b{display:block;color:var(--ink);font-size:var(--t-body);margin-bottom:5px;}
+  .act p{margin:0;font-size:var(--t-caption);line-height:1.8;}
+  .act .min{font-family:var(--label);font-size:var(--t-micro);color:var(--ink-3);white-space:nowrap;}
+</style>
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="mark" href="index.html">胡淼　MIAO HU</a>
+  <span class="here">案例 03 ／ 共 04</span>
+  <button class="burger" type="button" aria-label="目录" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</nav>
+<div class="menu" id="menu" hidden>
+  <div class="in">
+      <a href="case-01-bus.html"><b>案例 01</b>看不见的障碍：谁上不了格拉斯哥的公交</a>
+      <a href="case-02-games.html"><b>案例 02</b>适用于 12–16 岁年龄段的志愿者培养方案</a>
+      <a href="case-03-willow.html" aria-current="page"><b>案例 03</b>一把蛋糕叉，能教的那段社会史</a>
+      <a href="case-04-yuncun.html"><b>案例 04</b>云村有票：让买演出票成为听歌的自然延伸</a>
+      <a href="index.html#about"><b>关于</b>背景 · 履历 · 工具</a>
+      <a href="mailto:funxwild11@163.com"><b>联系</b>funxwild11@163.com →</a>
+  </div>
+</div>
+
+<div class="sheet">
+
+  <div class="hero-shot"><img src="assets/toolkit-box.jpg" alt="下午茶工具包成品：教案手册、模块活页与故事卡收纳于同一只纸盒中"></div>
+
+  <div class="masthead">
+    <div class="kicker"><b>服务设计</b> · 遗产／餐饮 · 真实客户　｜　5 人团队　｜　格拉斯哥大学 Studio 1　｜　2025</div>
+    <h1>一把蛋糕叉，能教的那段社会史</h1>
+    <p class="standfirst">Willow 茶室于 1903 年由凯特·克兰斯顿创办，室内由麦金托什设计，在当年是少有的、允许女性独立聚会的公共场所。今天的中学生从门前走过，对此一无所知。这个项目把这段历史做成了一节 30 分钟的课。</p>
+    <dl class="facts">
+      <div><dt>角色</dt><dd>桌面研究 · 街头访谈<br>洞察与机会点综合</dd></div>
+      <div><dt>团队</dt><dd>5 人<br>Studio 1 小组课题</dd></div>
+      <div><dt>客户</dt><dd>Willow 茶室<br>苏格兰饮食遗产研讨会</dd></div>
+      <div><dt>用户</dt><dd>苏格兰中学生<br>含有额外支持需求（ASN）者</dd></div>
+    </dl>
+  </div>
+
+  <div class="brief">
+    <div class="brief-label">一页纸结论　EXECUTIVE SUMMARY</div>
+
+    <div class="brief-row">
+      <div class="brief-k">问题</div>
+      <div class="brief-v"><p>遗产场所对青少年而言正式、成人、封闭。一座承载着性别与阶层史的真实建筑，如何装进一节 30 分钟的普通课堂，并且对有额外支持需求的学生同样可用？</p></div>
+    </div>
+
+    <div class="brief-row">
+      <div class="brief-k">洞察</div>
+      <div class="brief-v">
+        <ol class="insights">
+          <li>器物本身就在设定规矩。蛋糕叉小到无法大口进食，形制直接限定了动作——它规定了一位女性在公共场合该如何进食、如何举止。</li>
+          <li>茶室这个场所的作用是另一回事。它是当年少数几个允许女性不依附男性、公开聚会的地方，被称作她们的「公共客厅」。约束和松绑在同一张桌子上同时发生。</li>
+          <li>青少年缺的是一个可以上手的入口。这类场所只要求他们看和听，从不要求他们动手和判断。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="brief-row claim">
+      <div class="brief-k">建议</div>
+      <div class="brief-v">
+        <p>做一套实体的课堂工具包，在教室里完成，不需要组织学生前往茶室。三个活动在 30 分钟内跑完：先以 15 分钟让学生设计自己的蛋糕叉，再用 10 分钟将六张故事卡排成时间线，最后 5 分钟组合卡片并各说一个词。配套另有教师教案、活动折页与反馈二维码，一位不具备遗产专业背景的教师拿到后即可独立授课。</p>
+      </div>
+    </div>
+
+    <div class="brief-row">
+      <div class="brief-k">验证</div>
+      <div class="brief-v"><p>作为服务建议，在团队最终客户汇报中提交给 Willow 茶室。</p></div>
+    </div>
+  </div>
+
+  <div class="process-open">以下为完整过程　FULL PROCESS</div>
+
+  <!-- 01 -->
+  <section class="step">
+    <div class="row">
+      <aside class="rail">
+      <div class="ev">
+        <q>1903 年，Willow 茶室在格拉斯哥开张，由一位叫凯特·克兰斯顿的女性经营，它给了女性一个新的去处。</q>
+        <span class="src">成稿故事卡 02 文案</span>
+      </div>
+      <div class="ev">
+        <q>在茶室里，女性可以见面、交谈、交换想法。它像是属于她们的「公共客厅」。</q>
+        <span class="src">成稿故事卡 03 文案</span>
+      </div>
+    </aside>
+      <div class="main">
+      <h2>茶室的历史背景</h2>
+      </div>
+    </div>
+    <figure class="wide">
+        <img src="assets/willow-toolkit-cover.jpg" alt="苏格兰下午茶工具包封面：新艺术风格标题框、茶杯与蛋糕插画贴纸、苏格兰旗徽章，牛皮纸底">
+        <figcaption><span>工具包封面。样式直接取自麦金托什的新艺术风格，这是茶室本就具备的设计语言。</span><a href="assets/willow-toolkit-cover.jpg">放大查看 ↗</a></figcaption>
+      </figure>
+    <div class="row">
+      <aside class="rail"></aside>
+      <div class="main">
+      <p>题目由苏格兰饮食遗产研讨会与 Willow 茶室共同提出。1903 年，凯特·克兰斯顿在 Sauchiehall Street 开设这家茶室，室内全部委托查尔斯·雷尼·麦金托什设计。在那个年代，此处成为少数几个允许女性不依附男性、公开聚会的场所。</p>
+      <p>桌面研究与街头访谈指向同一个问题：遗产场所的体验按游客与成年人设计，几乎未为青少年保留专门的入口。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="step row">
+    <aside class="rail">
+      <div class="ev">
+        Jantzen et al.（2012）关于体验式消费的情感机制；以及关于标准化服务的「麦当劳化」论述。
+        <span class="src">桌面研究主要文献</span>
+      </div>
+      <div class="ev">
+        有额外支持需求的学生如何使用，在活动设计的早期阶段即已纳入考量。
+        <span class="src">设计约束</span>
+      </div>
+    </aside>
+    <div class="main">
+      <h2>研究方法与方向的确立</h2>
+      <p>课题遵循工作室的七阶段流程推进，依次为 Express、Engage、Map、Observe、Collaborate、Iterate、Make，2025 年 10 月前后的现场记录贯穿全程。桌面研究涉及 Jantzen 等人 2012 年关于体验式消费的研究，以及关于标准化服务的「麦当劳化」论述。</p>
+      <p>方向是在观察那把叉子的时候定下来的。</p>
+      <div class="claimline">一把小到无法大口进食的叉子，<span>本身就是一条规矩。</span></div>
+      <p>这条规矩未见于任何守则，却相当具体地规定了一位女性在公共场合应以多大的幅度进食、应呈何种姿态。厘清这一点之后，项目便从「讲述一段茶室的历史」转为「让学生亲手握住那把叉子」——叉子在课堂上是教具，学生要握着它切一次蛋糕。</p>
+    </div>
+  </section>
+
+  <!-- 03 -->
+  <section class="step row">
+    <aside class="rail">
+      <div class="ev">
+        <q>用这把小蛋糕叉必须非常有礼貌。它让大口吃蛋糕变得不可能，是设计控制了动作。</q>
+        <span class="src">成稿故事卡 04 文案</span>
+      </div>
+    </aside>
+    <div class="main">
+      <h2>工具包中的三个活动</h2>
+      <div class="act"><div class="n">01</div><div><b>设计你自己的蛋糕叉</b><p>学生先依自己的想法画出一把适合下午茶的叉子，再用历史上真实的那把去切蛋糕。先形成个人判断，再与历史原件相互印证。</p></div><div class="min">15 min</div></div>
+      <div class="act"><div class="n">02</div><div><b>故事卡排序</b><p>六张彩色故事卡，每张配一幅真实的历史图像与一段学生可读的短文。学生依提示将其排成时间线，并回答女性的角色与社会对她们的期待发生了何种变化。</p></div><div class="min">10 min</div></div>
+      <div class="act"><div class="n">03</div><div><b>组合卡片，说一个词</b><p>将手中的卡片嵌入相框拼成完整图像，展示之后说出此刻想到的一个词。学生借此有一个表达的出口，教师也能当场听出这堂课留下了什么。</p></div><div class="min">5 min</div></div>
+      <div class="deck c2">
+        <figure><img src="assets/tea-plan-module.jpg" alt="教案 Module 1 内页，分 Opening the Session、Activity、Discussion 三段写明课堂流程" loading="lazy"><figcaption><span>教案内页 · Module 1「Starting from a Fork」。教师拿到的是逐步的课堂指令：开场提问、活动说明、讨论引导与收束问题。</span></figcaption></figure>
+        <figure><img src="assets/tea-leaflet.jpg" alt="三折页的正反面平面图，牛皮纸底配下午茶插画与二维码" loading="lazy"><figcaption><span>活动折页正反面。学生端的材料，印有活动顺序、卡片提示与课后反馈二维码。</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 -->
+  <section class="step">
+    <div class="row">
+      <aside class="rail">
+      <div class="ev">
+        三种卡片颜色对应三条线索：蓝色为劳动与空间，金色为经营与权利，粉色为约束与松绑。
+        <span class="src">故事卡色彩逻辑</span>
+      </div>
+    </aside>
+      <div class="main">
+      <h2>六张故事卡串起的百年变化</h2>
+      <div class="story">
+        <div class="c b"><span class="n">01</span><span class="t">家庭烘焙</span></div>
+        <div class="c g"><span class="n">02</span><span class="t">茶室开张</span></div>
+        <div class="c r"><span class="n">03</span><span class="t">可以说话的地方</span></div>
+        <div class="c b"><span class="n">04</span><span class="t">礼貌的约束</span></div>
+        <div class="c g"><span class="n">05</span><span class="t">争取权利</span></div>
+        <div class="c r"><span class="n">06</span><span class="t">平等地享用</span></div>
+      </div>
+      <p class="story-cap">自家庭烘焙这类长期无偿的女性劳动起，到 1903 年茶室开张、女性获得可以公开交谈的场所，再经蛋糕叉所代表的礼仪约束与其后的妇女参政运动，直至今日几乎不再设着装与举止规矩的下午茶。</p>
+      </div>
+    </div>
+    <figure class="wide">
+        <img src="assets/willow-storymap.png" alt="完整六张故事卡与排序提示：家庭烘焙、企业家、女性的时间、约束、权利、享受">
+        <figcaption><span>完整卡组与排序提示。左侧为给学生的三条提问线索，右侧为六张配有真实历史图像的卡片。</span><a href="assets/willow-storymap.png">放大查看 ↗</a></figcaption>
+      </figure>
+    <div class="row">
+      <aside class="rail"></aside>
+      <div class="main">
+        <div class="deck c1">
+          <figure><img src="assets/tea-card.jpg" alt="一张故事卡成品：黑白历史照片中两位女性在茶室交谈，下方印有标题 A Space to Talk" loading="lazy"><figcaption><span>成稿卡片 03「A Space to Talk」。每张卡一幅真实历史图像配一段学生可读的短文，卡底的色带即三条线索的颜色。</span></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 -->
+  <section class="step row">
+    <aside class="rail">
+      <div class="ev">
+        一位不具备遗产专业背景的教师拿到这套材料后即可独立授课，是教案要解决的问题。
+        <span class="src">教案的设计前提</span>
+      </div>
+    </aside>
+    <div class="main">
+      <h2>教师教案与活动折页</h2>
+      <p>工具包交付的不只是卡片与叉子。配套的教师教案写明每一段的时长、教师指令与讨论问题，折页则是学生端的材料，印有活动顺序与课后反馈二维码。</p>
+      <div class="deck c3">
+        <figure><img src="assets/tea-plan-cover.jpg" alt="教案封面：Afternoon Tea Journey Teaching Plan，绿色边框配下午茶插画" loading="lazy"><figcaption><span>教案封面。与工具包封面同一套新艺术风格语言。</span></figcaption></figure>
+        <figure><img src="assets/tea-plan-overview.jpg" alt="教案 Course Overview 内页，逐段列出课堂时间安排与每一段要达成的目标" loading="lazy"><figcaption><span>教案内页 · Course Overview。逐段写明这一节课每个环节做什么、要让学生理解到什么。</span></figcaption></figure>
+        <figure><img src="assets/tea-plan-aims.jpg" alt="教案 Course Objectives 内页，列出 Knowledge、Values、Spaces、Emotion、Skills 五条目标" loading="lazy"><figcaption><span>教案内页 · Course Objectives。五条目标分别对应知识、价值、空间、情感与技能。</span></figcaption></figure>
+      </div>
+      <div class="deck c2">
+        <figure><img src="assets/tea-plan-shot.jpg" alt="教案实物摆拍：封面与两页内页摊开在灰色背景上" loading="lazy"><figcaption><span>教案成品摊开。封面、目标页与模块页装订为一册。</span></figcaption></figure>
+        <figure><img src="assets/tea-leaflet-shot.jpg" alt="三折页实物摆拍：折页立起展开，置于灰色背景上" loading="lazy"><figcaption><span>折页成品。与卡片、叉子一同收入同一只纸盒。</span></figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 -->
+  <section class="step row">
+    <aside class="rail">
+      <div class="ev">
+        桌面研究 · 街头访谈 · 障碍框定 · 洞察与设计机会点综合 · 客户汇报支持
+        <span class="src">我在 5 人团队中的分工</span>
+      </div>
+    </aside>
+    <div class="main">
+      <h2>我承担的部分</h2>
+      <p>围绕苏格兰青少年为何不进入餐饮与遗产行业，桌面研究与街头访谈由我执行，项目的问题也据此框定。随后我将这些发现整理为设计机会点，工具包即依此展开。最终面向客户的服务建议汇报，我亦参与其中。</p>
+      <div class="boundary">
+        <div class="hd">未完成 ／ 自陈局限</div>
+        <p>工具包完成了设计与打样，但未进入真实课堂做整班测试。有额外支持需求的学生能否顺利使用，是按设计原则预先考量的结果，并未经过实际验证。</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="end">
+  <div class="inner">
+    <div class="nx">下一个案例　04</div>
+    <a href="case-04-yuncun.html">云村有票：让买演出票成为听歌的自然延伸 →</a>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>

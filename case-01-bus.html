@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>看不见的障碍：谁上不了格拉斯哥的公交</title>
+<meta name="claude:search" content="服务设计案例：格拉斯哥公交系统的可达性研究与方案，硕士毕业设计。从用户访谈与社区集会出发，分析谁被公交网络漏掉，输出 MyBus 乘客端与调度端两套高保真界面原型，以及需求响应式公交的服务蓝图。含研究照片、数据图表与界面演示，按问题／建议／验证三段推进。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="case.css">
+<style>
+  :root{ --claim:#C44500; }   /* 项目色取自 DRT 服务蓝图自身用色，加深至可读（原 #FF6200 对纸面仅 2.90:1）*/
+  /* 灵动点②：line of visibility —— 取自本项目服务蓝图自身的制图语言 */
+  /* 后台界面 —— 原生重建的中文版 */
+  .win{--or:#F4610E;--dk:#241B17;--mu:#6B6764;--ln:#E4DDD7;
+       display:grid;grid-template-columns:166px minmax(0,1fr);border:1px solid var(--rule-2);
+       border-radius:12px;overflow:hidden;background:#FBF7F4;color:var(--dk);font-family:var(--cn);}
+  .win svg{width:14px;height:14px;flex:none;fill:none;stroke:currentColor;stroke-width:1.7;
+           stroke-linecap:round;stroke-linejoin:round;}
+  .win .side{background:#262321;color:#CFC9C5;padding:15px 0 22px;}
+  .win .side .bd{display:flex;gap:9px;align-items:flex-start;padding:0 14px 18px;}
+  .win .side .lg{width:26px;height:26px;border-radius:7px;background:#fff;color:#241B17;
+       display:grid;place-items:center;font-weight:700;font-size:12px;flex:none;}
+  .win .side .lg svg{width:15px;height:15px;}
+  .win .side .nm{font-size:12.5px;font-weight:700;color:#fff;line-height:1.3;}
+  .win .side .sb{font-size:9.5px;color:#8C8681;line-height:1.5;margin-top:2px;}
+  .win .side a{display:flex;align-items:center;gap:9px;padding:8px 14px;font-size:11px;
+       color:#CFC9C5;text-decoration:none;border-left:3px solid transparent;}
+  .win .side a.on{background:#322E2B;color:var(--or);border-left-color:var(--or);font-weight:700;}
+  .win .side .gp{font-size:9px;letter-spacing:.12em;color:#7A736E;padding:16px 14px 6px;}
+  .win .top{display:flex;align-items:center;gap:12px;padding:13px 16px;border-bottom:1px solid var(--ln);
+       background:#FDFAF8;}
+  .win .top h5{font-size:15px;font-weight:700;margin:0;flex:none;}
+  .win .top .sr{flex:1;max-width:300px;margin-left:auto;background:#fff;border:1px solid var(--ln);
+       border-radius:8px;padding:6px 10px;font-size:10.5px;color:#A79F9C;display:flex;gap:7px;align-items:center;}
+  .win .top .ic{color:var(--mu);}
+  .win .mn{padding:16px;display:flex;flex-direction:column;gap:14px;}
+  /* 告警条 */
+  .win .alert{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:13px 14px;
+       display:flex;gap:12px;align-items:center;}
+  .win .alert .wi{width:30px;height:30px;border-radius:8px;background:#FBE3DF;color:#C2341B;
+       display:grid;place-items:center;flex:none;}
+  .win .alert b{display:block;font-size:13px;line-height:1.4;}
+  .win .alert p{margin:3px 0 0;font-size:10.5px;color:var(--mu);line-height:1.6;}
+  .win .alert .cta{margin-left:auto;background:var(--or);color:#fff;font-size:10.5px;font-weight:700;
+       border-radius:7px;padding:8px 13px;white-space:nowrap;display:flex;gap:6px;align-items:center;}
+  /* 列表 */
+  .win .hd2{display:flex;align-items:baseline;gap:12px;}
+  .win .hd2 b{font-size:13.5px;}
+  .win .hd2 span{margin-left:auto;font-size:10px;color:var(--mu);display:flex;gap:6px;align-items:center;}
+  .win .gap{background:#fff;border:1px solid var(--ln);border-radius:10px;padding:12px 14px;
+       display:grid;grid-template-columns:minmax(0,1fr) 78px 62px;gap:14px;align-items:center;}
+  .win .gap .rk{display:inline-block;font-size:9px;font-weight:700;border-radius:999px;
+       padding:3px 7px;background:#EDEAE7;color:#57534E;margin-right:7px;vertical-align:1px;}
+  .win .gap .rk.hi{background:var(--or);color:#fff;}
+  .win .gap .ti{font-size:12.5px;font-weight:600;}
+  .win .gap p{margin:5px 0 0;font-size:10.5px;color:var(--mu);line-height:1.65;}
+  .win .gap .no{text-align:center;}
+  .win .gap .no b{display:block;font-size:17px;color:var(--or);line-height:1.1;}
+  .win .gap .no span{font-size:9.5px;color:var(--mu);}
+  .win .gap .tr{font-size:10px;font-weight:700;border-radius:6px;padding:5px 7px;text-align:center;}
+  .win .gap .tr.u{background:#FBE7E0;color:#C2410C;}
+  .win .gap .tr.n{background:#F1EEEB;color:#57534E;}
+  /* 代预约表单 */
+  .win .two{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:16px;align-items:start;}
+  .win .srch{background:#fff;border:1.5px solid #CFC7C1;border-radius:9px;padding:9px 12px;
+       font-size:11px;color:#A79F9C;display:flex;gap:8px;align-items:center;}
+  .win .pane{background:#FDFAF8;border:1px solid var(--ln);border-radius:10px;padding:14px;}
+  .win .who{display:flex;gap:10px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--ln);}
+  .win .av{width:30px;height:30px;border-radius:7px;background:#EDEAE7;display:grid;place-items:center;
+       font-size:10px;font-weight:700;color:#57534E;flex:none;}
+  .win .who b{font-size:14px;}
+  .win .who .cid{font-size:10px;color:var(--mu);margin-top:2px;}
+  .win .pill{margin-left:auto;background:#FDF3DC;color:#A9740F;font-size:9.5px;font-weight:700;
+       border-radius:999px;padding:3px 9px;}
+  .win .lab{font-size:10px;font-weight:700;margin:13px 0 5px;}
+  .win .lab.q{color:#A79F9C;font-weight:600;}
+  .win .inp{background:#fff;border:1px solid #D6D0CB;border-radius:8px;padding:8px 10px;
+       font-size:11px;display:flex;gap:7px;align-items:center;}
+  .win .inp.ph{color:#A79F9C;}
+  .win .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .win .rad{display:flex;gap:18px;align-items:center;font-size:11px;}
+  .win .rad i{width:12px;height:12px;border-radius:50%;border:2px solid #C8C0BA;display:inline-block;
+       margin-right:6px;vertical-align:-2px;}
+  .win .rad i.on{border-color:var(--or);background:radial-gradient(var(--or) 42%,#fff 46%);}
+  .win .sub{background:var(--or);color:#fff;text-align:center;font-weight:700;font-size:12.5px;
+       border-radius:8px;padding:11px;margin-top:14px;display:flex;gap:7px;justify-content:center;align-items:center;}
+  .win .fine{text-align:center;font-size:10px;color:var(--mu);margin-top:9px;}
+  .win .bk{background:#fff;border:1px solid var(--ln);border-radius:9px;padding:10px 12px;margin-bottom:9px;}
+  .win .bk.now{border-color:#EBB24A;}
+  .win .bk .r1{display:flex;align-items:baseline;gap:8px;}
+  .win .bk .r1 b{font-size:11.5px;}
+  .win .bk .r1 time{margin-left:auto;font-size:10.5px;color:var(--mu);}
+  .win .bk.now .r1 time{color:var(--or);font-weight:700;}
+  .win .bk .r2{font-size:10.5px;color:var(--mu);margin-top:5px;display:flex;gap:6px;align-items:center;}
+  .win .bk .st{display:inline-block;margin-top:9px;font-size:9px;border-radius:5px;padding:3px 7px;
+       background:#EDEAE7;color:#57534E;}
+  .win .bk.now .st{background:#FDF3DC;color:#A9740F;}
+  @media (max-width:860px){
+    .win{grid-template-columns:minmax(0,1fr);}
+    .win .side{display:flex;gap:4px;overflow-x:auto;padding:10px;}
+    .win .side .bd,.win .side .gp{display:none;}
+    .win .side a{border-left:0;border-radius:7px;white-space:nowrap;padding:7px 10px;}
+    .win .two{grid-template-columns:minmax(0,1fr);}
+    .win .gap{grid-template-columns:minmax(0,1fr);gap:9px;}
+    .win .gap .no{text-align:left;}
+  }
+
+  /* 乘客端界面 —— 原生重建的中文版（原稿为英文，保留链接备查） */
+  .ui{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
+  .sc{--o:#FC6203;--co:#FA7355;--am:#FAB12D;--pg:#FDF6F4;--dk:#241B17;--mu:#6B6764;--lt:#A79F9C;
+      background:var(--pg);border:5px solid #44403C;border-radius:26px;overflow:hidden;
+      display:flex;flex-direction:column;min-height:505px;color:var(--dk);font-family:var(--cn);}
+  .sc svg{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;
+          stroke-linecap:round;stroke-linejoin:round;}
+  .sc svg.f{fill:currentColor;stroke:none;}
+  .sc .bar{display:flex;align-items:center;gap:8px;padding:12px 13px;background:#FBEDE8;}
+  .sc .bar .t{flex:1;font-weight:700;font-size:14.5px;text-align:center;}
+  .sc .chip{background:var(--am);color:#3A2A08;font-size:10px;font-weight:700;border-radius:999px;padding:3px 9px;}
+  .sc .body{flex:1;padding:15px 13px;display:flex;flex-direction:column;gap:10px;}
+  .sc h4{font-size:18px;line-height:1.34;margin:3px 0 8px;font-weight:700;}
+  .sc .fld{background:#fff;border-radius:11px;padding:11px 12px;font-size:12.5px;color:var(--mu);
+           display:flex;align-items:center;gap:9px;}
+  .sc .seg{margin-left:auto;background:#FBE6DF;border-radius:999px;display:flex;font-size:10.5px;}
+  .sc .seg b{background:var(--o);color:#fff;border-radius:999px;padding:4px 10px;font-weight:600;}
+  .sc .seg i{font-style:normal;padding:4px 10px;color:var(--mu);}
+  .sc .btn{background:var(--o);color:#fff;text-align:center;font-weight:700;font-size:14px;
+           border-radius:999px;padding:12px;margin-top:3px;}
+  .sc .tip{background:#FBE7E0;border-radius:11px;padding:11px 12px;font-size:11px;line-height:1.75;
+           color:#4A3B35;display:flex;gap:8px;align-items:flex-start;}
+  .sc .tip svg{color:var(--o);margin-top:1px;}
+  .sc .tabs{display:flex;background:#FBEDE8;padding:8px 6px;gap:4px;}
+  .sc .tabs span{flex:1;text-align:center;font-size:10.5px;color:var(--mu);padding:6px 0;border-radius:999px;}
+  .sc .tabs span.on{background:var(--co);color:#fff;font-weight:700;}
+  .sc .map{background:#FFE9E3;height:166px;position:relative;margin:-15px -13px 14px;}
+  .sc .map .g{position:absolute;inset:0;
+     background:linear-gradient(#F6D8D0 1px,transparent 1px) 0 0/100% 46px,
+                linear-gradient(90deg,#F6D8D0 1px,transparent 1px) 0 0/56px 100%;}
+  .sc .map .bus{position:absolute;left:26%;top:48%;width:30px;height:30px;border-radius:50%;
+     background:var(--o);color:#fff;display:grid;place-items:center;}
+  .sc .map .bus svg{width:15px;height:15px;}
+  .sc .map .pin{position:absolute;left:64%;top:16%;width:13px;height:18px;background:var(--dk);
+     clip-path:polygon(50% 100%,10% 52%,0 32%,0 0,100% 0,100% 32%,90% 52%);}
+  .sc .eta{position:absolute;left:50%;bottom:-12px;transform:translateX(-50%);background:var(--o);
+     color:#fff;font-size:11px;font-weight:700;border-radius:999px;padding:6px 14px;white-space:nowrap;}
+  .sc .card{background:#fff;border-radius:12px;padding:12px;}
+  .sc .card .hd{display:flex;gap:10px;align-items:flex-start;}
+  .sc .card .ico{width:30px;height:30px;border-radius:50%;background:#FBE7E0;color:var(--dk);
+     display:grid;place-items:center;flex:none;}
+  .sc .card b{font-size:13px;line-height:1.4;}
+  .sc .card .sub{font-size:11.5px;color:var(--mu);margin-top:3px;}
+  .sc .card .share{margin-top:10px;background:#FBE7E0;border-radius:8px;padding:8px 10px;
+     font-size:11px;color:#4A3B35;display:flex;gap:7px;align-items:center;}
+  .sc .lnk{text-align:center;font-size:12px;font-weight:700;padding:4px 0;}
+  .sc .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .sc .two div{background:#fff;border-radius:12px;padding:15px 8px;text-align:center;
+     font-size:12.5px;font-weight:700;line-height:1.4;}
+  .sc .two em{width:40px;height:40px;border-radius:50%;margin:0 auto 9px;display:grid;
+     place-items:center;color:#fff;font-style:normal;}
+  .sc .two em svg{width:19px;height:19px;}
+  .sc .ta{background:#fff;border-radius:11px;padding:12px;min-height:58px;font-size:12px;color:var(--lt);}
+  .sc .or{display:flex;align-items:center;gap:10px;font-size:10.5px;color:var(--mu);}
+  .sc .or i{flex:1;height:1px;background:#F0D9D2;}
+  .sc .ghost{border:1.5px solid var(--dk);border-radius:9px;padding:9px;text-align:center;
+     font-size:12px;font-weight:600;margin-top:9px;display:flex;gap:7px;justify-content:center;align-items:center;}
+  @media (max-width:860px){.ui{grid-template-columns:minmax(0,1fr);}}
+
+  /* 障碍编目 —— 原生重建，维度名补中文 */
+  .cat{margin:36px 0 0;border-top:1px solid var(--ink);}
+  .cat .grp{font-size:var(--t-micro);letter-spacing:.04em;color:var(--ink-4);padding:16px 0 4px;}
+  .cat .dim{display:grid;grid-template-columns:152px minmax(0,1fr);gap:26px;padding:17px 0;
+            border-top:1px solid var(--rule);align-items:start;}
+  .cat .dim .k{font-size:var(--t-caption);font-weight:600;color:var(--ink);line-height:1.5;}
+  .cat .dim .k em{display:block;font-style:normal;font-weight:400;font-size:var(--t-micro);
+                  color:var(--ink-4);letter-spacing:.02em;margin-top:3px;}
+  .cat .dim p{margin:0 0 11px;font-size:var(--t-caption);line-height:1.8;color:var(--ink-2);}
+  .cat .dim p:last-child{margin-bottom:0;}
+  .cat .dim p i{font-style:normal;color:var(--ink-4);font-size:var(--t-micro);margin-left:.6em;}
+  .cat .new .k{color:var(--unresolved);}
+  @media (max-width:860px){.cat .dim{grid-template-columns:minmax(0,1fr);gap:9px;}}
+
+  /* 服务蓝图 —— 原生重建（原图为英文，保留链接备查） */
+  .bp{margin:52px 0;}
+  .bp .scroll{overflow-x:auto;overflow-y:hidden;padding-bottom:8px;position:relative;}
+  .bp .grid{display:grid;grid-template-columns:92px repeat(6,minmax(122px,1fr));column-gap:7px;min-width:860px;}
+  .bp .stage{font-size:var(--t-micro);line-height:1.5;color:var(--ink);font-weight:600;
+             padding:0 2px 10px;border-bottom:1px solid var(--ink);align-self:end;margin-bottom:14px;}
+  .bp .corner{border-bottom:1px solid var(--rule-2);margin-bottom:14px;}
+  .bp .lane{font-size:var(--t-micro);line-height:1.6;color:var(--ink-3);font-weight:600;padding:14px 8px 14px 0;}
+  .bp .lane em{display:block;font-style:normal;font-weight:400;color:var(--ink-4);margin-top:2px;}
+  .bp .cell{font-size:var(--t-micro);line-height:1.78;color:var(--ink-2);padding:14px 11px;
+            background:var(--surface);border:1px solid var(--rule);}
+  .bp .cell.none{color:var(--ink-4);background:transparent;border-style:dashed;}
+  .bp .sep{grid-column:1/-1;display:flex;align-items:center;gap:14px;padding:12px 0;
+           font-size:var(--t-micro);color:var(--unresolved);letter-spacing:.04em;white-space:nowrap;}
+  .bp .sep i{flex:1;border-top:1px dashed var(--unresolved);}
+  .bp .sep b{font-weight:400;color:var(--ink-4);}
+  .lov{margin:34px 0 0;}
+  .lov .above,.lov .below{padding:20px 0;}
+  .lov .above{font-size:var(--t-body);}
+  .lov .below{font-size:var(--t-caption);color:var(--ink-3);}
+  .lov .line{display:flex;align-items:center;gap:14px;border-top:1px dashed var(--rule-2);padding-top:9px;margin-top:4px;}
+  .lov .line span{font-family:var(--label);font-size:var(--t-micro);letter-spacing:.1em;color:var(--ink-4);white-space:nowrap;}
+  .lov .line i{flex:1;height:1px;background:repeating-linear-gradient(to right,var(--rule-2) 0 5px,transparent 5px 10px);}
+  .lov b{display:block;font-size:var(--t-micro);font-family:var(--label);letter-spacing:.04em;color:var(--ink-4);margin-bottom:8px;}
+</style>
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="mark" href="index.html">胡淼　MIAO HU</a>
+  <span class="here">案例 01 ／ 共 04</span>
+  <button class="burger" type="button" aria-label="目录" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</nav>
+<div class="menu" id="menu" hidden>
+  <div class="in">
+      <a href="case-01-bus.html" aria-current="page"><b>案例 01</b>看不见的障碍：谁上不了格拉斯哥的公交</a>
+      <a href="case-02-games.html"><b>案例 02</b>适用于 12–16 岁年龄段的志愿者培养方案</a>
+      <a href="case-03-willow.html"><b>案例 03</b>一把蛋糕叉，能教的那段社会史</a>
+      <a href="case-04-yuncun.html"><b>案例 04</b>云村有票：让买演出票成为听歌的自然延伸</a>
+      <a href="index.html#about"><b>关于</b>背景 · 履历 · 工具</a>
+      <a href="mailto:funxwild11@163.com"><b>联系</b>funxwild11@163.com →</a>
+  </div>
+</div>
+
+<div class="sheet">
+
+  <div class="hero-shot"><img src="assets/rally.jpg" alt="Better Buses 公有化运动集会现场，参与者持 Living Rent 横幅与手绘公交车道具，现场设有「告诉我们你的看法」反馈板"></div>
+
+  <div class="masthead">
+    <div class="kicker"><b>服务设计</b> · 公共部门　｜　独立完成　｜　格拉斯哥大学 硕士毕业设计　｜　2026</div>
+    <h1>看不见的障碍：谁上不了格拉斯哥的公交</h1>
+    <p class="standfirst">票价和公有化都已经有人在争取。这个项目研究的是另一组障碍：一个人要看懂站牌、完成付费、确认自己上对了车，中间会卡在哪里。</p>
+    <dl class="facts">
+      <div><dt>角色</dt><dd>独立研究与设计</dd></div>
+      <div><dt>周期</dt><dd>六周田野冲刺<br>2026.07–08</dd></div>
+      <div><dt>方法</dt><dd>社区组织引荐的访谈<br>旅程图 · 利益相关者验证</dd></div>
+      <div><dt>对方验证</dt><dd>SPT<br>区域交通管理局</dd></div>
+    </dl>
+  </div>
+
+  <div class="brief">
+    <div class="brief-label">一页纸结论　EXECUTIVE SUMMARY</div>
+
+    <div class="brief-row">
+      <div class="brief-k">问题</div>
+      <div class="brief-v"><p>格拉斯哥围绕公交的讨论集中于票价与公有化两件事。但即便它们明天全部解决，仍有一批人上不了车。他们是谁，又卡在哪一步？</p></div>
+    </div>
+
+    <div class="brief-row">
+      <div class="brief-k">洞察</div>
+      <div class="brief-v">
+        <ol class="insights">
+          <li>系统是否容易辨识，直接决定一个人能不能独立出行。一位受访者曾在广州生活两年，不懂中文也能独立出行，因为当地的标识自始至终遵循同一套规则。格拉斯哥的站牌与信息设计，则默认使用者已经熟悉它。</li>
+          <li>有两类障碍落在英国政府数字服务局那份通用障碍清单之外：一是司机依据外貌拒载，二是车厢内的人身安全。</li>
+          <li>身份凭证本身即构成一笔额外支出。庇护申请者持有的是内政部发放的 Aspen 卡，多数公交不受理此卡，他们须先行取现，每趟出行的实际花费因此高于票面。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="brief-row claim">
+      <div class="brief-k">建议</div>
+      <div class="brief-v">
+        <p>沿用 SPT 已有的基础设施。他们运营着一套名为 MyBus 的需求响应式公交，乘客提前预约，小巴按需绕行接送，目前仅对没有公交覆盖的偏远地区、80 岁以上及残障乘客开放。我的建议是让它同样开进城市中的贫困与移民社区。通行卡交由社区组织发放，SPT 无需自行核验移民身份；预约设三条通道，手机、站点人工终端与社区前台均可受理，不会把不使用智能手机的人排除在外；社区组织按季度将收集到的出行需求提交 SPT，由这些数据决定服务下一步开往何处。</p>
+      </div>
+    </div>
+
+    <div class="brief-row">
+      <div class="brief-k">验证</div>
+      <div class="brief-v">
+        <p>SPT 确认技术可行，通行卡有现成先例，社区收集的出行数据他们也愿意采纳。唯一的制约是成本。</p>
+        <p>同一次访谈中，他们把庇护申请者的乘车资格划到了交通部门的职责之外。详见文末。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="process-open">以下为完整过程　FULL PROCESS</div>
+
+  <section class="step">
+    <div class="row">
+      <aside class="rail">
+      <div class="ev">
+        <span class="dat">58.4%</span>
+        格拉斯哥东北部处于苏格兰最贫困的 20% 区域内
+        <span class="src">SIMD 2020</span>
+      </div>
+      <div class="ev">
+        <span class="dat">92%</span>
+        苏格兰的庇护申请者居住在格拉斯哥
+        <span class="src">政府统计</span>
+      </div>
+      <div class="ev">
+        <q>这些影响本来完全不必发生。别的城市都做到了，我们也配。</q>
+        <span class="src">Jess，慢性疼痛患者 · Better Buses 集会现场访谈</span>
+      </div>
+    </aside>
+      <div class="main">
+      <h2>格拉斯哥公交系统的现状与成因</h2>
+      <p>格拉斯哥公交于 1986 年放开管制，目前由 First Bus 与 McGill's 两家私营公司运营，多年来始终处在票价上涨、客流下降、线路削减的循环之中。爱丁堡可作对照：当地的 Lothian Buses 保留了部分市政持股，因而有持续的再投资、有夜班车，市中心还设有实体公交枢纽。这三项格拉斯哥都不具备。</p>
+      <p>成本问题已有人完成论证。心理健康基金会 2024 年的《Journey to Wellbeing》调查了 222 位庇护申请者，其中 <span class="fig">84%</span> 负担不起公共交通，<span class="fig">66%</span> 在遇到出行障碍时选择不出门。所有权问题也有 Get Glasgow Moving 等组织在推动。</p>
+      <p>我接手的是信息如何呈现、操作如何完成，以及系统是否容易辨识。研究对象确定为近期移民与低收入工作者；庇护申请者和不使用智能手机的年长居民不在主要对象之列，但他们的处境贯穿全程，同样构成证据。</p>
+      </div>
+    </div>
+    <figure class="wide">
+        <img src="assets/bus-simd.jpg" alt="SIMD 2020 多重剥夺指数地图，标注本项目接触过的社区组织位置">
+        <figcaption><span>苏格兰多重剥夺指数（SIMD 2020），深色为最贫困的区段。图上标出本项目接触过的社区组织：Maryhill 的 MIN、Get Glasgow Moving、SRC、Calton CC 与 Govanhill Baths。</span><a href="assets/bus-simd.jpg">放大 ↗</a></figcaption>
+      </figure>
+  </section>
+
+  <section class="step">
+    <div class="row">
+      <aside class="rail">
+      <div class="ev">
+        <q>戴头巾的女性、外貌「非本地」的年长男性招手，车直接开走不停。</q>
+        <span class="src">Dalia Impiglia · Maryhill Integration Network 人权与倡导协调人</span>
+      </div>
+    </aside>
+      <div class="main">
+      <h2>经社区组织引荐开展田野研究</h2>
+      <p>这批受访者长期被研究，却很少得到回应，在公交站拦人填问卷对他们并不合适。因此，依照 Design Justice（Costanza-Chock, 2020）的做法，整个田野环节都经由他们信任的社区组织引荐进入。</p>
+      <ol class="methods">
+        <li><span class="n">01</span><div><b>Better Buses 集会现场访谈</b><p>在公交公有化运动的公开发布现场完成多场访谈，其中包括 Jess 关于慢性疼痛与班次不可靠的证词，以及 Annie 对 2014 年英联邦运动会期间 First Bus 发放免费冰淇淋、却无法掩盖服务不可靠的回忆。</p></div></li>
+        <li><span class="n">02</span><div><b>Maryhill Integration Network 深访</b><p>与该机构人权与倡导协调人 Dalia Impiglia 的视频访谈。她负责 MIN Voices 这一互助与倡导小组，该小组曾自行绘制地图，标注社区居民实际需要前往的地点及其路线。</p></div></li>
+        <li><span class="n">03</span><div><b>关于「格拉斯哥口音」的街头访谈</b><p>这次访谈使我把语言障碍重新理解为系统辨识度的问题，下一节的第一条发现即由此而来。</p></div></li>
+        <li><span class="n">04</span><div><b>六阶段用户旅程图</b><p>将一次出行拆解为决定出门、查找线路、等车、上车付费、车厢内与到达之后六个阶段。内容取自访谈，绘制完成后交回 MIN 复核。</p></div></li>
+        <li><span class="n">05</span><div><b>SPT 验证访谈</b><p>将定稿方案提交区域交通管理局审视可行性，其反馈见文末。</p></div></li>
+      </ol>
+      </div>
+    </div>
+    <figure class="wide">
+        <img src="assets/bus-workshop.jpg" alt="社区工作坊现场，参与者围着一幅大尺寸纸质地图标注路线">
+        <figcaption><span>社区工作坊现场。参与者在一幅大尺寸纸质地图上标注自己实际需要前往的地点与走法，后续的旅程图与证据板都由此而来。</span><a href="assets/bus-workshop.jpg">放大 ↗</a></figcaption>
+      </figure>
+  </section>
+
+  <section class="step">
+    <div class="row">
+      <aside class="rail">
+      <div class="ev">
+        每条发现均按英国政府数字服务局《11 项通用服务获取障碍》归类并标明来源，不作排序，也不作评价。
+        <span class="src">研究编目方法</span>
+      </div>
+      <div class="ev open">
+        清单之外另增两类：司机依据外貌拒载，以及车厢内的安全与骚扰。
+        <span class="src">框架覆盖缺口</span>
+      </div>
+    </aside>
+      <div class="main">
+      <h2>田野发现按十一类障碍归档</h2>
+      </div>
+    </div>
+    <figure class="wide">
+        <div class="cat">
+          <div class="grp">十一个通用障碍维度　GDS 11 UNIVERSAL BARRIERS</div>
+          <div class="dim"><div class="k">知晓<em>Awareness</em></div><div><p>不清楚有哪些路线存在、通往哪里<i>East End 访谈</i></p><p>站牌与信息默认你已经了解这套系统<i>MIN</i></p></div></div>
+          <div class="dim"><div class="k">设备与操作能力<em>Device & interaction skills</em></div><div><p>受数字排斥的年长居民无法用 App 查询路线或买票<i>MIN</i></p></div></div>
+          <div class="dim"><div class="k">时间<em>Time</em></div><div><p>等车时间不可预测，打乱工作排班<i>Rally</i></p><p>同线路车扎堆到达，之后下一班要等 25 分钟<i>Calton / Tricia</i></p><p>早班（6 点前）与夜班工人所需的时段完全没有公交<i>Calton / Tricia</i></p></div></div>
+          <div class="dim"><div class="k">出行意愿<em>Enthusiasm</em></div><div><p>66% 的人因无法出行而选择留在家里<i>MHF 2024</i></p></div></div>
+          <div class="dim"><div class="k">可达性<em>Access</em></div><div><p>Saltmarket／High Street 无路线通往 Glasgow Green、High Court、Cathedral 与 Royal Infirmary<i>Calton CC</i></p><p>跨区出行（如西区到南区）需绕道市中心，没有直达线路<i>格拉斯哥居民访谈</i></p></div></div>
+          <div class="dim"><div class="k">可理解程度<em>Comprehension</em></div><div><p>站牌与信息设计默认使用者已经熟悉系统<i>MIN</i></p><p>翻译 App 能解决语言，解决不了系统本身的可读性<i>Rally（广州对比）</i></p></div></div>
+          <div class="dim"><div class="k">身份凭证<em>Evidence</em></div><div><p>Aspen Card 等身份与资格证明机制增加了购票摩擦<i>MIN</i></p></div></div>
+          <div class="dim"><div class="k">开口的信心<em>Self-confidence</em></div><div><p>没有爱丁堡 Bus Hub 那样的实体求助点，迷路时无人可问<i>Rally／访谈</i></p></div></div>
+          <div class="dim"><div class="k">经济负担<em>Finance</em></div><div><p>84% 的人负担不起票价<i>MHF 2024</i></p><p>票价高，运营商之间没有通票，单程 £3.10–£7<i>Rally / Calton</i></p><p>Aspen Card 不能刷卡上下车，被迫先取现，实际成本更高<i>MIN</i></p><p>免费公交卡覆盖 22 岁以下与 60 岁以上，工作年龄段完全无补贴<i>Calton / Tricia</i></p></div></div>
+          <div class="dim"><div class="k">信任<em>Trust</em></div><div><p>实时站牌信息不准，显示「到站」却不来<i>East End 访谈</i></p><p>发车间隔不均，扎堆到达之后又是长时间空窗<i>Calton / Tricia</i></p></div></div>
+          <div class="dim"><div class="k">情绪状态<em>Emotional state</em></div><div><p>以步行代替等车，疲惫感持续数天，限制了社交参与<i>Jess · Rally</i></p><p>一次糟糕或不安全的经历，导致此后拒绝再乘车<i>MIN</i></p><p>住宿隔离加上健康问题，强化了「不出门」的决策惯性<i>MIN</i></p></div></div>
+          <div class="grp" style="padding-top:26px;">框架之外新增的两类　NOT COVERED BY THE ORIGINAL FRAMEWORK</div>
+          <div class="dim new"><div class="k">种族化拒载</div><div><p>戴头巾的女性、外貌「非本地」的年长男性招手示意，车直接开走不停<i>MIN</i></p></div></div>
+          <div class="dim new"><div class="k">车厢内安全与骚扰</div><div><p>车上发生骚扰时司机不介入；CCTV 经常损坏，或录像 24 小时内被清除<i>MIN</i></p><p>对比爱丁堡 Lothian Buses：有现场工作人员协助处理冲突<i>MIN</i></p></div></div>
+        </div>
+        <figcaption><span>完整证据板。纯罗列，不做评估；每一条均标明来源，分别出自集会证词、MIN 访谈，或 2024 年心理健康基金会的调查。</span><a href="assets/bus-barriers.png">原图 ↗</a></figcaption>
+      </figure>
+    <div class="row">
+      <aside class="rail"></aside>
+      <div class="main">
+      <div class="find"><b>语言这条假设被推翻了一半</b><p>广州那位受访者的经历直接动摇了我入场时的默认判断。此后「语言」从研究的核心变量降为次级变量，辨识度升上来。这是整个田野里唯一一条改变了研究方向的发现。</p></div>
+      <div class="find"><b>报站广播中的格拉斯哥口音</b><p>车内报站口音浓重，连英语母语者也未必听得清楚。我查阅过的文献中没有人提及这一条。</p></div>
+      <div class="find"><b>Aspen 卡无法刷卡支付</b><p>该卡每周金额在 9 至 49 英镑之间，由内政部发放，用途受限。多数公交不受理，取现成了必经的一步。</p></div>
+      <div class="find"><b>未被承接的出行需求</b><p>MIN Voices 曾自行绘制一张彩色标记地图，其中记录了居民为就诊一次全科医生而自东向北再向西绕行，接种一针疫苗还需再绕一程。现有线路并不直接连接这些地点。</p></div>
+      <figure class="wide">
+        <div class="shots c2"><img src="assets/bus-min-map.jpg" alt="MIN Voices 自行绘制的彩色标记地图，贴在墙上"><img src="assets/bus-min-table.jpg" alt="一周出行与花费手写表格，记录七天的每一趟行程与单程票价"></div>
+        <figcaption><span>左：MIN Voices 自行绘制的彩色标记地图。右：同一组人手写的一周出行表，逐日记录目的地与单程票价，底部是当周合计。这两件实物是上一条发现的直接来源。</span></figcaption>
+      </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="step">
+    <div class="row">
+      <aside class="rail">
+      <div class="ev">
+        <q>任务从「设计一个新东西」变成了「把 SPT 已经在运行的东西挪个位置」。</q>
+        <span class="src">本项目综合阶段结论</span>
+      </div>
+    </aside>
+      <div class="main">
+      <h2>从新建服务转向重新定位既有服务</h2>
+      <p>将发现聚类后形成三个方向：提升系统辨识度、让未能发生的出行被看见、为社区组织提供工具。第一个方向我主动搁置，因为已有倡导组织在推动。后两个合并为一个，因为 MIN 本就在实践它们的非正式版本。</p>
+      <p>方案方向是在桌面研究阶段定下来的。MyBus 几乎能解决访谈中提到的每一个问题——线路缺失、跨运营商重复购票、换乘不便——而它的资格门槛，恰好把本项目追踪的那批人挡在外面。方案因此落在准入资格这一步上。</p>
+      </div>
+    </div>
+    <figure class="wide">
+        <img src="assets/bus-synthesis.jpg" alt="从数据到机会点的四层综合：DATA、FINDINGS、INSIGHTS、OPPORTUNITIES">
+        <figcaption><span>综合阶段的工作板：原始数据、田野发现、洞察、机会点四层逐级推导，三个候选方向即由最右一列收敛而来。</span><a href="assets/bus-synthesis.jpg">放大 ↗</a></figcaption>
+      </figure>
+  </section>
+
+  <section class="step">
+    <div class="row">
+      <aside class="rail">
+      <div class="ev">
+        通行卡沿用 SPT 既有的 Zone Card／National Entitlement Card 机制，由社区组织发放，SPT 无需直接核验移民身份。
+        <span class="src">方案关键机制</span>
+      </div>
+      <div class="ev">
+        三条通道是同行评审之后补入的。原方案仅支持手机预约，等于把同一批人再次挡在门外。
+        <span class="src">设计迭代</span>
+      </div>
+    </aside>
+      <div class="main">
+      <h2>需求响应式公交的运行机制</h2>
+      <p>乘客通过手机、电话或社区组织前台预约一辆 10 至 15 座的小巴，系统将位置相近的请求合并为同一趟，并依据实时状况调整路线。</p>
+      <figure>
+        <img src="assets/bus-mybus.jpg" alt="SPT 官网上的 MyBus 服务介绍，以及一辆实际运营中的 MyBus 小巴">
+        <figcaption><span>MyBus 不是设想中的服务，SPT 已经在运营。方案要做的是改写它的准入资格。</span></figcaption>
+      </figure>
+      </div>
+    </div>
+    <figure class="wide bp">
+        <div class="scroll">
+          <div class="grid">
+            <div class="corner"></div>
+            <div class="stage">首次办卡</div>
+            <div class="stage">预约出行</div>
+            <div class="stage">等车</div>
+            <div class="stage">乘车</div>
+            <div class="stage">下车之后</div>
+            <div class="stage">反馈至 SPT</div>
+            <div class="lane">实体触点<em>乘客接触到的实物</em></div>
+            <div class="cell">免费通行卡<br>社区组织的发卡标识</div>
+            <div class="cell">App、电话或社区前台的预约界面</div>
+            <div class="cell">确认短信<br>实时地图</div>
+            <div class="cell">10 至 15 座小巴</div>
+            <div class="cell">快速反馈提示<br>（App 或纸质）</div>
+            <div class="cell">季度证据包</div>
+            <div class="lane">乘客行为</div>
+            <div class="cell">到社区组织领卡，由志愿者协助完成第一次预约</div>
+            <div class="cell">输入上车时间、地点与目的地</div>
+            <div class="cell">在约定地点等车</div>
+            <div class="cell">上车，与同向乘客共乘，在目的地附近下车</div>
+            <div class="cell">记录「这趟哪里好、哪里不好」，或「这趟没能成行」</div>
+            <div class="cell none">无需另行操作，数据已经记录</div>
+            <div class="sep">互动分界<i></i><b>LINE OF INTERACTION</b></div>
+            <div class="lane">前台<em>乘客看得见的</em></div>
+            <div class="cell">志愿者代为登记，讲解如何预约</div>
+            <div class="cell">电话线路或 App 核对卡号，不核对身份</div>
+            <div class="cell">向乘客推送车辆预计到达时间</div>
+            <div class="cell">司机按系统建议的停靠顺序行驶；低地板上车</div>
+            <div class="cell">社区组织的简易记录工具</div>
+            <div class="cell">社区组织在季度论坛上出示证据</div>
+            <div class="sep">可见性分界<i></i><b>LINE OF VISIBILITY</b></div>
+            <div class="lane">后台<em>乘客看不见的</em></div>
+            <div class="cell">社区组织匿名化登记新用户</div>
+            <div class="cell">调度将邻近请求合并为同一趟</div>
+            <div class="cell">调度监控到达时间，必要时重新规划路线</div>
+            <div class="cell">新预约进入后实时重算路线</div>
+            <div class="cell">记录汇入社区仪表盘</div>
+            <div class="cell">SPT 审阅证据，调整 DRT 开行区域与班次</div>
+            <div class="sep">内部互动分界<i></i><b>LINE OF INTERNAL INTERACTION</b></div>
+            <div class="lane">支撑流程</div>
+            <div class="cell">通行卡发放沿用 MIN 已有的免费卡机制</div>
+            <div class="cell">SPT 自营的 DRT 调度引擎</div>
+            <div class="cell">GPS／AI 路径计算</div>
+            <div class="cell">车队运营与维护</div>
+            <div class="cell">MIN／Bridges／Calton 共用的仪表盘</div>
+            <div class="cell">社区—SPT 季度论坛，留有会议纪要</div>
+          </div>
+        </div>
+        <figcaption><span>完整服务蓝图。六个阶段，自首次办卡起，直至 SPT 据以重新规划线路的季度证据包；三条虚线自上而下依次为互动分界、可见性分界与内部互动分界。</span><a href="assets/drt-blueprint.png">英文原图 ↗</a></figcaption>
+      </figure>
+    <div class="row">
+      <aside class="rail"></aside>
+      <div class="main">
+      <h3>三条预约通道</h3>
+      <div class="find"><b>第一条　手机直接预约</b><p>面向持有智能手机、且愿意自行操作的乘客。</p></div>
+      <div class="find"><b>第二条　站点人工终端</b><p>参照 Traveline Scotland 现有的查询终端设置，面向长期居住本地但不使用智能手机的居民。</p></div>
+      <div class="find"><b>第三条　社区前台代约，志愿者陪同</b><p>面向刚到本地、最难独立完成预约的人群，首程由志愿者陪同乘坐。</p></div>
+      </div>
+    </div>
+      <figure class="wide">
+        <div class="ui">
+          <div class="sc">
+            <div class="bar"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="t">GoLocal DRT</span><span class="chip">已激活 ✓</span></div>
+            <div class="body">
+              <h4>今天要去哪里？</h4>
+              <div class="fld"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/></svg>当前位置</div>
+              <div class="fld"><svg viewBox="0 0 24 24"><path d="M6 21V4m0 0h11l-2 3.6L17 11H6"/></svg>目的地</div>
+              <div class="fld"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 8v4.3l3 1.8"/></svg>上车时间<span class="seg"><b>现在</b><i>稍后</i></span></div>
+              <div class="btn">查找车辆</div>
+              <div class="tip"><svg viewBox="0 0 24 24" class="f"><path d="M12 3l7 2.8v5c0 5-3.2 8.7-7 10.2-3.8-1.5-7-5.2-7-10.2v-5L12 3z"/></svg><span>通行卡即资格证明，无需出示身份证件或填写个人信息。</span></div>
+            </div>
+            <div class="tabs"><span class="on">预约</span><span>行程</span><span>反馈</span></div>
+          </div>
+          <div class="sc">
+            <div class="bar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="t">本次行程</span><span class="chip">已激活 ✓</span></div>
+            <div class="body">
+              <div class="map"><div class="g"></div><div class="pin"></div><div class="bus"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="11" rx="2.5"/><path d="M5 10.5h14M8.5 19v-2M15.5 19v-2"/></svg></div><div class="eta">4 分钟后到达</div></div>
+              <div class="card">
+                <div class="hd"><div class="ico"><svg viewBox="0 0 24 24"><circle cx="13" cy="5.5" r="2.2"/><path d="M13 8.5l-2 4-3 7m5-11l3 3 3-1m-6 5v6"/></svg></div><div><b>在 Main St. Station 上车</b><div class="sub">车辆编号 GL-014</div></div></div>
+                <div class="share"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3 19c0-3.2 2.7-4.8 6-4.8s6 1.6 6 4.8"/><circle cx="17.5" cy="9.5" r="2.3"/><path d="M17 14.4c2.3.2 4 1.8 4 4.6"/></svg>与另外 3 位乘客共乘</div>
+              </div>
+              <div class="lnk">取消预约</div>
+            </div>
+            <div class="tabs"><span>预约</span><span class="on">行程</span><span>反馈</span></div>
+          </div>
+          <div class="sc">
+            <div class="bar"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg><span class="t">这趟怎么样？</span><span style="width:16px"></span></div>
+            <div class="body">
+              <div class="two">
+                <div><em style="background:#FC6203"><svg viewBox="0 0 24 24" class="f"><path d="M7 10.5v9H3.6v-9H7zm2.4 0L13 3.3a2 2 0 013 2.3l-1.1 3.6h4.6a2 2 0 011.9 2.5l-1.6 6.4a2.2 2.2 0 01-2.1 1.7H9.4v-9.3z"/></svg></em>一切顺利</div>
+                <div><em style="background:#FA7355"><svg viewBox="0 0 24 24" class="f"><path d="M17 13.5v-9h3.4v9H17zm-2.4 0L11 20.7a2 2 0 01-3-2.3l1.1-3.6H4.5a2 2 0 01-1.9-2.5l1.6-6.4A2.2 2.2 0 016.3 4.2h8.3v9.3z"/></svg></em>有点问题</div>
+              </div>
+              <div class="ta">补充说明（选填）</div>
+              <div class="or"><i></i>或<i></i></div>
+              <div class="card"><b>今天没能出门？</b><div class="ghost"><svg viewBox="0 0 24 24"><rect x="4" y="5.5" width="16" height="15" rx="2.4"/><path d="M8 3v4.4M16 3v4.4M4 11h16M10 14.6l4 4m0-4l-4 4"/></svg>记录一次未成行</div></div>
+            </div>
+            <div class="tabs"><span>预约</span><span>行程</span><span class="on">反馈</span></div>
+          </div>
+        </div>
+        <figcaption><span>乘客端。左：填写目的地与上车时间，卡号即资格，不需另行提交身份材料；中：行程中显示车辆与同行人数；右：下车后两个按钮的反馈，或记录一次没能成行的出行。</span><a href="assets/bus-app.jpg">英文原稿 ↗</a></figcaption>
+      </figure>
+      <figure class="wide">
+        <div class="win">
+  <div class="side">
+    <div class="bd"><div class="lg">C</div><div><div class="nm">社区工作者</div><div class="sb">需求响应式公交</div></div></div>
+    <a class="on"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5 6-5 1 0 2 .2 2.8.5M17 9v6M14 12h6"/></svg>代居民预约</a>
+    <a><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18"/></svg>发放通行卡</a>
+    <a><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M8 16v-4M12 16V9M16 16v-6"/></svg>出行数据</a>
+    <a><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M6 15.5V9a3 3 0 013-3h3M18 8.5V15a3 3 0 01-3 3h-3"/></svg>线路缺口</a>
+  </div>
+  <div>
+    <div class="top"><h5>代办预约</h5><span class="ic" style="margin-left:auto"><svg viewBox="0 0 24 24"><path d="M18 16V11a6 6 0 10-12 0v5l-1.6 2.4h15.2L18 16zM10 20.5a2.4 2.4 0 004 0"/></svg></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.2 18.6c1-2.4 3.2-3.6 5.8-3.6s4.8 1.2 5.8 3.6"/></svg></span></div>
+    <div class="mn">
+      <div class="srch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M15.6 15.6L21 21"/></svg>按姓名或卡号查找居民</div>
+      <div class="two">
+        <div class="pane">
+          <div class="who"><div class="av">EV</div><div><b>Eleanor Vance</b><div class="cid">卡号 DRT-1124</div></div><span class="pill">已激活</span></div>
+          <div class="g2"><div><div class="lab">上车地点</div><div class="inp"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22"/></svg>42 Willow Lane（住所）</div></div><div><div class="lab">目的地</div><div class="inp ph"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.3"/></svg>输入目的地…</div></div></div>
+          <div class="lab">时间</div>
+          <div class="rad"><span><i class="on"></i>现在（尽快）</span><span><i></i>稍后</span></div>
+          <div class="lab q">预约时间（选择「稍后」时填写）</div>
+          <div class="g2"><div class="inp ph">年 / 月 / 日</div><div class="inp ph">--:--</div></div>
+          <div class="sub"><svg viewBox="0 0 24 24"><path d="M3 16V9.5a2 2 0 012-2h7l3.6 3.4H19a2 2 0 012 2V16"/><path d="M3 16h2.4M18.6 16H21"/><circle cx="8" cy="16.6" r="2"/><circle cx="16.4" cy="16.6" r="2"/></svg>提交这次预约</div>
+          <div class="fine">该预约将自动关联至 Eleanor Vance 的通行卡。</div>
+        </div>
+        <div><div class="hd2" style="margin-bottom:10px"><b>今日预约</b></div><div class="bk"><div class="r1"><b>Arthur Pendelton</b><time>10:15</time></div><div class="r2"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M6 15.8V9a3 3 0 013-3h3M18 8.2V15a3 3 0 01-3 3h-3"/></svg>住所 → 医疗中心</div><span class="st">已完成</span></div><div class="bk now"><div class="r1"><b>Maria Garcia</b><time>12:30</time></div><div class="r2"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M6 15.8V9a3 3 0 013-3h3M18 8.2V15a3 3 0 01-3 3h-3"/></svg>超市 → 住所</div><span class="st">行驶中</span></div><div class="bk"><div class="r1"><b>James Smith</b><time>14:45</time></div><div class="r2"><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="6" r="2.2"/><path d="M6 15.8V9a3 3 0 013-3h3M18 8.2V15a3 3 0 01-3 3h-3"/></svg>社区活动中心 → 住所</div><span class="st">已排期</span></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+        <figcaption><span>社区前台代办。居民不需要自己操作：工作者按姓名或卡号调出记录，卡号本身就是资格凭证，SPT 不经手移民身份材料。右栏是当天已排的行程。</span><a href="assets/bus-desk.jpg">英文原稿 ↗</a></figcaption>
+      </figure>
+      <figure class="wide">
+        <div class="win">
+  <div class="side">
+    <div class="bd"><div class="lg"><svg viewBox="0 0 24 24"><path d="M3 16V9.5a2 2 0 012-2h7l3.6 3.4H19a2 2 0 012 2V16"/><path d="M3 16h2.4M18.6 16H21"/><circle cx="8" cy="16.6" r="2"/><circle cx="16.4" cy="16.6" r="2"/></svg></div><div><div class="nm">DRT 运营台</div><div class="sb">需求响应式公交</div></div></div>
+    <a><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-5 6-5 1 0 2 .2 2.8.5M17 9v6M14 12h6"/></svg>代居民预约</a>
+    <a><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M3 10h18"/></svg>发放通行卡</a>
+    <a><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M8 16v-4M12 16V9M16 16v-6"/></svg>出行数据</a>
+    <a><svg viewBox="0 0 24 24"><circle cx="6" cy="18" r="2.4"/><circle cx="18" cy="6" r="2.4"/><path d="M6 15.5V9a3 3 0 013-3h3M18 8.5V15a3 3 0 01-3 3h-3"/></svg>线路缺口</a>
+    <div class="gp">系统</div>
+    <a><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.2"/><path d="M7.5 7.5a6.4 6.4 0 000 9M16.5 7.5a6.4 6.4 0 010 9M4.5 4.5a10.6 10.6 0 000 15M19.5 4.5a10.6 10.6 0 010 15"/></svg>实时调度</a>
+    <a class="on"><svg viewBox="0 0 24 24"><path d="M9 4L3 6.4v13.2L9 17l6 2.6 6-2.4V4l-6 2.4L9 4z"/><path d="M9 4v13M15 6.4v13.2"/></svg>覆盖缺口地图</a>
+    <a><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="16" rx="2.4"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>季度证据</a>
+    <a><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7.5"/><path d="M12 9.5V13l2.5 1.6M9 2.5h6"/></svg>响应跟踪</a>
+    <a><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.4"/><circle cx="9" cy="11" r="2.2"/><path d="M5.5 16.5c.6-1.7 1.9-2.6 3.5-2.6s2.9.9 3.5 2.6M15 10h4M15 13.5h4"/></svg>通行卡管理</a>
+    <a><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16"/><path d="M8 15l3.5-4 3 2.4L20 7"/></svg>服务指标</a>
+  </div>
+  <div>
+    <div class="top"><h5>运营台 — 需求响应式公交</h5><span class="sr"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M15.6 15.6L21 21"/></svg>搜索记录…</span><span class="ic"><svg viewBox="0 0 24 24"><path d="M18 16V11a6 6 0 10-12 0v5l-1.6 2.4h15.2L18 16zM10 20.5a2.4 2.4 0 004 0"/></svg></span><span class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="10" r="3"/><path d="M6.2 18.6c1-2.4 3.2-3.6 5.8-3.6s4.8 1.2 5.8 3.6"/></svg></span></div>
+    <div class="mn">
+      <div class="alert"><div class="wi"><svg viewBox="0 0 24 24"><path d="M12 4.5L21 19.5H3L12 4.5z"/><path d="M12 10v4M12 16.6v.1"/></svg></div><div><b>本月记录到 12 次未被承接的出行，分布在 3 个区域</b><p>以下按复现频次列出覆盖缺口，供线路规划参考。</p></div><span class="cta"><svg viewBox="0 0 24 24"><path d="M12 4v10m0 0l-3.6-3.6M12 14l3.6-3.6M4.5 18.5h15"/></svg>生成提交 SPT 的证据包</span></div>
+      <div class="hd2"><b>已识别的线路缺口（按频次排序）</b><span><svg viewBox="0 0 24 24"><path d="M4 7h14M4 12h10M4 17h6"/></svg>排序：频次由高到低</span></div>
+      <div class="gap"><div><span class="rk hi">#1 最高</span><span class="ti">East End 至医院院区</span><p>清晨班次（05:00–06:30）持续有请求，现有公共交通在该时段没有覆盖。</p></div><div class="no"><b>42</b><span>次请求</span></div><div class="tr u"><svg viewBox="0 0 24 24"><path d="M4 16l5-5 3.5 3L20 7"/><path d="M15 7h5v5"/></svg> +15%</div></div><div class="gap"><div><span class="rk ">#2</span><span class="ti">北部工业园至市中心</span><p>周末深夜缺口，影响晚班工人；现有线路 22:00 收班。</p></div><div class="no"><b>28</b><span>次请求</span></div><div class="tr u"><svg viewBox="0 0 24 24"><path d="M4 16l5-5 3.5 3L20 7"/><path d="M15 7h5v5"/></svg> +5%</div></div><div class="gap"><div><span class="rk ">#3</span><span class="ti">南郊至中央火车站</span><p>午间连接问题，年长居民前往区域铁路枢纽缺少无障碍交通。</p></div><div class="no"><b>19</b><span>次请求</span></div><div class="tr n"><svg viewBox="0 0 24 24"><path d="M4 12h14"/><path d="M15 9l3.5 3-3.5 3"/></svg> 0%</div></div><div class="gap"><div><span class="rk ">#4</span><span class="ti">西部零售园区横向线路</span><p>零星未被承接的请求，在现有网络上需换乘 3 次。</p></div><div class="no"><b>11</b><span>次请求</span></div><div class="tr u"><svg viewBox="0 0 24 24"><path d="M4 8l5 5 3.5-3L20 17"/><path d="M15 17h5v-5"/></svg> −8%</div></div>
+    </div>
+  </div>
+</div>
+        <figcaption><span>SPT 侧运营台。社区提交的「没能发生的出行」在这里按复现频次排序，构成季度论坛上的证据包——这是方案里把需求变成规划依据的那一步。</span><a href="assets/bus-dash-gaps.jpg">英文原稿 ↗</a></figcaption>
+      </figure>
+      <figure class="wide">
+        <div class="shots c2"><img src="assets/bus-dash-map.jpg" alt="运营台：出行意图地图"><img src="assets/bus-dash-heat.jpg" alt="运营台：社区证据热力图"></div>
+        <figcaption><span>另外两屏以真实地图为底：左为按出行目的着色的意图地图，右为社区提交证据的热力分布。地图本身承载的是格拉斯哥的实际地理数据，这两屏保留原稿。</span></figcaption>
+      </figure>
+  </section>
+
+  <section class="step row">
+    <aside class="rail">
+      <div class="ev">
+        改为预约制之后，司机不再具备「此站可以不停」的裁量空间，依据外貌拒载这一条也随之解除。
+        <span class="src">评估逻辑</span>
+      </div>
+    </aside>
+    <div class="main">
+      <h2>对照同一份障碍清单自评</h2>
+      <p>方案定稿后，我以当初用于归类发现的那十一项障碍逐条比对，其中也包括清单之外新增的两类。</p>
+      <div class="verdict y"><div class="tag">已解决</div><p>可达性、知晓度、信任，以及依据外貌拒载。预约制取消了司机不停站的裁量空间。</p></div>
+      <div class="verdict p"><div class="tag">部分解决</div><p>设备操作能力、经济负担、开口的信心、情绪状态与时间安排。三条预约通道使这几项有所改善，但未能根治。</p></div>
+      <div class="verdict n"><div class="tag">未解决</div><p>系统的可理解程度，这属于我主动搁置的那个方向；身份凭证带来的阻力，如 Aspen 卡；以及车厢内的骚扰与安全问题。</p></div>
+    </div>
+  </section>
+
+  <section class="step row">
+    <aside class="rail">
+      <div class="ev open">
+        方案仅在 SPT 处验证过可行性，未提交移民与难民本人测试。这是最明确的未完成项。
+        <span class="src">自陈局限</span>
+      </div>
+    </aside>
+    <div class="main">
+      <h2>SPT 的验证反馈</h2>
+      <p>技术层面没有阻力，Zone Card 的存在让通行卡这一步几乎是现成的，社区收集的出行数据他们也愿意采纳为规划依据。阻力出在成本上。公交特许经营改革要三到四年才走得完，在那之前，用盈利线路补贴亏损线路的机制无法建立。</p>
+      <p>但谈到庇护申请者是否有资格乘车，回答超出了我的预期。SPT 认为那不属于交通规划的职责，原话是 <q style="color:var(--unresolved)">it's not on you</q>。我原本把这群人放在方案的中心，而真正要运营这套服务的人告诉我，他们不在这套系统的管辖半径之内。项目的边界是在那一刻才清楚的。</p>
+
+      <div class="boundary">
+        <div class="hd">未完成 ／ 自陈局限</div>
+        <p>这个项目最初的起点，是我刚到格拉斯哥时乘坐公交的困惑；但在确定研究对象时，我刻意排除了国际学生，以免把个人经历当作证据。方案通过了 SPT 的可行性验证，却始终未能提交给它所要服务的移民与难民本人测试。</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="end">
+  <div class="inner">
+    <div class="nx">下一个案例　02</div>
+    <a href="case-02-games.html">适用于 12–16 岁年龄段的志愿者培养方案 →</a>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
