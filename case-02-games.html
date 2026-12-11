@@ -25,6 +25,31 @@
   .asym .side.no .n{color:var(--unresolved);}
   .asym .vs{font-family:var(--label);font-size:var(--t-micro);color:var(--ink-4);letter-spacing:.1em;}
   @media (max-width:560px){ .asym{grid-template-columns:1fr;} .asym .vs{display:none;} }
+  /* 用户旅程图 */
+  .jm-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:10px;}
+  .jmap{display:block;width:100%;height:auto;font-family:var(--cn);}
+  @media (max-width:900px){ .jmap{min-width:1060px;} }
+  /* 服务蓝图 */
+  .bp{--bpw:2240px;}
+  .bp-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:12px;}
+  .bp-grid{min-width:var(--bpw);display:grid;grid-template-columns:116px repeat(20,minmax(0,1fr));gap:6px;align-items:stretch;}
+  .bp-rl{grid-column:1;display:flex;align-items:center;font-family:var(--label);font-size:var(--t-micro);font-weight:500;
+         color:var(--ink-3);letter-spacing:.04em;line-height:1.5;padding-right:10px;}
+  .bp-ph,.bp-c,.bp-sup,.bp-line,.bp-emo-wrap{grid-column:span var(--s);}
+  .bp-ph{border-radius:5px;padding:9px 14px;font-family:var(--label);font-size:13px;font-weight:700;color:#fff;letter-spacing:.06em;}
+  .bp-ph.p1{background:#A8521A;} .bp-ph.p2{background:#96600A;} .bp-ph.p3{background:#A33F17;}
+  .bp-c{border-radius:6px;padding:9px 8px;font-size:12px;line-height:1.62;color:#4A2A08;}
+  .bp-c.act{background:#FBE7CE;}
+  .bp-c.evi{background:#FFF4E6;border:1px solid #EFD6B4;}
+  .bp-c.fs{background:#F6D7AE;}
+  .bp-c.bs{background:#FFF8EF;border:1px solid #E9D3B4;}
+  .bp-line{border-top:1.6px dashed #C08A4E;height:0;margin:5px 0;}
+  .bp-sup{background:#FBE0CB;border-radius:6px;padding:11px 13px;}
+  .bp-sup i{display:block;font-style:normal;font-size:12px;line-height:1.75;color:#4A2A08;padding-left:13px;position:relative;}
+  .bp-sup i::before{content:"\203A";position:absolute;left:0;color:#A8521A;}
+  .bp-emo-wrap{display:flex;align-items:center;}
+  .bp-emo{display:block;width:100%;height:auto;}
+  @media (max-width:860px){ .bp{--bpw:1880px;} .bp-grid{grid-template-columns:92px repeat(20,minmax(0,1fr));} }
 </style>
 <link rel="stylesheet" href="extra.css">
 </head>
@@ -48,7 +73,7 @@
 
 <div class="sheet">
 
-  <div class="hero-shot"><img src="assets/street-interview.jpg" alt="街头拦访现场，两名研究者持提纲访谈一位本地居民"></div>
+  <div class="hero-shot"><img src="assets/cwg-hero.jpg" alt="2026 年英联邦运动会格拉斯哥站宣传图：四名获奖运动员手持奖牌跃起，背景为苏格兰旗，左下角为赛事标识"></div>
 
   <div class="masthead">
     <div class="kicker"><b>服务设计</b> · 大型赛事／公共部门　｜　6 人团队　｜　格拉斯哥大学 Studio 2　｜　2026　｜　<span class="star">★</span> 入选 GSA 创新与技术学院夏季展</div>
@@ -247,6 +272,277 @@
   </svg>
         <figcaption><span>围绕家庭账户模块建立的利益相关者关系。一侧是学校与体育俱乐部负责转介家庭，另一侧是 SCVO、Saltire Awards 与政府方面的认证体系。</span><a href="assets/cwg-stakeholder-map.png">英文原图 ↗</a></figcaption>
       </figure>
+    <figure class="wide">
+      <div class="jm-scroll">
+  <svg class="jmap" viewBox="0 0 1300 792" role="img" xmlns="http://www.w3.org/2000/svg"
+     aria-label="用户旅程图：分赛前准备、活动现场、后期素材处理三个阶段。家庭经教师宣传由 Scottish Sport Future 接入报名，通过后提前下载 App 并观看培训视频；活动当天由赛事组织方完成线下培训、发放物料并引导入场，青少年在活动 App 指引下完成自我介绍、采访与分镜拍摄；素材剪辑后进入研讨会、社交平台或自行留存，优质内容回流至 2026 组委会与媒体团队，经验沉淀为可复用的长期活动">
+    <defs>
+      <marker id="jah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0 0 L10 5 L0 10 z" fill="#B07A4A"/>
+      </marker>
+      <style>
+        .jn rect{fill:#F6DFC4;stroke:#DCAE79;stroke-width:1.6;}
+        .j2 rect{fill:#FBEEDF;stroke:#E9CDAC;stroke-width:1.4;}
+        .jk rect{fill:#8A4A14;stroke:none;}
+        .jt{font-family:var(--label);font-size:19px;fill:#4A2A08;}
+        .jtw{font-family:var(--label);font-size:20px;font-weight:600;fill:#FFFFFF;}
+        .jl{font-family:var(--label);font-size:16px;fill:#6D6760;}
+        .jp{font-family:var(--label);font-size:21px;font-weight:700;fill:#FFFFFF;letter-spacing:.04em;}
+        .ja{stroke:#B07A4A;stroke-width:1.8;fill:none;marker-end:url(#jah);}
+        .jd{stroke:#C9B49C;stroke-width:1.6;fill:none;stroke-dasharray:4 7;marker-end:url(#jah);}
+      </style>
+    </defs>
+
+    <!-- 阶段条 -->
+    <rect x="20" y="14" width="1260" height="34" rx="6" fill="#A8521A"/>
+    <text class="jp" x="36" y="37">阶段一　赛前准备</text>
+    <rect x="20" y="268" width="1260" height="34" rx="6" fill="#96600A"/>
+    <text class="jp" x="36" y="291">阶段二　活动现场</text>
+    <rect x="20" y="520" width="1260" height="34" rx="6" fill="#A33F17"/>
+    <text class="jp" x="36" y="543">阶段三　后期素材处理</text>
+
+    <!-- ===== 阶段一 ===== -->
+    <g class="jk"><rect x="24" y="92" width="158" height="62" rx="10"/></g>
+    <text class="jtw" x="103" y="117" text-anchor="middle">家庭</text>
+    <text class="jtw" x="103" y="141" text-anchor="middle" font-size="16" font-weight="400">青少年 ＋ 监护人</text>
+    <path class="ja" d="M186 123 L246 123"/>
+    <text class="jl" x="216" y="112" text-anchor="middle">教师宣传</text>
+    <g class="jk"><rect x="250" y="100" width="88" height="46" rx="10"/></g>
+    <text class="jtw" x="294" y="129" text-anchor="middle">SSF</text>
+    <path class="ja" d="M342 115 L392 92"/>
+    <path class="jd" d="M342 131 L392 176"/>
+    <text class="jl" x="366" y="150" text-anchor="middle">报名</text>
+    <g class="jn"><rect x="396" y="66" width="120" height="46" rx="10"/></g>
+    <text class="jt" x="456" y="95" text-anchor="middle">报名通过</text>
+    <g class="j2"><rect x="396" y="160" width="120" height="46" rx="10"/></g>
+    <text class="jt" x="456" y="189" text-anchor="middle" fill="#7A6A58">未通过 · 离开</text>
+    <path class="ja" d="M520 82 L560 76"/>
+    <path class="ja" d="M520 100 L560 150"/>
+    <g class="jn"><rect x="564" y="50" width="196" height="56" rx="10"/></g>
+    <text class="jt" x="662" y="74" text-anchor="middle">提前下载活动 App</text>
+    <text class="jt" x="662" y="96" text-anchor="middle">并选择活动时段</text>
+    <g class="jn"><rect x="564" y="128" width="196" height="46" rx="10"/></g>
+    <text class="jt" x="662" y="157" text-anchor="middle">观看流程培训视频</text>
+    <path class="ja" d="M764 78 L816 104"/>
+    <path class="ja" d="M764 151 L816 128"/>
+    <g class="jk"><rect x="820" y="92" width="130" height="54" rx="10"/></g>
+    <text class="jtw" x="885" y="125" text-anchor="middle">2026 CWG</text>
+    <path class="ja" d="M954 119 L1010 119"/>
+    <text class="jl" x="982" y="108" text-anchor="middle">参与活动</text>
+    <g class="j2"><rect x="1014" y="96" width="140" height="46" rx="10"/></g>
+    <text class="jt" x="1084" y="125" text-anchor="middle">按时到场</text>
+    <path class="ja" d="M1084 146 L1084 232 L120 232 L120 322"/>
+
+    <!-- ===== 阶段二 ===== -->
+    <g class="jk"><rect x="24" y="326" width="158" height="54" rx="10"/></g>
+    <text class="jtw" x="103" y="359" text-anchor="middle">赛事组织方</text>
+    <path class="ja" d="M186 340 L242 340"/>
+    <path class="ja" d="M186 353 L242 400"/>
+    <path class="ja" d="M186 366 L242 458"/>
+    <text class="jl" x="212" y="330" text-anchor="middle">现场交接</text>
+    <g class="jn"><rect x="246" y="320" width="206" height="42" rx="10"/></g>
+    <text class="jt" x="349" y="347" text-anchor="middle">线下流程培训</text>
+    <g class="jn"><rect x="246" y="378" width="206" height="42" rx="10"/></g>
+    <text class="jt" x="349" y="405" text-anchor="middle">发放马甲、名牌等物料</text>
+    <g class="jn"><rect x="246" y="436" width="206" height="42" rx="10"/></g>
+    <text class="jt" x="349" y="463" text-anchor="middle">引导至指定活动区</text>
+    <path class="ja" d="M456 341 L506 390"/>
+    <path class="ja" d="M456 399 L506 399"/>
+    <path class="ja" d="M456 457 L506 408"/>
+    <g class="jk"><rect x="510" y="372" width="112" height="54" rx="10"/></g>
+    <text class="jtw" x="566" y="405" text-anchor="middle">活动 App</text>
+    <path class="ja" d="M626 390 L672 348"/>
+    <path class="ja" d="M626 399 L672 399"/>
+    <path class="ja" d="M626 408 L672 450"/>
+    <text class="jl" x="650" y="340" text-anchor="middle">指引</text>
+    <g class="jn"><rect x="676" y="326" width="146" height="42" rx="10"/></g>
+    <text class="jt" x="749" y="353" text-anchor="middle">自我介绍</text>
+    <g class="jn"><rect x="676" y="378" width="146" height="42" rx="10"/></g>
+    <text class="jt" x="749" y="405" text-anchor="middle">采访</text>
+    <g class="jn"><rect x="676" y="430" width="146" height="42" rx="10"/></g>
+    <text class="jt" x="749" y="457" text-anchor="middle">分镜拍摄</text>
+    <path class="ja" d="M826 347 L876 368"/>
+    <path class="ja" d="M826 451 L876 430"/>
+    <g class="j2"><rect x="880" y="350" width="118" height="42" rx="10"/></g>
+    <text class="jt" x="939" y="377" text-anchor="middle">青少年</text>
+    <g class="j2"><rect x="880" y="408" width="118" height="42" rx="10"/></g>
+    <text class="jt" x="939" y="435" text-anchor="middle">监护人</text>
+    <path class="ja" d="M939 396 L939 404"/>
+    <path class="ja" d="M939 404 L939 396"/>
+    <text class="jl" x="1006" y="396" >沟通协作</text>
+    <path class="ja" d="M1002 371 L1096 384"/>
+    <path class="ja" d="M1002 429 L1096 414"/>
+    <g class="jk"><rect x="1100" y="372" width="112" height="54" rx="10"/></g>
+    <text class="jtw" x="1156" y="405" text-anchor="middle">视频素材</text>
+    <path class="ja" d="M1156 430 L1156 486 L96 486 L96 578"/>
+
+    <!-- ===== 阶段三 ===== -->
+    <g class="jn"><rect x="24" y="582" width="144" height="46" rx="10"/></g>
+    <text class="jt" x="96" y="611" text-anchor="middle">简单剪辑</text>
+    <path class="ja" d="M172 596 L222 586"/>
+    <path class="ja" d="M172 605 L222 644"/>
+    <path class="ja" d="M172 614 L222 702"/>
+    <g class="jn"><rect x="226" y="564" width="150" height="42" rx="10"/></g>
+    <text class="jt" x="301" y="591" text-anchor="middle">报名研讨会</text>
+    <g class="jn"><rect x="226" y="622" width="150" height="42" rx="10"/></g>
+    <text class="jt" x="301" y="649" text-anchor="middle">发布到社交平台</text>
+    <g class="j2"><rect x="226" y="680" width="150" height="42" rx="10"/></g>
+    <text class="jt" x="301" y="707" text-anchor="middle">自己留存</text>
+    <path class="ja" d="M380 585 L430 585"/>
+    <path class="ja" d="M380 643 L430 643"/>
+    <g class="jk"><rect x="434" y="564" width="120" height="42" rx="10"/></g>
+    <text class="jtw" x="494" y="591" text-anchor="middle">家庭</text>
+    <g class="jn"><rect x="434" y="622" width="120" height="42" rx="10"/></g>
+    <text class="jt" x="494" y="649" text-anchor="middle">其他家庭</text>
+    <path class="ja" d="M488 610 L488 618"/>
+    <path class="ja" d="M500 618 L500 610"/>
+    <text class="jl" x="612" y="618" text-anchor="middle">交流与分享</text>
+    <path class="ja" d="M558 580 L700 574"/>
+    <text class="jl" x="628" y="566" text-anchor="middle">反馈</text>
+    <path class="ja" d="M558 648 L700 654"/>
+    <text class="jl" x="628" y="676" text-anchor="middle">优质素材</text>
+    <g class="jk"><rect x="704" y="550" width="144" height="46" rx="10"/></g>
+    <text class="jtw" x="776" y="579" text-anchor="middle">2026 CWG</text>
+    <g class="jn"><rect x="704" y="632" width="144" height="46" rx="10"/></g>
+    <text class="jt" x="776" y="661" text-anchor="middle">CWG 媒体团队</text>
+    <path class="ja" d="M852 573 L912 600"/>
+    <path class="ja" d="M852 655 L912 622"/>
+    <text class="jl" x="884" y="646" text-anchor="middle">经验与文档</text>
+    <g class="jk"><rect x="916" y="588" width="96" height="46" rx="10"/></g>
+    <text class="jtw" x="964" y="617" text-anchor="middle">SSF</text>
+    <path class="ja" d="M1016 611 L1072 611"/>
+    <text class="jl" x="1044" y="600" text-anchor="middle">沉淀</text>
+    <g class="jk"><rect x="1076" y="588" width="176" height="46" rx="10"/></g>
+    <text class="jtw" x="1164" y="617" text-anchor="middle">可复用的长期活动</text>
+    <path class="jd" d="M1164 638 L1164 700 L964 700 L964 638"/>
+    <text class="jl" x="1064" y="722" text-anchor="middle">经验回流，下一届复用</text>
+
+    <text x="1272" y="776" text-anchor="end" font-size="20" font-weight="700" fill="#8A4A08" letter-spacing="2">用户旅程图</text>
+  </svg>
+      </div>
+        <figcaption><span>用户旅程图。家庭由教师宣传进入，经 SSF 完成报名与行前准备，活动当天在组织方与活动 App 的双重引导下完成采访与拍摄，素材剪辑后流向研讨会、社交平台或自行留存，经验最终沉淀为下一届可复用的活动。</span><a href="assets/cwg-journey-en.jpg">英文原图 ↗</a></figcaption>
+      </figure>
+    <figure class="wide">
+      <div class="bp" role="group" aria-label="服务蓝图：按赛前准备、活动现场、后期素材处理三个阶段，自上而下列出情绪曲线、用户行为、物料与数字触点、前台互动、后台互动与支持流程">
+        <div class="bp-scroll">
+        <div class="bp-grid">
+          <div class="bp-rl">阶段</div>
+          <div class="bp-ph p1" style="--s:5">赛前准备</div>
+          <div class="bp-ph p2" style="--s:9">活动现场</div>
+          <div class="bp-ph p3" style="--s:6">后期素材处理</div>
+
+          <div class="bp-rl">情绪曲线</div>
+          <div class="bp-emo-wrap" style="--s:20">
+      <svg class="bp-emo" viewBox="0 0 2000 190" aria-hidden="true">
+      <polygon points="50,170 50,104 150,127 250,102 350,98 450,92 550,116 650,97 750,92 850,81 950,74 1050,65 1150,60 1250,56 1350,54 1450,69 1550,78 1650,74 1750,69 1850,55 1950,65 1950,170" fill="#F4C9A8" opacity=".42"/>
+      <polyline points="50,104 150,127 250,102 350,98 450,92 550,116 650,97 750,92 850,81 950,74 1050,65 1150,60 1250,56 1350,54 1450,69 1550,78 1650,74 1750,69 1850,55 1950,65" fill="none" stroke="#DD6436" stroke-width="2.6" stroke-linejoin="round"/>
+      <circle cx="50" cy="104" r="4.5" fill="#DD6436"/>
+      <circle cx="150" cy="127" r="4.5" fill="#DD6436"/>
+      <circle cx="250" cy="102" r="4.5" fill="#DD6436"/>
+      <circle cx="350" cy="98" r="4.5" fill="#DD6436"/>
+      <circle cx="450" cy="92" r="4.5" fill="#DD6436"/>
+      <circle cx="550" cy="116" r="4.5" fill="#DD6436"/>
+      <circle cx="650" cy="97" r="4.5" fill="#DD6436"/>
+      <circle cx="750" cy="92" r="4.5" fill="#DD6436"/>
+      <circle cx="850" cy="81" r="4.5" fill="#DD6436"/>
+      <circle cx="950" cy="74" r="4.5" fill="#DD6436"/>
+      <circle cx="1050" cy="65" r="4.5" fill="#DD6436"/>
+      <circle cx="1150" cy="60" r="4.5" fill="#DD6436"/>
+      <circle cx="1250" cy="56" r="4.5" fill="#DD6436"/>
+      <circle cx="1350" cy="54" r="4.5" fill="#DD6436"/>
+      <circle cx="1450" cy="69" r="4.5" fill="#DD6436"/>
+      <circle cx="1550" cy="78" r="4.5" fill="#DD6436"/>
+      <circle cx="1650" cy="74" r="4.5" fill="#DD6436"/>
+      <circle cx="1750" cy="69" r="4.5" fill="#DD6436"/>
+      <circle cx="1850" cy="55" r="4.5" fill="#DD6436"/>
+      <circle cx="1950" cy="65" r="4.5" fill="#DD6436"/>
+      <text x="50" y="88" text-anchor="middle" font-size="19" fill="#5C3A1E">好奇</text>
+      <text x="150" y="111" text-anchor="middle" font-size="19" fill="#5C3A1E">不确定</text>
+      <text x="250" y="86" text-anchor="middle" font-size="19" fill="#5C3A1E">安心</text>
+      <text x="450" y="76" text-anchor="middle" font-size="19" fill="#5C3A1E">有准备</text>
+      <text x="550" y="100" text-anchor="middle" font-size="19" fill="#5C3A1E">既紧张又期待</text>
+      <text x="750" y="76" text-anchor="middle" font-size="19" fill="#5C3A1E">有把握</text>
+      <text x="950" y="58" text-anchor="middle" font-size="19" fill="#5C3A1E">投入</text>
+      <text x="1150" y="44" text-anchor="middle" font-size="19" fill="#5C3A1E">专注</text>
+      <text x="1350" y="38" text-anchor="middle" font-size="19" fill="#5C3A1E">建立连接</text>
+      <text x="1450" y="53" text-anchor="middle" font-size="19" fill="#5C3A1E">自豪</text>
+      <text x="1850" y="39" text-anchor="middle" font-size="19" fill="#5C3A1E">有动力</text>
+      </svg>
+          </div>
+
+          <div class="bp-rl">用户行为</div>
+        <div class="bp-c act" style="--s:1">收到教师转发的邀请</div>
+        <div class="bp-c act" style="--s:1">家庭内部讨论参与意愿</div>
+        <div class="bp-c act" style="--s:1">扫码报名并收到确认邮件</div>
+        <div class="bp-c act" style="--s:1">下载活动 App，选择时段</div>
+        <div class="bp-c act" style="--s:1">观看流程培训视频</div>
+        <div class="bp-c act" style="--s:1">按约定时间到场</div>
+        <div class="bp-c act" style="--s:1">在组织方处签到</div>
+        <div class="bp-c act" style="--s:1">参加现场简短说明</div>
+        <div class="bp-c act" style="--s:1">领取马甲与名牌</div>
+        <div class="bp-c act" style="--s:1">跟随工作人员入场，打开 App</div>
+        <div class="bp-c act" style="--s:1">录制家庭自我介绍</div>
+        <div class="bp-c act" style="--s:1">拍摄现场氛围镜头</div>
+        <div class="bp-c act" style="--s:1">观察志愿者工作</div>
+        <div class="bp-c act" style="--s:1">采访资深志愿者</div>
+        <div class="bp-c act" style="--s:1">家庭共同复盘</div>
+        <div class="bp-c act" style="--s:1">回看并剪辑片段</div>
+        <div class="bp-c act" style="--s:1">通过 App 生成短片</div>
+        <div class="bp-c act" style="--s:1">选择短片的去向</div>
+        <div class="bp-c act" style="--s:1">有意愿者报名研讨会</div>
+        <div class="bp-c act" style="--s:1">与其他家庭分享并收到后续邀请</div>
+
+          <div class="bp-rl">物料与数字触点</div>
+        <div class="bp-c evi" style="--s:1">SSF 邀请函与宣传页</div>
+        <div class="bp-c evi" style="--s:1">邀请函上的二维码</div>
+        <div class="bp-c evi" style="--s:1">报名表与报名页</div>
+        <div class="bp-c evi" style="--s:1">确认与须知邮件</div>
+        <div class="bp-c evi" style="--s:1">流程培训视频</div>
+        <div class="bp-c evi" style="--s:2">签到台与接待点</div>
+        <div class="bp-c evi" style="--s:2">纸质指引卡</div>
+        <div class="bp-c evi" style="--s:2">马甲、名牌与手环</div>
+        <div class="bp-c evi" style="--s:3">活动 App 界面</div>
+        <div class="bp-c evi" style="--s:2">社交平台话题标签</div>
+        <div class="bp-c evi" style="--s:2">研讨会邀请</div>
+        <div class="bp-c evi" style="--s:1">反馈表</div>
+        <div class="bp-c evi" style="--s:1">可复用的活动模板</div>
+
+          <div class="bp-rl line">互动分界线</div>
+          <div class="bp-line" style="--s:20"></div>
+
+          <div class="bp-rl">前台互动</div>
+        <div class="bp-c fs" style="--s:2">教师介绍活动（来自 SSF）</div>
+        <div class="bp-c fs" style="--s:2">报名系统引导完成注册</div>
+        <div class="bp-c fs" style="--s:1">App 提供上手引导</div>
+        <div class="bp-c fs" style="--s:2">现场工作人员迎接并简要说明</div>
+        <div class="bp-c fs" style="--s:2">工作人员发放小记者身份物料</div>
+        <div class="bp-c fs" style="--s:2">App 引导完成采访任务</div>
+        <div class="bp-c fs" style="--s:3">志愿者分享自身经历</div>
+        <div class="bp-c fs" style="--s:2">App 与研讨会支持复盘和分享</div>
+        <div class="bp-c fs" style="--s:2">App 提供带话题标签的公开分享选项</div>
+        <div class="bp-c fs" style="--s:2">邀请家庭回顾体验并给出反馈</div>
+
+          <div class="bp-rl">后台互动</div>
+        <div class="bp-c bs" style="--s:2">SSF 通过俱乐部、学校与社区网络筛选合适家庭</div>
+        <div class="bp-c bs" style="--s:2">SSF 核查参与资格、同意事项与可用名额</div>
+        <div class="bp-c bs" style="--s:1">平台方上传活动信息、培训视频与拍摄指引</div>
+        <div class="bp-c bs" style="--s:2">组织方准备签到名单、人员分工与现场说明稿</div>
+        <div class="bp-c bs" style="--s:2">执行团队准备名牌、手环、纸质卡片与物料包</div>
+        <div class="bp-c bs" style="--s:2">活动模板配置视觉、提示语、采访问题与流程</div>
+        <div class="bp-c bs" style="--s:3">志愿者协调员安排受访人并确认拍摄授权</div>
+        <div class="bp-c bs" style="--s:2">系统处理片段、套用模板结构并准备导出选项</div>
+        <div class="bp-c bs" style="--s:2">媒体内容团队审核投稿规则、话题标签与可见性设置</div>
+        <div class="bp-c bs" style="--s:2">SSF 负责研讨会、反馈、归档更新与后续再触达</div>
+
+          <div class="bp-rl">支持流程</div>
+          <div class="bp-sup" style="--s:5"><i>与学校、俱乐部及组织方的合作管理</i><i>未成年人保护与同意流程建立</i><i>活动模板与 App 内容配置</i><i>参与者数据库与报名管理</i></div>
+          <div class="bp-sup" style="--s:9"><i>现场风险管理与儿童保护支持</i><i>受访志愿者排期与授权管理</i><i>App 使用与拍摄流程的技术支持</i></div>
+          <div class="bp-sup" style="--s:6"><i>内容审核与媒体授权复核</i><i>归档与可复用工具包管理</i><i>后续活动规划与合作方再激活</i></div>
+        </div>
+        </div>
+      </div>
+      <figcaption><span>服务蓝图。横向为三个阶段，纵向自上而下是用户看得见的部分与支撑它的后台流程；窄屏可左右滑动查看。</span><a href="assets/cwg-blueprint-en.jpg">英文原图 ↗</a></figcaption>
+    </figure>
   </section>
 
   <!-- 05 -->
