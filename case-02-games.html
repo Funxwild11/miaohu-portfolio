@@ -18,7 +18,6 @@
   .proto-note b{color:var(--claim);font-weight:500;}
   @media (max-width:420px){ .proto iframe{width:272px;height:588px;} }
   /* 灵动点③：招募不对称的数字对照 */
-  .smap{display:block;width:100%;height:auto;font-family:var(--cn);}
   .asym{display:grid;grid-template-columns:1fr auto 1fr;gap:20px;align-items:center;margin:30px 0;padding:24px 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);}
   .asym .side{font-size:var(--t-caption);line-height:1.7;color:var(--ink-2);}
   .asym .side .n{font-family:var(--label);font-size:32px;line-height:1;color:var(--ink);display:block;margin-bottom:8px;letter-spacing:-.02em;}
@@ -28,31 +27,11 @@
   /* 用户旅程图 */
   .jm-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:10px;}
   .jmap{display:block;width:100%;height:auto;font-family:var(--cn);}
-  @media (max-width:900px){ .jmap{min-width:1060px;} .smap{min-width:1000px;} }
+  .dgm{display:block;width:100%;height:auto;}
+  @media (max-width:900px){ .jmap{min-width:1060px;} .dgm.smap-i{min-width:1000px;} .dgm.bp-i{min-width:1880px;} }
   /* 顶部背景图：宽屏下移取景保留字标；窄屏改取标识，避免字母被左右切断 */
   .hero-shot img{object-position:50% 58%;}
   @media (max-width:640px){ .hero-shot img{object-position:50% 30%;} }
-  /* 服务蓝图 */
-  .bp{--bpw:2240px;}
-  .bp-scroll{overflow-x:auto;overflow-y:hidden;-webkit-overflow-scrolling:touch;padding-bottom:12px;}
-  .bp-grid{min-width:var(--bpw);display:grid;grid-template-columns:116px repeat(20,minmax(0,1fr));gap:6px;align-items:stretch;}
-  .bp-rl{grid-column:1;display:flex;align-items:center;font-family:var(--label);font-size:var(--t-micro);font-weight:500;
-         color:var(--ink-3);letter-spacing:.04em;line-height:1.5;padding-right:10px;}
-  .bp-ph,.bp-c,.bp-sup,.bp-line,.bp-emo-wrap{grid-column:span var(--s);}
-  .bp-ph{border-radius:5px;padding:9px 14px;font-family:var(--label);font-size:13px;font-weight:700;color:#fff;letter-spacing:.06em;}
-  .bp-ph.p1{background:#A8521A;} .bp-ph.p2{background:#96600A;} .bp-ph.p3{background:#A33F17;}
-  .bp-c{border-radius:6px;padding:9px 8px;font-size:12px;line-height:1.62;color:#4A2A08;}
-  .bp-c.act{background:#FBE7CE;}
-  .bp-c.evi{background:#FFF4E6;border:1px solid #EFD6B4;}
-  .bp-c.fs{background:#F6D7AE;}
-  .bp-c.bs{background:#FFF8EF;border:1px solid #E9D3B4;}
-  .bp-line{border-top:1.6px dashed #C08A4E;height:0;margin:5px 0;}
-  .bp-sup{background:#FBE0CB;border-radius:6px;padding:11px 13px;}
-  .bp-sup i{display:block;font-style:normal;font-size:12px;line-height:1.75;color:#4A2A08;padding-left:13px;position:relative;}
-  .bp-sup i::before{content:"\203A";position:absolute;left:0;color:#A8521A;}
-  .bp-emo-wrap{display:flex;align-items:center;}
-  .bp-emo{display:block;width:100%;height:auto;}
-  @media (max-width:860px){ .bp{--bpw:1880px;} .bp-grid{grid-template-columns:92px repeat(20,minmax(0,1fr));} }
 </style>
 <link rel="stylesheet" href="extra.css">
 </head>
@@ -220,62 +199,9 @@
     </div>
     <figure class="wide">
       <div class="jm-scroll">
-  <svg class="smap" viewBox="0 0 1529 1080" role="img" xmlns="http://www.w3.org/2000/svg"
-     aria-label="利益相关者地图：以家庭账户模块为中心，左侧为学校、家庭与 Scottish Sport Future 组成的定向外联群组，右侧为体育俱乐部、2026 组委会与 Volunteer Glasgow 组成的全市落地群组，下方为苏格兰政府、Saltire Awards 与 SCVO 组成的认证与技术支持群组">
-    <ellipse cx="430" cy="545" rx="305" ry="455" fill="#F6D7B4" opacity=".52"/>
-    <ellipse cx="1040" cy="372" rx="278" ry="368" fill="#F7E2A2" opacity=".58"/>
-    <ellipse cx="800" cy="892" rx="400" ry="225" fill="#F7DBD1" opacity=".58"/>
-
-    <path d="M730 578 L345 352" stroke="#C9C3BA" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>
-    <path d="M730 578 L658 272" stroke="#C9C3BA" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>
-    <path d="M730 578 L320 602" stroke="#C9C3BA" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>
-    <path d="M730 578 L850 98" stroke="#C9C3BA" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>
-    <path d="M730 578 L996 396" stroke="#C9C3BA" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>
-    <path d="M730 578 L1238 568" stroke="#C9C3BA" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>
-    <path d="M730 578 L1054 800" stroke="#C9C3BA" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>
-    <path d="M730 578 L812 910" stroke="#C9C3BA" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>
-    <path d="M730 578 L508 880" stroke="#C9C3BA" stroke-width="2.4" stroke-dasharray="3 9" stroke-linecap="round" fill="none"/>
-    
-    <path d="M560 918 Q660 968 700 940" stroke="#2F5BD0" stroke-width="2.6" stroke-dasharray="7 7" fill="none" marker-end="url(#ah)"/>
-    <text x="628" y="992" text-anchor="middle" font-size="19" fill="#2F5BD0">支持</text>
-    <path d="M990 846 Q940 886 912 892" stroke="#2F5BD0" stroke-width="2.6" stroke-dasharray="7 7" fill="none" marker-end="url(#ah)"/>
-    <text x="978" y="900" text-anchor="middle" font-size="19" fill="#2F5BD0">技术支持</text>
-    <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-      <path d="M0 0 L10 5 L0 10 z" fill="#2F5BD0"/></marker></defs>
-
-    <circle cx="345" cy="352" r="74" fill="#F0821E"/>
-    <text x="345" y="352" text-anchor="middle" fill="#fff"><tspan x="345" dy="-0.35em" font-size="27" font-weight="600">学校</tspan><tspan x="345" dy="1.45em" font-size="17" opacity=".92">转介渠道</tspan></text>
-    <circle cx="658" cy="272" r="112" fill="#F0821E"/>
-    <text x="658" y="272" text-anchor="middle" fill="#fff"><tspan x="658" dy="-1.15em" font-size="23" font-weight="600">Scottish</tspan><tspan x="658" dy="1.15em" font-size="23" font-weight="600">Sport Future</tspan><tspan x="658" dy="1.5em" font-size="16" opacity=".92">本地内容交付</tspan><tspan x="658" dy="1.3em" font-size="16" opacity=".92">管理与核验</tspan></text>
-    <circle cx="320" cy="602" r="90" fill="#F0821E"/>
-    <text x="320" y="602" text-anchor="middle" fill="#fff"><tspan x="320" dy="-0.35em" font-size="29" font-weight="600">家庭</tspan><tspan x="320" dy="1.45em" font-size="17" opacity=".92">主要用户</tspan></text>
-    <circle cx="850" cy="98" r="64" fill="#F7A823"/>
-    <text x="850" y="98" text-anchor="middle" fill="#fff"><tspan x="850" dy="-0.8em" font-size="21" font-weight="600">体育俱乐部</tspan><tspan x="850" dy="1.45em" font-size="15" opacity=".92">任务场景</tspan><tspan x="850" dy="1.3em" font-size="15" opacity=".92">与信任背书</tspan></text>
-    <circle cx="996" cy="396" r="78" fill="#F5B52E"/>
-    <text x="996" y="396" text-anchor="middle" fill="#fff"><tspan x="996" dy="-0.35em" font-size="24" font-weight="600">2026 组委会</tspan><tspan x="996" dy="1.45em" font-size="17" opacity=".92">任务提供方</tspan></text>
-    <circle cx="1238" cy="568" r="102" fill="#F7A823"/>
-    <text x="1238" y="568" text-anchor="middle" fill="#fff"><tspan x="1238" dy="-1.15em" font-size="22" font-weight="600">Volunteer</tspan><tspan x="1238" dy="1.15em" font-size="22" font-weight="600">Glasgow</tspan><tspan x="1238" dy="1.5em" font-size="15" opacity=".92">本地内容交付</tspan><tspan x="1238" dy="1.3em" font-size="15" opacity=".92">管理与核验</tspan></text>
-    <circle cx="1054" cy="800" r="80" fill="#E2590C"/>
-    <text x="1054" y="800" text-anchor="middle" fill="#fff"><tspan x="1054" dy="-0.8em" font-size="26" font-weight="600">SCVO</tspan><tspan x="1054" dy="1.45em" font-size="16" opacity=".92">平台所有方</tspan><tspan x="1054" dy="1.3em" font-size="16" opacity=".92">与技术支持</tspan></text>
-    <circle cx="812" cy="910" r="114" fill="#D9480F"/>
-    <text x="812" y="910" text-anchor="middle" fill="#fff"><tspan x="812" dy="-0.35em" font-size="25" font-weight="600">Saltire Awards</tspan><tspan x="812" dy="1.45em" font-size="17" opacity=".92">苏格兰政府认可的</tspan><tspan x="812" dy="1.3em" font-size="17" opacity=".92">认证体系</tspan></text>
-    <circle cx="508" cy="880" r="74" fill="#D9480F"/>
-    <text x="508" y="880" text-anchor="middle" fill="#fff" dominant-baseline="middle" font-size="25" font-weight="600">苏格兰政府</text>
-    
-    <text x="730" y="586" text-anchor="middle" font-size="44" font-weight="700" fill="#1D4ED8">家庭账户模块</text>
-
-    <g>
-      <rect x="150" y="40" width="396" height="112" rx="22" fill="#DCE5F7"/>
-      <text x="178" y="82" font-size="22" fill="#1D4ED8">触达尚未参与的家庭</text>
-      <text x="178" y="120" font-size="22" fill="#1D4ED8">社区主导的定向外联</text>
-      <rect x="962" y="52" width="452" height="112" rx="22" fill="#DCE5F7"/>
-      <text x="990" y="94" font-size="22" fill="#1D4ED8">承接已有意愿的家庭</text>
-      <text x="990" y="132" font-size="22" fill="#1D4ED8">全市范围的系统落地</text>
-    </g>
-    <text x="1430" y="1042" text-anchor="end" font-size="26" font-weight="700" fill="#1D2B7A" letter-spacing="2">利益相关者地图</text>
-  </svg>
+        <img class="dgm smap-i" src="assets/cwg-stakeholder-map.jpg" alt="利益相关者地图：以青少年记者计划为中心，平台方 SSF 连接体育俱乐部、活力学校、市文化与体育部门、慈善机构与苏格兰慈善组织；右侧为活动主办方 CWG，含志愿者协调员、现场引导员与活动创意团队；青少年与监护人经 App 产出内容，通过研讨会与社交媒体触达本地居民、访客、公众与未来参与家庭" loading="lazy">
       </div>
-        <figcaption><span>围绕家庭账户模块建立的利益相关者关系。一侧是学校与体育俱乐部负责转介家庭，另一侧是 SCVO、Saltire Awards 与政府方面的认证体系。</span><a href="assets/cwg-stakeholder-map.png">英文原图 ↗</a></figcaption>
+        <figcaption><span>围绕青少年记者计划建立的利益相关者关系。左侧是 SSF 负责转介家庭与资金技术支持，右侧是 CWG 主办方的场地、排期与宣传资源，中间由 App、研讨会与社交媒体承接内容流向。</span><a href="assets/cwg-stakeholder-map.jpg">放大 ↗</a></figcaption>
       </figure>
     <figure class="wide">
       <div class="jm-scroll">
@@ -428,125 +354,10 @@
         <figcaption><span>用户旅程图。家庭由教师宣传进入，经 SSF 完成报名与行前准备，活动当天在组织方与活动 App 的双重引导下完成采访与拍摄，素材剪辑后流向研讨会、社交平台或自行留存，经验最终沉淀为下一届可复用的活动。</span><a href="assets/cwg-journey-en.jpg">英文原图 ↗</a></figcaption>
       </figure>
     <figure class="wide">
-      <div class="bp" role="group" aria-label="服务蓝图：按赛前准备、活动现场、后期素材处理三个阶段，自上而下列出情绪曲线、用户行为、物料与数字触点、前台互动、后台互动与支持流程">
-        <div class="bp-scroll">
-        <div class="bp-grid">
-          <div class="bp-rl">阶段</div>
-          <div class="bp-ph p1" style="--s:5">赛前准备</div>
-          <div class="bp-ph p2" style="--s:9">活动现场</div>
-          <div class="bp-ph p3" style="--s:6">后期素材处理</div>
-
-          <div class="bp-rl">情绪曲线</div>
-          <div class="bp-emo-wrap" style="--s:20">
-      <svg class="bp-emo" viewBox="0 0 2000 190" aria-hidden="true">
-      <polygon points="50,170 50,104 150,127 250,102 350,98 450,92 550,116 650,97 750,92 850,81 950,74 1050,65 1150,60 1250,56 1350,54 1450,69 1550,78 1650,74 1750,69 1850,55 1950,65 1950,170" fill="#F4C9A8" opacity=".42"/>
-      <polyline points="50,104 150,127 250,102 350,98 450,92 550,116 650,97 750,92 850,81 950,74 1050,65 1150,60 1250,56 1350,54 1450,69 1550,78 1650,74 1750,69 1850,55 1950,65" fill="none" stroke="#DD6436" stroke-width="2.6" stroke-linejoin="round"/>
-      <circle cx="50" cy="104" r="4.5" fill="#DD6436"/>
-      <circle cx="150" cy="127" r="4.5" fill="#DD6436"/>
-      <circle cx="250" cy="102" r="4.5" fill="#DD6436"/>
-      <circle cx="350" cy="98" r="4.5" fill="#DD6436"/>
-      <circle cx="450" cy="92" r="4.5" fill="#DD6436"/>
-      <circle cx="550" cy="116" r="4.5" fill="#DD6436"/>
-      <circle cx="650" cy="97" r="4.5" fill="#DD6436"/>
-      <circle cx="750" cy="92" r="4.5" fill="#DD6436"/>
-      <circle cx="850" cy="81" r="4.5" fill="#DD6436"/>
-      <circle cx="950" cy="74" r="4.5" fill="#DD6436"/>
-      <circle cx="1050" cy="65" r="4.5" fill="#DD6436"/>
-      <circle cx="1150" cy="60" r="4.5" fill="#DD6436"/>
-      <circle cx="1250" cy="56" r="4.5" fill="#DD6436"/>
-      <circle cx="1350" cy="54" r="4.5" fill="#DD6436"/>
-      <circle cx="1450" cy="69" r="4.5" fill="#DD6436"/>
-      <circle cx="1550" cy="78" r="4.5" fill="#DD6436"/>
-      <circle cx="1650" cy="74" r="4.5" fill="#DD6436"/>
-      <circle cx="1750" cy="69" r="4.5" fill="#DD6436"/>
-      <circle cx="1850" cy="55" r="4.5" fill="#DD6436"/>
-      <circle cx="1950" cy="65" r="4.5" fill="#DD6436"/>
-      <text x="50" y="88" text-anchor="middle" font-size="19" fill="#5C3A1E">好奇</text>
-      <text x="150" y="111" text-anchor="middle" font-size="19" fill="#5C3A1E">不确定</text>
-      <text x="250" y="86" text-anchor="middle" font-size="19" fill="#5C3A1E">安心</text>
-      <text x="450" y="76" text-anchor="middle" font-size="19" fill="#5C3A1E">有准备</text>
-      <text x="550" y="100" text-anchor="middle" font-size="19" fill="#5C3A1E">既紧张又期待</text>
-      <text x="750" y="76" text-anchor="middle" font-size="19" fill="#5C3A1E">有把握</text>
-      <text x="950" y="58" text-anchor="middle" font-size="19" fill="#5C3A1E">投入</text>
-      <text x="1150" y="44" text-anchor="middle" font-size="19" fill="#5C3A1E">专注</text>
-      <text x="1350" y="38" text-anchor="middle" font-size="19" fill="#5C3A1E">建立连接</text>
-      <text x="1450" y="53" text-anchor="middle" font-size="19" fill="#5C3A1E">自豪</text>
-      <text x="1850" y="39" text-anchor="middle" font-size="19" fill="#5C3A1E">有动力</text>
-      </svg>
-          </div>
-
-          <div class="bp-rl">用户行为</div>
-        <div class="bp-c act" style="--s:1">收到教师转发的邀请</div>
-        <div class="bp-c act" style="--s:1">家庭内部讨论参与意愿</div>
-        <div class="bp-c act" style="--s:1">扫码报名并收到确认邮件</div>
-        <div class="bp-c act" style="--s:1">下载活动 App，选择时段</div>
-        <div class="bp-c act" style="--s:1">观看流程培训视频</div>
-        <div class="bp-c act" style="--s:1">按约定时间到场</div>
-        <div class="bp-c act" style="--s:1">在组织方处签到</div>
-        <div class="bp-c act" style="--s:1">参加现场简短说明</div>
-        <div class="bp-c act" style="--s:1">领取马甲与名牌</div>
-        <div class="bp-c act" style="--s:1">跟随工作人员入场，打开 App</div>
-        <div class="bp-c act" style="--s:1">录制家庭自我介绍</div>
-        <div class="bp-c act" style="--s:1">拍摄现场氛围镜头</div>
-        <div class="bp-c act" style="--s:1">观察志愿者工作</div>
-        <div class="bp-c act" style="--s:1">采访资深志愿者</div>
-        <div class="bp-c act" style="--s:1">家庭共同复盘</div>
-        <div class="bp-c act" style="--s:1">回看并剪辑片段</div>
-        <div class="bp-c act" style="--s:1">通过 App 生成短片</div>
-        <div class="bp-c act" style="--s:1">选择短片的去向</div>
-        <div class="bp-c act" style="--s:1">有意愿者报名研讨会</div>
-        <div class="bp-c act" style="--s:1">与其他家庭分享并收到后续邀请</div>
-
-          <div class="bp-rl">物料与数字触点</div>
-        <div class="bp-c evi" style="--s:1">SSF 邀请函与宣传页</div>
-        <div class="bp-c evi" style="--s:1">邀请函上的二维码</div>
-        <div class="bp-c evi" style="--s:1">报名表与报名页</div>
-        <div class="bp-c evi" style="--s:1">确认与须知邮件</div>
-        <div class="bp-c evi" style="--s:1">流程培训视频</div>
-        <div class="bp-c evi" style="--s:2">签到台与接待点</div>
-        <div class="bp-c evi" style="--s:2">纸质指引卡</div>
-        <div class="bp-c evi" style="--s:2">马甲、名牌与手环</div>
-        <div class="bp-c evi" style="--s:3">活动 App 界面</div>
-        <div class="bp-c evi" style="--s:2">社交平台话题标签</div>
-        <div class="bp-c evi" style="--s:2">研讨会邀请</div>
-        <div class="bp-c evi" style="--s:1">反馈表</div>
-        <div class="bp-c evi" style="--s:1">可复用的活动模板</div>
-
-          <div class="bp-rl line">互动分界线</div>
-          <div class="bp-line" style="--s:20"></div>
-
-          <div class="bp-rl">前台互动</div>
-        <div class="bp-c fs" style="--s:2">教师介绍活动（来自 SSF）</div>
-        <div class="bp-c fs" style="--s:2">报名系统引导完成注册</div>
-        <div class="bp-c fs" style="--s:1">App 提供上手引导</div>
-        <div class="bp-c fs" style="--s:2">现场工作人员迎接并简要说明</div>
-        <div class="bp-c fs" style="--s:2">工作人员发放小记者身份物料</div>
-        <div class="bp-c fs" style="--s:2">App 引导完成采访任务</div>
-        <div class="bp-c fs" style="--s:3">志愿者分享自身经历</div>
-        <div class="bp-c fs" style="--s:2">App 与研讨会支持复盘和分享</div>
-        <div class="bp-c fs" style="--s:2">App 提供带话题标签的公开分享选项</div>
-        <div class="bp-c fs" style="--s:2">邀请家庭回顾体验并给出反馈</div>
-
-          <div class="bp-rl">后台互动</div>
-        <div class="bp-c bs" style="--s:2">SSF 通过俱乐部、学校与社区网络筛选合适家庭</div>
-        <div class="bp-c bs" style="--s:2">SSF 核查参与资格、同意事项与可用名额</div>
-        <div class="bp-c bs" style="--s:1">平台方上传活动信息、培训视频与拍摄指引</div>
-        <div class="bp-c bs" style="--s:2">组织方准备签到名单、人员分工与现场说明稿</div>
-        <div class="bp-c bs" style="--s:2">执行团队准备名牌、手环、纸质卡片与物料包</div>
-        <div class="bp-c bs" style="--s:2">活动模板配置视觉、提示语、采访问题与流程</div>
-        <div class="bp-c bs" style="--s:3">志愿者协调员安排受访人并确认拍摄授权</div>
-        <div class="bp-c bs" style="--s:2">系统处理片段、套用模板结构并准备导出选项</div>
-        <div class="bp-c bs" style="--s:2">媒体内容团队审核投稿规则、话题标签与可见性设置</div>
-        <div class="bp-c bs" style="--s:2">SSF 负责研讨会、反馈、归档更新与后续再触达</div>
-
-          <div class="bp-rl">支持流程</div>
-          <div class="bp-sup" style="--s:5"><i>与学校、俱乐部及组织方的合作管理</i><i>未成年人保护与同意流程建立</i><i>活动模板与 App 内容配置</i><i>参与者数据库与报名管理</i></div>
-          <div class="bp-sup" style="--s:9"><i>现场风险管理与儿童保护支持</i><i>受访志愿者排期与授权管理</i><i>App 使用与拍摄流程的技术支持</i></div>
-          <div class="bp-sup" style="--s:6"><i>内容审核与媒体授权复核</i><i>归档与可复用工具包管理</i><i>后续活动规划与合作方再激活</i></div>
-        </div>
-        </div>
+      <div class="jm-scroll">
+        <img class="dgm bp-i" src="assets/cwg-blueprint.jpg" alt="服务蓝图：横向分前期准备、活动现场、后期素材处理三个阶段，纵向依次为流程图、情绪曲线、用户行为、实体与数字触点、交互分界线、前台交互、后台交互与支持流程" loading="lazy">
       </div>
-      <figcaption><span>服务蓝图。横向为三个阶段，纵向自上而下是用户看得见的部分与支撑它的后台流程；窄屏可左右滑动查看。</span><a href="assets/cwg-blueprint-en.jpg">英文原图 ↗</a></figcaption>
+      <figcaption><span>服务蓝图。横向为三个阶段，纵向自上而下是用户看得见的部分与支撑它的后台流程；窄屏可左右滑动，点击可放大。</span><a href="assets/cwg-blueprint.jpg">放大 ↗</a></figcaption>
     </figure>
   </section>
 
