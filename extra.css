@@ -164,3 +164,13 @@
    首屏主张句是 56px 的大字，走 3:1 标准，保留原本更浅的灰以维持两段式对比。 */
 :root{ --ink-4:#6F6961; }
 .thesis{ color:#928C84; }
+
+/* ---------- 灯箱：滚轮缩放 ---------- */
+.lb{overflow:hidden;}
+.lb img{will-change:transform;}
+.lb .hint{color:rgba(255,255,255,.42);font-family:var(--label);
+          font-size:var(--t-micro);letter-spacing:.06em;}
+.lb .hint .z{color:rgba(255,255,255,.7);}
+.lb[data-zoom] .cap{visibility:hidden;}   /* 用 visibility 不用 display：保住占位，放大时图片不会被重新排版挪位 */
+/* 没有滚轮的设备（触屏）不提示 */
+@media (hover:none){ .lb .hint{display:none;} }
