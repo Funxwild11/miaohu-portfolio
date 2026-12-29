@@ -146,11 +146,11 @@
 .mq-i::before{ content:""; position:absolute; z-index:-1; top:0; bottom:0; }
 .mq-i:nth-of-type(odd)::before{  left:calc(-50vw + 50%); right:-32px; }
 .mq-i:nth-of-type(even)::before{ right:calc(-50vw + 50%); left:-32px; }
-.mq-i:nth-of-type(1)::before{ background:#F4EFE7; }
-.mq-i:nth-of-type(2)::before{ background:#EFF1EC; }
-.mq-i:nth-of-type(3)::before{ background:#F6EDE6; }
-.mq-i:nth-of-type(4)::before{ background:#EEEFF3; }
-.mq-i:nth-of-type(5)::before{ background:#EAF3EB; }
+.mq-i:nth-of-type(1)::before{ background:#EAF3EB; }
+.mq-i:nth-of-type(2)::before{ background:#EEEFF3; }
+.mq-i:nth-of-type(3)::before{ background:#F4EFE7; }
+.mq-i:nth-of-type(4)::before{ background:#EFF1EC; }
+.mq-i:nth-of-type(5)::before{ background:#F6EDE6; }
 @media (max-width:860px){
   .mq-i{ padding:48px 0; margin-bottom:0; }
   .mq-i::before{ left:calc(-50vw + 50%)!important; right:calc(-50vw + 50%)!important; }
