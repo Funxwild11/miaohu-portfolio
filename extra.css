@@ -26,8 +26,9 @@
   content:"点击放大"; display:inline-block; margin-left:8px;
   color:var(--ink-4); white-space:nowrap;
 }
-/* 手机真机截图：固定三栏，不随容器伸缩 */
-.deck.ph{ grid-template-columns:repeat(3,288px); justify-content:start; align-items:start; }
+/* 手机真机截图：三栏，每栏最宽 288px；窗口右侧放不下时按剩余空间缩小 */
+.deck.ph{ grid-template-columns:repeat(3,min(288px,(50vw + 164px)/3,(100vw - 363px)/3)); justify-content:start; align-items:start;
+  border:0; padding:0; text-align:left; letter-spacing:0; }  /* 清掉 case.css 里同名占位框 .ph 的虚线框与内边距 */
 .deck.ph img{ background:#F6F4F1; }
 @media (max-width:980px){ .deck.ph{ grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); } }
 @media (max-width:720px){
