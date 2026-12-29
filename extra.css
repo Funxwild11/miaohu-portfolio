@@ -141,7 +141,7 @@
 .ev .src{ color:var(--ink-4); }
 .ev.open .src{ color:var(--unresolved); }
 
-/* ---------- 四个项目：各自一块淡底，左右交错出血 ---------- */
+/* ---------- 五个项目：各自一块淡底，左右交错出血 ---------- */
 .mq-i{ position:relative; z-index:0; padding:72px 0; margin-bottom:0; }
 .mq-i::before{ content:""; position:absolute; z-index:-1; top:0; bottom:0; }
 .mq-i:nth-of-type(odd)::before{  left:calc(-50vw + 50%); right:-32px; }
@@ -150,6 +150,7 @@
 .mq-i:nth-of-type(2)::before{ background:#EFF1EC; }
 .mq-i:nth-of-type(3)::before{ background:#F6EDE6; }
 .mq-i:nth-of-type(4)::before{ background:#EEEFF3; }
+.mq-i:nth-of-type(5)::before{ background:#EAF3EB; }
 @media (max-width:860px){
   .mq-i{ padding:48px 0; margin-bottom:0; }
   .mq-i::before{ left:calc(-50vw + 50%)!important; right:calc(-50vw + 50%)!important; }

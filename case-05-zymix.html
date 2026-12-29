@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ZYMIX：让分账在群聊里完成</title>
+<meta name="claude:search" content="数字产品案例：英国年轻人社交 App ZYMIX 的产品实习。包含群聊 AA 分账、Discover 页改版与邀请机制、增长看板三个项目，从 180 份问卷到界面方案。界面为凭记忆重绘，数据为虚构。">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@400;600&display=swap">
+<link rel="stylesheet" href="case.css">
+<style>
+  :root{ --claim:#0B7A37; }   /* 项目色取自 ZYMIX 主色绿，压深到可读 */
+  .kpi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;background:var(--rule);border:1px solid var(--rule);margin:26px 0 10px;}
+  .kpi > div{background:#fff;padding:20px 18px;}
+  .kpi .n{font-family:var(--label);font-variant-numeric:tabular-nums;font-size:32px;line-height:1;color:var(--ink);letter-spacing:-.02em;}
+  .kpi .n small{font-size:var(--t-body);color:var(--ink-3);}
+  .kpi .l{font-size:var(--t-caption);line-height:1.7;color:var(--ink-3);margin-top:9px;}
+  .note-s{font-size:var(--t-caption);line-height:1.8;color:var(--ink-3);}
+  /* 界面图组占满版心，不挤在正文栏里 */
+  .band{margin:8px 0 40px;}
+  .band .deck{margin-top:0;}
+  .band .deck.c4{grid-template-columns:repeat(4,minmax(0,1fr));}
+  .band .deck.phones{grid-template-columns:repeat(3,minmax(0,288px));gap:24px 28px;}
+  .band .deck img{background:#F6F4F1;}
+  section.step.has-band{padding-bottom:40px;}
+  @media (max-width:860px){ .band .deck.c4{grid-template-columns:repeat(2,minmax(0,1fr));} }
+  @media (max-width:620px){ .band .deck.c4,.band .deck.phones{grid-template-columns:minmax(0,1fr);} .kpi{grid-template-columns:minmax(0,1fr);} }
+</style>
+<link rel="stylesheet" href="extra.css">
+</head>
+<body>
+
+<nav class="nav">
+  <a class="mark" href="index.html">胡淼　MIAO HU</a>
+  <span class="here">案例 05 ／ 共 05</span>
+  <button class="burger" type="button" aria-label="目录" aria-expanded="false" aria-controls="menu"><i></i><i></i></button>
+</nav>
+<div class="menu" id="menu" hidden>
+  <div class="in">
+      <a href="case-01-bus.html"><b>案例 01</b>看不见的障碍：谁上不了格拉斯哥的公交</a>
+      <a href="case-02-games.html"><b>案例 02</b>适用于 12–16 岁年龄段的志愿者培养方案</a>
+      <a href="case-03-willow.html"><b>案例 03</b>一把蛋糕叉，能教的那段社会史</a>
+      <a href="case-04-yuncun.html"><b>案例 04</b>云村有票：让买演出票成为听歌的自然延伸</a>
+      <a href="case-05-zymix.html" aria-current="page"><b>案例 05</b>ZYMIX：让分账在群聊里完成</a>
+      <a href="index.html#about"><b>关于</b>背景 · 履历 · 工具</a>
+      <a href="mailto:funxwild11@163.com"><b>联系</b>funxwild11@163.com →</a>
+  </div>
+</div>
+
+<div class="sheet">
+
+  <div class="masthead">
+    <div class="kicker"><b>数字产品</b> · 社交　｜　产品实习　｜　英国年轻人社交 App　｜　2026.07 – 2026.11</div>
+    <h1>ZYMIX：让分账在群聊里完成</h1>
+    <p class="standfirst">ZYMIX 是一款面向英国年轻人的社交 App，把聊天、视频、小程序和电子钱包放在一起。实习期间我参与了三件事：群聊分账、Discover 页改版与邀请机制，以及给市场和运营用的增长看板。</p>
+    <p class="note-s" style="margin-top:22px;">页面中的界面为离职后凭记忆重绘，不是公司的设计稿；人物、金额和看板数据均为虚构。</p>
+    <dl class="facts">
+      <div><dt>角色</dt><dd>产品实习生<br>调研 · 原型 · PRD</dd></div>
+      <div><dt>独立负责</dt><dd>问卷设计与分析<br>分账流程与原型</dd></div>
+      <div><dt>共同参与</dt><dd>Discover 改版<br>邀请规则 · 看板指标</dd></div>
+      <div><dt>状态</dt><dd>分账、Discover 改版<br>与看板均已上线</dd></div>
+    </dl>
+  </div>
+
+  <div class="brief">
+    <div class="brief-label">一页纸结论　EXECUTIVE SUMMARY</div>
+
+    <div class="brief-row">
+      <div class="brief-k">问题</div>
+      <div class="brief-v"><p>英国学生聚餐习惯 AA。每家银行都有自己的 App，给朋友转一笔钱要跳出聊天、走好几步。ZYMIX 有群聊也有钱包，但用户不愿意把银行卡绑进一个刚认识的 App。</p></div>
+    </div>
+
+    <div class="brief-row">
+      <div class="brief-k">洞察</div>
+      <div class="brief-v">
+        <ol class="insights">
+          <li>用户不放心的是绑卡这一步。有人在问卷里主动问，钱包能不能有一个类似余额的功能。</li>
+          <li>分账的对话本来就发生在群里。「谁付的钱」问完，下一步就该在同一个地方完成。</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="brief-row claim">
+      <div class="brief-k">方案</div>
+      <div class="brief-v"><p>在群聊里发起分账，选人、均分和余额付款都不用离开对话。付款<em>以钱包余额为主，银行卡为备选</em>，先充一小笔钱就能用。</p></div>
+    </div>
+
+    <div class="brief-row">
+      <div class="brief-k">结果</div>
+      <div class="brief-v"><p>功能于 2026 年 10 月随测试版上线。后续的用户问卷里，分账被多名用户列为喜欢的功能。</p></div>
+    </div>
+  </div>
+
+  <div class="process-open">以下为完整过程　FULL PROCESS</div>
+
+  <!-- 01 -->
+  <section class="step row">
+    <aside class="rail">
+      <div class="ev">
+        <span class="dat">180</span>
+        份问卷，17 道题。通过线下推广和用户群发放，受访者以大学生为主。
+        <span class="src">第一版用户问卷</span>
+      </div>
+      <div class="ev open">
+        样本来自推广活动，可能偏向本来就愿意尝试新 App 的人。
+        <span class="src">样本局限</span>
+      </div>
+    </aside>
+    <div class="main">
+      <h2>先弄清楚用户卡在哪里</h2>
+      <p>问卷由我设计，问到年龄、职业、使用频率、期待的功能和不足之处。分析时按年龄和使用频率分组，看学生和上班族的偏好有什么不同。</p>
+      <p>「你觉得 App 还有哪些不足」是一道开放题，愿意写的人不多，但答案很集中：</p>
+      <div class="kpi">
+        <div><div class="n">14 <small>次</small></div><div class="l">加好友难。习惯了 WhatsApp 直接用手机号找人</div></div>
+        <div><div class="n">9 <small>次</small></div><div class="l">视频内容少，刷不了多久</div></div>
+        <div><div class="n">8 <small>次</small></div><div class="l">不敢把银行卡绑进钱包</div></div>
+      </div>
+      <p class="note-s">数字是开放题中的提及次数，不代表占全部受访者的比例。</p>
+      <h3>从「不敢绑卡」到分账</h3>
+      <p>第三条和我自己的经历对上了：在英国和朋友吃完饭，AA 总是最麻烦的一步。我参考微信的群收款提出了群聊分账，并在下一版问卷里单独询问用户是否需要。业务方也认可这个方向，因为它给了用户一个使用钱包的理由。</p>
+    </div>
+  </section>
+
+  <!-- 02 -->
+  <section class="step row has-band">
+    <aside class="rail">
+      <div class="ev">
+        发起 → 选择成员 → 均分金额 → 通知 → 付款
+        <span class="src">主流程</span>
+      </div>
+    </aside>
+    <div class="main">
+      <h2>群聊 AA 分账</h2>
+      <p>入口放在群聊的「+」面板里，和照片、红包并列。填好总额后默认均分，群里会出现一张卡片，谁付了、还差多少，所有人都看得到。</p>
+      <div class="dec">
+        <h4><i>01</i>付款时先用余额，银行卡做备选</h4>
+        <dl>
+          <dt>为什么</dt><dd>最初的逻辑是绑卡后直接扣款，这正是用户最抵触的一步。换成余额之后，用户可以先充一小笔钱，风险是自己能控制的。</dd>
+          <dt>取舍</dt><dd>余额不够时仍然可以用银行卡，代价是要去银行 App 授权。这条路步骤更多，但不会让人卡在付款这一步。</dd>
+        </dl>
+      </div>
+      <div class="dec">
+        <h4><i>02</i>进度留在聊天里，不用追着问</h4>
+        <dl>
+          <dt>为什么</dt><dd>AA 尴尬的地方常常是催款。卡片直接显示几个人付了、收到多少，发起人不必在群里一个个问。</dd>
+          <dt>影响</dt><dd>付款完成后卡片会更新，群里同时出现一条付款提示，整件事在对话里有始有终。</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <div class="band">
+    <div class="deck c4">
+      <figure><img src="assets/zymix/split-entry.jpg" alt="群聊界面，加号面板里高亮显示 Split Bill 入口" loading="lazy"><figcaption><span>1　从群聊的「+」面板进入</span></figcaption></figure>
+      <figure><img src="assets/zymix/split-create.jpg" alt="创建分账页，总额 48 英镑，四人均分，每人 12 英镑" loading="lazy"><figcaption><span>2　填总额、选成员，默认均分</span></figcaption></figure>
+      <figure><img src="assets/zymix/split-card.jpg" alt="群聊里的分账卡片，显示四人中一人已付" loading="lazy"><figcaption><span>3　群里出现分账卡片</span></figcaption></figure>
+      <figure><img src="assets/zymix/split-done.jpg" alt="群聊里的分账卡片更新为四人中两人已付" loading="lazy"><figcaption><span>4　付款后进度实时更新</span></figcaption></figure>
+    </div>
+  </div>
+  <div class="band">
+    <div class="deck phones">
+      <figure><img src="assets/zymix/pay.jpg" alt="付款面板，钱包余额不足，已选中银行卡" loading="lazy"><figcaption><span>余额不足时，可以充值，也可以直接用卡</span></figcaption></figure>
+      <figure><img src="assets/zymix/topup.jpg" alt="充值页，可选 10、20、50 英镑或其他金额" loading="lazy"><figcaption><span>充值：先放一小笔钱进来</span></figcaption></figure>
+      <figure><img src="assets/zymix/bank.jpg" alt="银行授权页，显示商户、金额和卡号后四位" loading="lazy"><figcaption><span>用卡：到银行授权后返回聊天</span></figcaption></figure>
+    </div>
+  </div>
+
+  <!-- 03 -->
+  <section class="step row has-band">
+    <aside class="rail">
+      <div class="ev">
+        参考支付宝的功能入口布局，以及抖音的小程序图标和内容分类。
+        <span class="src">竞品参考</span>
+      </div>
+      <div class="ev open">
+        我提过在这一页加小程序搜索，没有被采纳：当时用户还没把现有的小程序逛完，搜索的优先级不高。
+        <span class="src">未采纳的方案</span>
+      </div>
+    </aside>
+    <div class="main">
+      <h2>Discover 页：把活动、签到和小程序理清楚</h2>
+      <p>Discover 这个标签在三个版本里放的内容都不一样：第一版是图文，第二版是小程序，第三版是剧集视频。我参与的是第二版，方向由产品负责人确定，我负责细化页面、画原型和写 PRD。</p>
+      <p>第二版要同时放下拉新活动、日常签到和一批小程序。页面按用途分成三层：顶部是活动 Banner，中间是签到、邀请、积分兑换三个快捷入口，下面是按类别筛选的小程序列表。</p>
+    </div>
+  </section>
+  <div class="band">
+    <div class="deck phones">
+      <figure><img src="assets/zymix/v1-discover.jpg" alt="第一版 Discover，图文信息流，底部五个标签" loading="lazy"><figcaption><span>第一版｜图文信息流</span></figcaption></figure>
+      <figure><img src="assets/zymix/v2-discover.jpg" alt="第二版 Discover，Banner、三个快捷入口和小程序列表，底部四个标签" loading="lazy"><figcaption><span>第二版｜三层结构，我参与的版本</span></figcaption></figure>
+      <figure><img src="assets/zymix/v3-discover.jpg" alt="第三版 Discover，竖屏剧集视频，底部五个标签" loading="lazy"><figcaption><span>第三版｜剧集视频，不是我负责的</span></figcaption></figure>
+    </div>
+  </div>
+
+  <!-- 04 -->
+  <section class="step row has-band">
+    <aside class="rail">
+      <div class="ev">
+        线下推广时，工作人员演示邀请步骤，用户也能看到这个页面还有什么。
+        <span class="src">推广团队反馈</span>
+      </div>
+    </aside>
+    <div class="main">
+      <h2>邀请机制：从入口到规则</h2>
+      <p>这部分由产品、运营和市场一起讨论决定。我参与讨论，把规则和埋点需求写进 PRD，并修改对应的原型。</p>
+      <div class="dec">
+        <h4><i>01</i>二维码改成邀请码</h4>
+        <dl>
+          <dt>为什么</dt><dd>线下推广最初用二维码，每个区域一个。有些人担心是诈骗，不愿意扫。</dd>
+          <dt>做法</dt><dd>改为手动填写邀请码，仍然按区域分配，各区域的注册数据照样能分开统计。</dd>
+        </dl>
+      </div>
+      <div class="dec">
+        <h4><i>02</i>邀请码从个人中心移到 Discover</h4>
+        <dl>
+          <dt>为什么</dt><dd>邀请是一个动作，自己的码和朋友的码应该放在一起。原先自己的码在个人中心，和填码的地方是分开的。</dd>
+          <dt>做法</dt><dd>合并进 Discover 的「邀请好友」，一页之内既能分享自己的码，也能填朋友的码。</dd>
+        </dl>
+      </div>
+      <div class="dec">
+        <h4><i>03</i>堵住重复领取</h4>
+        <dl>
+          <dt>问题</dt><dd>推广范围扩大后，有人线下注册领了礼品，又在线上签到领了一次；还有人用手机号和邮箱各注册一个账号。功能因此回滚，重新定规则。</dd>
+          <dt>做法</dt><dd>线下注册并填码后，签到第一天自动算完成；每种礼品每人限领一次，领过的变灰；一台设备只能注册一次。</dd>
+          <dt>埋点</dt><dd>同时区分线上和线下注册，为后面看留存做准备，也方便分辨谁在真正使用，谁只是来领奖品。</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <div class="band">
+    <div class="deck phones">
+      <figure><img src="assets/zymix/v1-me.jpg" alt="第一版个人中心，邀请码是列表中的一项" loading="lazy"><figcaption><span>改动前｜邀请码在个人中心</span></figcaption></figure>
+      <figure><img src="assets/zymix/v2-invite.jpg" alt="邀请好友页，上方是我的邀请码，下方填写朋友的邀请码" loading="lazy"><figcaption><span>改动后｜两个码放在同一页</span></figcaption></figure>
+      <figure><img src="assets/zymix/v2-redeem.jpg" alt="积分兑换页，已领取的贴纸变灰" loading="lazy"><figcaption><span>领过的礼品变灰，不能再领</span></figcaption></figure>
+    </div>
+  </div>
+
+  <!-- 05 -->
+  <section class="step row has-band">
+    <aside class="rail">
+      <div class="ev">
+        当天发过私聊或群聊消息的用户，每人每天最多计一次。
+        <span class="src">互动率统计的是谁</span>
+      </div>
+      <div class="ev">
+        指标由业务、产品和运营共同确定，我参与讨论，负责原型、需求文档和研发对接。
+        <span class="src">分工</span>
+      </div>
+    </aside>
+    <div class="main">
+      <h2>增长看板：先看最要紧的数</h2>
+      <p>市场团队原来每周手工做一次报表，每天早会也要汇报。看板把注册、留存、活跃和线下物料放到了一页里。</p>
+      <p>指标没有平均排开，而是分了三级。推广期最关心拉新，所以<em>注册量</em>最大，并标出线上和线下各多少，旁边是 DAU；第二排是次日和 7 日留存；第三排是互动率。产品度过推广期之后，重点转向 DAU 和互动率，这个层级也应该跟着调整。</p>
+    </div>
+  </section>
+  <div class="band">
+    <div class="deck c1">
+      <figure><img src="assets/zymix/console.jpg" alt="增长看板总览页，注册量卡片最大，下方依次是留存率、互动率、注册趋势、区域排行和线下物料表" loading="lazy"><figcaption><span>增长看板总览。数据均为虚构，区域名也不是真实分区</span></figcaption></figure>
+    </div>
+  </div>
+
+  <!-- 06 -->
+  <section class="step row">
+    <aside class="rail"></aside>
+    <div class="main">
+      <h2>回头看</h2>
+      <div class="find"><b>国内验证过的功能，到英国要重新验证</b><p>群收款在微信里很自然，因为大家早就绑了卡。换到英国，流程可以借鉴，付款方式却要从用户的顾虑重新想。</p></div>
+      <div class="find"><b>有奖励的功能，先想清楚会被怎么钻空子</b><p>重复领取是推广扩大之后才暴露的。如果重来，我会在写 PRD 时就列出异常情况，比如换邮箱注册、线上线下各领一次。</p></div>
+      <div class="boundary">
+        <div class="hd">未完成</div>
+        <p>我没有拿到分账的使用率和 Discover 改版后的点击数据，所以这里只能写用户反馈，写不了提升了多少。针对「加好友难」，我还提出过好友推荐和学校群的方案，画了原型、写了需求，但在职期间没有排期。</p>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<footer class="end">
+  <div class="inner">
+    <div class="nx">回到索引</div>
+    <a href="index.html">返回作品索引 →</a>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
+</body>
+</html>
